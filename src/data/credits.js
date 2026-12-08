@@ -1,6 +1,6 @@
 // Licensed stand-in photographs (Wikimedia Commons). Every entry is a STAND-IN to be replaced
 // with the client’s own photograph of the same slot. Rendered on /credits.
-export const credits = [
+const sources = [
   {
     slot: 'hero-lobby',
     file: 'hero-lobby.jpg',
@@ -32,8 +32,8 @@ export const credits = [
     standIn: true,
   },
   {
-    slot: 'stretcher',
-    file: 'stretcher.jpg',
+    slot: 'hospital',
+    file: 'hospital.jpg',
     title: 'Elevator door in the lobby of the Hotel',
     by: 'P1898',
     licence: 'CC BY 4.0',
@@ -223,4 +223,26 @@ export const credits = [
     page: 'https://commons.wikimedia.org/wiki/File:Op%C3%A9ra_Garnier_-_Ascenseur_de_l%27Aga_Khan.jpg',
     standIn: true,
   },
+];
+
+/*
+  Slots added in client change round 1 hold a copy of an existing stand-in (same file, same
+  credit) so each product, slide and the before/after pair has its own file to replace 1:1.
+*/
+const copies = {
+  hydraulic: 'glass-atrium',
+  commercial: 'about-lobby',
+  'modernize-after': 'hospital',
+  'hero-home': 'home-glass',
+  'hero-buildings': 'cabin-wood',
+  'hero-service': 'installation',
+};
+
+export const credits = [
+  ...sources,
+  ...Object.entries(copies).map(([slot, from]) => ({
+    ...sources.find((s) => s.slot === from),
+    slot,
+    file: `${slot}.jpg`,
+  })),
 ];

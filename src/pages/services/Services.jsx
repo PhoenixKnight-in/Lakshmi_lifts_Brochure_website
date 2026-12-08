@@ -7,6 +7,7 @@ import Photo from '../../components/ui/Photo.jsx';
 import Faq from '../../components/ui/Faq.jsx';
 import Demo from '../../components/ui/Demo.jsx';
 import QuoteCta from '../../components/blocks/QuoteCta.jsx';
+import BeforeAfter from '../../components/blocks/BeforeAfter.jsx';
 import { services, process, amcPlans } from '../../data/services.js';
 import { faqs } from '../../data/faqs.js';
 import { site } from '../../config/site.js';
@@ -40,11 +41,26 @@ export default function Services() {
       {services.map((s, i) => (
         <Section key={s.id} id={s.id} tone={i % 2 ? 'alt' : 'page'} labelledBy={`${s.id}-title`}>
           <div className={`${styles.chapter} ${i % 2 ? styles.flip : ''}`}>
-            <Photo slot={s.photo} sizes="(max-width: 900px) 100vw, 45vw" className={styles.photo} />
+            {s.id === 'repair' ? (
+              // Stand-in photographs, not one real lift: replace with a client before/after pair.
+              <Demo className={styles.media}>
+                <BeforeAfter
+                  before="modernize-before"
+                  after="modernize-after"
+                  sizes="(max-width: 900px) 100vw, 45vw"
+                />
+              </Demo>
+            ) : (
+              <Photo
+                slot={s.photo}
+                sizes="(max-width: 900px) 100vw, 45vw"
+                className={styles.photo}
+              />
+            )}
             <div className={styles.body}>
               <SectionHead
                 id={`${s.id}-title`}
-                floor={`4.${s.number}`}
+                floor={`3.${s.number}`}
                 title={s.name}
                 runOn={s.line}
                 align="stack"
@@ -55,6 +71,16 @@ export default function Services() {
                   <li key={it}>{it}</li>
                 ))}
               </ul>
+              {s.id === 'repair' && (
+                <Button
+                  to="/quote?type=modernization"
+                  variant="secondary"
+                  icon={ArrowRight}
+                  className={styles.chapterAction}
+                >
+                  Plan a repair or upgrade
+                </Button>
+              )}
             </div>
           </div>
         </Section>
@@ -63,7 +89,7 @@ export default function Services() {
       <Section id="process" tone="dark" labelledBy="process-title">
         <SectionHead
           id="process-title"
-          floor="4.05"
+          floor="3.05"
           title="From survey to handover"
           lead="A new lift usually takes eight to twelve weeks from order. Each step ends with something you can check."
         />
@@ -81,7 +107,7 @@ export default function Services() {
       <Section id="service-contracts" labelledBy="amc-title">
         <SectionHead
           id="amc-title"
-          floor="4.06"
+          floor="3.06"
           title="Annual maintenance contracts"
           lead={`Every contract includes a monthly visit, a logbook in the machine room and the breakdown line. ${site.contact.breakdownLine.value}.`}
           action={
@@ -108,7 +134,7 @@ export default function Services() {
 
       <Section id="questions" tone="alt" labelledBy="faq-title">
         <div className={styles.split}>
-          <SectionHead id="faq-title" floor="4.07" title="Questions we are asked" align="stack" />
+          <SectionHead id="faq-title" floor="3.07" title="Questions we are asked" align="stack" />
           <Faq items={faqs.general} />
         </div>
       </Section>

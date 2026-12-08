@@ -3,13 +3,13 @@
 import { site } from '../src/config/site.js';
 import { elevators } from '../src/data/elevators.js';
 import { amcPlans } from '../src/data/services.js';
-import { testimonials, clients, milestones } from '../src/data/proof.js';
+import { testimonials, clients } from '../src/data/proof.js';
 import { locations } from '../src/data/locations.js';
 import { faqs } from '../src/data/faqs.js';
-import { posts } from '../src/data/posts.js';
 import { credits } from '../src/data/credits.js';
 import { story, purpose } from '../src/data/about.js';
 import { privacy } from '../src/data/privacy.js';
+import { certificates } from '../src/data/certificates.js';
 
 const found = [];
 const walk = (node, path) => {
@@ -26,16 +26,12 @@ walk(elevators, 'elevators');
 walk(amcPlans, 'amcPlans');
 walk(testimonials, 'testimonials');
 walk(clients, 'clients');
-walk(milestones, 'milestones');
 walk(locations, 'locations');
 walk(story, 'about.story');
 walk(purpose, 'about.purpose');
 walk({ demo: privacy.demo }, 'privacy');
 walk(faqs, 'faqs');
-walk(
-  posts.map(({ body: _b, ...p }) => p),
-  'posts',
-);
+walk(certificates, 'certificates');
 
 const standIns = credits.filter((c) => c.standIn).map((c) => `photo slot ${c.slot}`);
 

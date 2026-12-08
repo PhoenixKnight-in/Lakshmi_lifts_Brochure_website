@@ -6,6 +6,8 @@ dist-e2e/
 !.env.example
 !.env.e2e
 coverage/
+# Original certificate scans: only the watermarked copies in src/assets/certificates are published
+certificates-src/
 test-results/
 playwright-report/
 .taste-skill/chrome-*

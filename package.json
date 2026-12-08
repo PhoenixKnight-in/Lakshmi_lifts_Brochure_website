@@ -15,8 +15,9 @@
     "links": "linkinator http://localhost:4173 --recurse --skip \"^(?!http://localhost)\"",
     "contrast": "node scripts/contrast.mjs",
     "demo-report": "node scripts/demo-report.mjs",
+    "certificates": "node scripts/watermark-certificates.mjs",
     "qa": "npm run lint && npm run contrast && npm run test && npm run build && npm run e2e",
-    "responsive": "node scripts/responsive-audit.mjs http://localhost:4173 home,about,elevators,elevators/passenger,elevators/goods,elevators/stretcher,elevators/home,designs,services,modernization,journal,journal/what-an-amc-covers,service-areas,contact,quote,privacy,credits,no-such-page",
+    "responsive": "node scripts/responsive-audit.mjs http://localhost:4173 home,about,elevators,elevators/home,elevators/passenger,elevators/hospital,elevators/hydraulic,elevators/goods,elevators/commercial,services,certificates,brochure,service-areas,contact,quote,privacy,credits,no-such-page",
     "build:e2e": "vite build --mode e2e --outDir dist-e2e",
     "preview:e2e": "vite preview --outDir dist-e2e --port 4174 --strictPort --bypass-lock"
   },

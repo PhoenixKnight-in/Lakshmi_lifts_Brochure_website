@@ -22,7 +22,12 @@ export function organizationLd() {
       addressLocality: office?.city ?? site.city,
       addressRegion: site.region,
       addressCountry: 'IN',
-      ...(office ? { streetAddress: office.street } : {}),
+      ...(office
+        ? {
+            streetAddress: [office.street, office.district].filter(Boolean).join(', '),
+            ...(office.postcode ? { postalCode: office.postcode } : {}),
+          }
+        : {}),
     },
   };
   if (phone) ld.telephone = phone.e164;

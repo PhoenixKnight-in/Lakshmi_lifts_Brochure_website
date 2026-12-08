@@ -1,8 +1,20 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, redirect } from 'react-router';
 import RootLayout from './components/chrome/RootLayout.jsx';
 import Home from './pages/home/Home.jsx';
 
 const lazyPage = (load) => async () => ({ Component: (await load()).default });
+
+/**
+ * Pages removed in client change round 1. Static hosts answer these from public/_redirects
+ * with a 301; these routes do the same for in-app navigation and the dev server.
+ */
+export const movedRoutes = [
+  { from: '/designs', to: '/elevators' },
+  { from: '/modernization', to: '/services#repair' },
+  { from: '/journal', to: '/' },
+  { from: '/journal/*', to: '/' },
+  { from: '/elevators/stretcher', to: '/elevators/hospital' },
+];
 
 export const routes = [
   {
@@ -16,14 +28,12 @@ export const routes = [
         path: 'elevators/:slug',
         lazy: lazyPage(() => import('./pages/elevators/ElevatorDetail.jsx')),
       },
-      { path: 'designs', lazy: lazyPage(() => import('./pages/designs/Designs.jsx')) },
       { path: 'services', lazy: lazyPage(() => import('./pages/services/Services.jsx')) },
       {
-        path: 'modernization',
-        lazy: lazyPage(() => import('./pages/modernization/Modernization.jsx')),
+        path: 'certificates',
+        lazy: lazyPage(() => import('./pages/certificates/Certificates.jsx')),
       },
-      { path: 'journal', lazy: lazyPage(() => import('./pages/journal/Journal.jsx')) },
-      { path: 'journal/:slug', lazy: lazyPage(() => import('./pages/journal/Article.jsx')) },
+      { path: 'brochure', lazy: lazyPage(() => import('./pages/brochure/Brochure.jsx')) },
       {
         path: 'service-areas',
         lazy: lazyPage(() => import('./pages/service-areas/ServiceAreas.jsx')),
@@ -32,6 +42,7 @@ export const routes = [
       { path: 'quote', lazy: lazyPage(() => import('./pages/quote/Quote.jsx')) },
       { path: 'privacy', lazy: lazyPage(() => import('./pages/privacy/Privacy.jsx')) },
       { path: 'credits', lazy: lazyPage(() => import('./pages/credits/Credits.jsx')) },
+      ...movedRoutes.map((m) => ({ path: m.from.slice(1), loader: () => redirect(m.to) })),
       { path: '*', lazy: lazyPage(() => import('./pages/not-found/NotFound.jsx')) },
     ],
   },

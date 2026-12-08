@@ -22,7 +22,28 @@ const meta = {
   },
   passenger: { alt: 'Hairline stainless lift doors set in a dark granite frame', focus: '50% 50%' },
   goods: { alt: 'Wide four-panel stainless doors of a large-capacity lift', focus: '50% 50%' },
-  stretcher: { alt: 'Stainless lift entrance in a marble lobby wall', focus: '50% 50%' },
+  hospital: { alt: 'Stainless lift entrance in a marble lobby wall', focus: '50% 50%' },
+  hydraulic: {
+    alt: 'Glass lift travelling up an atrium towards a skylight',
+    focus: '50% 30%',
+  },
+  commercial: {
+    alt: 'Building lobby with a row of lift entrances and a polished floor',
+    focus: '50% 50%',
+  },
+  'modernize-after': {
+    alt: 'Stainless lift entrance in a marble lobby wall after modernization',
+    focus: '50% 50%',
+  },
+  'hero-home': { alt: 'Glass-walled lift car inside a building atrium', focus: '50% 50%' },
+  'hero-buildings': {
+    alt: 'Lift car interior with wood-grain panels and a steel handrail',
+    focus: '50% 50%',
+  },
+  'hero-service': {
+    alt: 'Technician fitting rails inside a lift shaft during installation',
+    focus: '50% 40%',
+  },
   'home-glass': { alt: 'Glass-walled lift car inside a building atrium', focus: '50% 50%' },
   'home-residence': { alt: 'Compact home lift beside the steps of a house', focus: '50% 60%' },
   'cabin-wood': {

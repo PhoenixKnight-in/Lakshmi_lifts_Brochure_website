@@ -1,0 +1,228 @@
+.slider {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: min(calc(100dvh - var(--nav-h) - var(--bar, 0px)), 820px);
+  background: var(--forest-950);
+  color: var(--on-dark);
+}
+
+.slides {
+  display: grid;
+}
+
+/* Slides stack in one grid cell; only the current one is visible. */
+.slide {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  align-items: center;
+  opacity: 0;
+  transition: opacity var(--d-travel) var(--ease);
+}
+
+.on {
+  opacity: 1;
+  z-index: 1;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--scrim-strong) 0%,
+    var(--scrim-strong) 32%,
+    var(--scrim-soft) 78%
+  );
+}
+
+.copy {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-6);
+  padding-block: var(--s-12) calc(var(--s-12) + var(--s-11));
+}
+
+.eyebrow {
+  font-weight: 500;
+  color: var(--on-dark-2);
+}
+
+.title {
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: 400;
+  line-height: var(--lh-display);
+  letter-spacing: -0.02em;
+  color: var(--cream-50);
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 34rem;
+  font-size: var(--t-lead);
+  color: var(--on-dark);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-block-start: var(--s-2);
+}
+
+/* Bottom bar over the photographs: client figures and slide controls */
+.bar {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-7);
+  padding-block: var(--s-5);
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--gut);
+  border-block-start: 1px solid var(--hairline-dark);
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-7);
+  font-size: var(--t-small);
+  color: var(--on-dark-2);
+}
+
+.figure {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--cream-50);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hairline-dark);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--on-dark);
+  transition:
+    background-color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease);
+}
+
+.control:hover {
+  background: var(--scrim-strong);
+  border-color: var(--on-dark);
+}
+
+.dots {
+  display: flex;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.dot::before {
+  content: '';
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--hairline-dark);
+  transition: background-color var(--d-fast) var(--ease);
+}
+
+.dot:hover::before {
+  background: var(--on-dark-2);
+}
+
+.dot[aria-current='true']::before {
+  background: var(--cream-50);
+}
+
+/* Keep the controls clear of the floating contact buttons (desktop stack at the right edge) */
+@media (min-width: 1101px) {
+  .bar {
+    padding-inline-end: max(var(--gut), 96px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .scrim {
+    background: linear-gradient(
+      0deg,
+      var(--scrim-strong) 0%,
+      var(--scrim-strong) 55%,
+      var(--scrim-soft) 100%
+    );
+  }
+  .slide {
+    align-items: end;
+  }
+  .copy {
+    padding-block: var(--s-12) calc(var(--s-11) + var(--s-11));
+  }
+}
+
+@media (max-width: 560px) {
+  .bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .copy {
+    padding-block-end: calc(var(--s-13) + var(--s-10));
+  }
+}
+
+/* Narrowest phones: pause and the four dots (all 44px) are enough; arrows would overflow */
+@media (max-width: 400px) {
+  .step {
+    display: none;
+  }
+}

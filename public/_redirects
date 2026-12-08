@@ -1,1 +1,6 @@
+/designs              /elevators            301
+/modernization        /services#repair      301
+/journal              /                     301
+/journal/*            /                     301
+/elevators/stretcher  /elevators/hospital   301
 /*    /404.html    404

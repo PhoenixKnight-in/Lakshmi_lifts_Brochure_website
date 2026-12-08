@@ -48,7 +48,7 @@ export default function ServiceAreas() {
       <Section id="offices" tone="alt" labelledBy="offices-title">
         <SectionHead
           id="offices-title"
-          floor="7.01"
+          floor="6.01"
           title="Our offices"
           action={<TextLink to="/contact">All contact details</TextLink>}
         />

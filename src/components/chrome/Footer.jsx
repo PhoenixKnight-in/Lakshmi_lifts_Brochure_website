@@ -2,7 +2,8 @@ import { Link } from 'react-router';
 import { ArrowUp } from 'lucide-react';
 import Logo from './Logo.jsx';
 import Demo from '../ui/Demo.jsx';
-import { site } from '../../config/site.js';
+import BrandIcon from '../ui/BrandIcon.jsx';
+import { site, officeLine } from '../../config/site.js';
 import { elevators } from '../../data/elevators.js';
 import { services } from '../../data/services.js';
 import { telHref, mailHref, whatsappHref } from '../../lib/contact-links.js';
@@ -10,15 +11,15 @@ import styles from './Footer.module.css';
 
 const company = [
   { to: '/about', label: 'About' },
-  { to: '/designs', label: 'Designs' },
-  { to: '/modernization', label: 'Modernization' },
-  { to: '/journal', label: 'Journal' },
+  { to: '/certificates', label: 'Certificates' },
+  { to: '/brochure', label: 'Brochure' },
   { to: '/service-areas', label: 'Service areas' },
   { to: '/contact', label: 'Contact' },
 ];
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const office = site.offices[0];
   return (
     <footer className={`${styles.footer} on-dark`}>
       <div className="wrap">
@@ -26,8 +27,8 @@ export default function Footer() {
           <div className={styles.brand}>
             <Logo inverse />
             <p className={styles.blurb}>
-              Passenger, goods, stretcher and home lifts, designed and built in {site.city} and
-              serviced across western {site.region}.
+              Home, passenger, hospital, hydraulic, goods and commercial lifts, designed and built
+              in {site.city} and serviced across western {site.region}.
             </p>
             <Demo as="ul" role="list" className={styles.creds}>
               {site.credentials.map((c) => (
@@ -38,11 +39,11 @@ export default function Footer() {
 
           <nav className={styles.cols} aria-label="Footer">
             <div>
-              <h2 className={styles.colTitle}>Elevators</h2>
+              <h2 className={styles.colTitle}>Products</h2>
               <ul role="list">
                 <li>
                   <Link to="/elevators" viewTransition>
-                    All elevators
+                    All products
                   </Link>
                 </li>
                 {elevators.map((e) => (
@@ -78,7 +79,7 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-            <Demo className={styles.contactCol}>
+            <div className={styles.contactCol}>
               <h2 className={styles.colTitle}>Talk to us</h2>
               <ul role="list">
                 <li>
@@ -87,21 +88,28 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href={whatsappHref()} target="_blank" rel="noreferrer">
-                    WhatsApp
+                  <a href={telHref(site.contact.phone2)} className="tabular">
+                    {site.contact.phone2.display}
                   </a>
+                </li>
+                <li>
+                  <Demo as="span" when={site.contact.whatsapp.demo}>
+                    <a href={whatsappHref()} target="_blank" rel="noreferrer">
+                      WhatsApp
+                    </a>
+                  </Demo>
                 </li>
                 <li>
                   <a href={mailHref()}>{site.contact.email.value}</a>
                 </li>
               </ul>
               <address className={styles.address}>
-                {site.offices[0].label}
-                <br />
-                {site.offices[0].district}, {site.offices[0].city}
+                {officeLine(office)}, {site.region}
               </address>
-              <p className={styles.hours}>{site.contact.hours.value}</p>
-            </Demo>
+              <Demo as="p" when={site.contact.hours.demo} className={styles.hours}>
+                {site.contact.hours.value}
+              </Demo>
+            </div>
           </nav>
         </div>
 
@@ -122,9 +130,12 @@ export default function Footer() {
             </li>
             {site.socials.map((s) => (
               <li key={s.id}>
-                <a href={s.url} target="_blank" rel="noreferrer">
-                  {s.label}
-                </a>
+                <Demo as="span" when={s.demo}>
+                  <a href={s.url} target="_blank" rel="noreferrer">
+                    <BrandIcon name={s.id} size={16} />
+                    {s.label}
+                  </a>
+                </Demo>
               </li>
             ))}
           </ul>

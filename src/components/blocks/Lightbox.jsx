@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Dialog from '../ui/Dialog.jsx';
 import Photo from '../ui/Photo.jsx';
-import DesignSwatch from './DesignSwatch.jsx';
 import styles from './Lightbox.module.css';
 
 /**
- * Full-size viewer for a list of items ({ slot?, swatch?, title, text? }).
+ * Full-size viewer for a list of items ({ slot?, node?, title, text? }): a photograph slot, or
+ * any ready-made node (certificates pass their own protected image).
  * Arrow keys and the previous/next buttons move through the list; Esc closes.
  * `actions(item)` renders extra controls under the caption (e.g. "Add to quote").
  */
@@ -37,7 +37,7 @@ export default function Lightbox({ items, index, onIndex, onClose, label, action
                 className={styles.photo}
               />
             ) : (
-              <DesignSwatch kind={item.swatch} group={item.group} className={styles.swatch} />
+              item.node
             )}
           </div>
           <div className={styles.bar}>

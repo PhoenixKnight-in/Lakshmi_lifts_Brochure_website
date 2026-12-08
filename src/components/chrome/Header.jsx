@@ -11,10 +11,9 @@ import styles from './Header.module.css';
 
 const links = [
   { to: '/about', label: 'About' },
-  { to: '/designs', label: 'Designs' },
   { to: '/services', label: 'Services' },
-  { to: '/modernization', label: 'Modernization' },
-  { to: '/journal', label: 'Journal' },
+  { to: '/certificates', label: 'Certificates' },
+  { to: '/brochure', label: 'Brochure' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -74,7 +73,7 @@ export default function Header({ direction }) {
                 aria-controls="elevators-menu"
                 onClick={() => setMenuOpen((v) => !v)}
               >
-                Elevators
+                Products
                 <ChevronDown
                   size={16}
                   strokeWidth={1.5}
@@ -104,10 +103,7 @@ export default function Header({ direction }) {
                   <div className={styles.panelSide}>
                     <Photo slot="glass-atrium" sizes="240px" className={styles.panelPhoto} alt="" />
                     <Link to="/elevators" className={styles.panelAll} viewTransition>
-                      Compare all four types
-                    </Link>
-                    <Link to="/designs" className={styles.panelAll} viewTransition>
-                      Doors, cars and panels
+                      Compare all products
                     </Link>
                   </div>
                 </div>

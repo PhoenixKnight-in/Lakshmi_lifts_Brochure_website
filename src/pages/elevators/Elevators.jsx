@@ -16,15 +16,15 @@ export default function Elevators() {
   return (
     <>
       <Seo
-        title="Elevators"
-        description="Passenger, goods, stretcher and home lifts from Lakshmi Lifts, Coimbatore: what each is for, the loads and speeds, and the drives we fit."
+        title="Products"
+        description="Home, passenger, hospital, hydraulic, goods and commercial lifts from Lakshmi Lifts, Coimbatore: what each is for, the loads and speeds, and the drives we fit."
         jsonLd={breadcrumbLd([
           { name: 'Home', path: '/' },
-          { name: 'Elevators', path: '/elevators' },
+          { name: 'Products', path: '/elevators' },
         ])}
       />
       <PageHead
-        title="Four kinds of lift, each sized to its building"
+        title="Six kinds of lift, each sized to its building"
         lead="Every lift we build starts from a measured shaft and the way the building is used. Choose the type closest to yours; we confirm the size at the site survey."
       />
 

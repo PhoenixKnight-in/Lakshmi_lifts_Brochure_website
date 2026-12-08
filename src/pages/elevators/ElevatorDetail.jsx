@@ -1,24 +1,23 @@
 import { useParams } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import Seo from '../../components/ui/Seo.jsx';
-import PageHead from '../../components/blocks/PageHead.jsx';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.jsx';
 import Section, { SectionHead } from '../../components/ui/Section.jsx';
 import Button from '../../components/ui/Button.jsx';
-import Photo from '../../components/ui/Photo.jsx';
 import SpecTable from '../../components/ui/SpecTable.jsx';
 import Faq from '../../components/ui/Faq.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Demo from '../../components/ui/Demo.jsx';
 import TextLink from '../../components/ui/TextLink.jsx';
 import ShaftDrawing from '../../components/blocks/ShaftDrawing.jsx';
-import Gallery from '../../components/blocks/Gallery.jsx';
-import DesignSwatch from '../../components/blocks/DesignSwatch.jsx';
+import ProductGallery from '../../components/blocks/ProductGallery.jsx';
+import CallbackDialog from '../../components/blocks/CallbackDialog.jsx';
 import QuoteCta from '../../components/blocks/QuoteCta.jsx';
 import NotFound from '../not-found/NotFound.jsx';
 import { elevators, elevatorBySlug, driveInfo } from '../../data/elevators.js';
-import { designs } from '../../data/designs.js';
 import { faqs } from '../../data/faqs.js';
 import { breadcrumbLd } from '../../lib/seo.js';
+import head from '../../components/blocks/PageHead.module.css';
 import styles from './ElevatorDetail.module.css';
 
 /** Index of the spec row the drawing shows, matched on its shaft size. */
@@ -35,10 +34,9 @@ export default function ElevatorDetail() {
 
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Elevators', path: '/elevators' },
+    { name: 'Products', path: '/elevators' },
     { name: e.name, path: `/elevators/${e.slug}` },
   ];
-  const picks = e.designs.map((id) => designs.find((d) => d.id === id)).filter(Boolean);
   const questions = [...(faqs[e.slug] ?? []), ...faqs.general];
   const others = elevators.filter((o) => o.slug !== e.slug);
   const row = drawnRow(e.specs);
@@ -51,26 +49,50 @@ export default function ElevatorDetail() {
         description={`${e.summary} Designed, built, installed and serviced by Lakshmi Lifts.`}
         jsonLd={breadcrumbLd(crumbs)}
       />
-      <PageHead crumbs={crumbs} floorCode={e.code} title={e.name} lead={e.summary}>
-        <div className={styles.headActions}>
-          <Button to={`/quote?type=${e.slug}`} icon={ArrowRight}>
-            Request a quote
-          </Button>
-          <Button href="#sizes" variant="secondary">
-            See sizes
-          </Button>
-        </div>
-      </PageHead>
 
-      {/* Overview: photograph, intro, key figures */}
+      {/* Product top: photographs beside the name, specification and the two actions */}
+      <header className={styles.top}>
+        <div className="wrap">
+          <Breadcrumbs items={crumbs} />
+          <div className={styles.product}>
+            <ProductGallery slots={e.gallery} label={`${e.name}: photographs`} />
+            <div className={styles.info}>
+              <p className={head.floor}>
+                <span className={head.code}>{e.code}</span>
+                <span>Products</span>
+              </p>
+              <h1 className={styles.title}>{e.name}</h1>
+              <p className={`lead ${styles.lead}`}>{e.summary}</p>
+              <Demo when={e.summarySpecs.demo}>
+                <table className={styles.specs}>
+                  <caption className={styles.specsTitle}>Specification</caption>
+                  <tbody>
+                    {e.summarySpecs.rows.map(([k, v]) => (
+                      <tr key={k}>
+                        <th scope="row">{k}</th>
+                        <td>{v}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Demo>
+              <div className={styles.actions}>
+                <Button to={`/quote?type=${e.slug}`} icon={ArrowRight}>
+                  Send an inquiry
+                </Button>
+                <CallbackDialog product={e.name} />
+              </div>
+              <TextLink to="/credits" className={styles.credit}>
+                Photograph credits
+              </TextLink>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Where it is used and what comes with it */}
       <Section id="overview" labelledBy="overview-title">
-        <div className={styles.overview}>
-          <Photo
-            slot={e.photo}
-            priority
-            sizes="(max-width: 900px) 100vw, 58vw"
-            className={styles.heroPhoto}
-          />
+        <div className={styles.split}>
           <div className={styles.overviewBody}>
             <SectionHead id="overview-title" floor={n(1)} title="Where it is used" align="stack" />
             <p className={styles.intro}>{e.intro}</p>
@@ -79,40 +101,25 @@ export default function ElevatorDetail() {
                 <li key={u}>{u}</li>
               ))}
             </ul>
-            <dl className={styles.keyFacts}>
-              <div>
-                <dt>Capacity</dt>
-                <dd>{e.capacity}</dd>
-              </div>
-              <div>
-                <dt>Speed</dt>
-                <dd>{e.speed}</dd>
-              </div>
-            </dl>
           </div>
+          <ul role="list" className={styles.features}>
+            {e.features.map((f) => (
+              <li key={f.title} className={styles.feature}>
+                <h3 className={styles.featureTitle}>{f.title}</h3>
+                <p>{f.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
-      {/* Features */}
-      <Section id="features" tone="alt" labelledBy="features-title">
-        <SectionHead id="features-title" floor={n(2)} title="What comes with every one" />
-        <ul role="list" className={styles.features}>
-          {e.features.map((f) => (
-            <li key={f.title} className={styles.feature}>
-              <h3 className={styles.featureTitle}>{f.title}</h3>
-              <p>{f.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       {/* Sizes: the shaft drawing beside the spec table */}
-      <Section id="sizes" labelledBy="sizes-title">
+      <Section id="sizes" tone="alt" labelledBy="sizes-title">
         <SectionHead
           id="sizes-title"
-          floor={n(3)}
+          floor={n(2)}
           title="Sizes and the shaft each one needs"
-          lead="Typical sizes. The highlighted row is drawn below; we confirm every dimension at the site survey."
+          lead="Typical sizes. The highlighted row is drawn here; we confirm every dimension at the site survey."
         />
         <Demo className={styles.sizes}>
           <ShaftDrawing {...e.specs.drawing} title={`${e.name}: shaft plan`} />
@@ -126,11 +133,11 @@ export default function ElevatorDetail() {
       </Section>
 
       {/* Drives */}
-      <Section id="drives" tone="alt" labelledBy="drives-title">
+      <Section id="drives" labelledBy="drives-title">
         <div className={styles.split}>
           <SectionHead
             id="drives-title"
-            floor={n(4)}
+            floor={n(3)}
             title="Drives we fit"
             lead="The drive decides how the lift rides, what it costs to run and whether it needs a machine room."
             align="stack"
@@ -146,67 +153,24 @@ export default function ElevatorDetail() {
         </div>
       </Section>
 
-      {/* Photographs */}
-      <Section id="photos" labelledBy="photos-title">
-        <SectionHead
-          id="photos-title"
-          floor={n(5)}
-          title="Doors, cars and machinery"
-          lead="Reference photographs while our own project photographs are prepared."
-          action={<TextLink to="/credits">Photo credits</TextLink>}
-        />
-        <Gallery slots={e.gallery} label={`${e.name}: photographs`} />
-      </Section>
-
-      {/* Finishes */}
-      <Section id="finishes" tone="alt" labelledBy="finishes-title">
-        <SectionHead
-          id="finishes-title"
-          floor={n(6)}
-          title="Finishes often chosen for this lift"
-          action={<TextLink to="/designs">All design options</TextLink>}
-        />
-        <ul role="list" className={styles.finishes}>
-          {picks.map((d) => (
-            <li key={d.id}>
-              {d.photo ? (
-                <Card
-                  to={`/designs#${d.id}`}
-                  photo={d.photo}
-                  sizes="(max-width: 900px) 50vw, 22vw"
-                  title={d.name}
-                  text={d.text}
-                />
-              ) : (
-                <div className={styles.swatchCard}>
-                  <DesignSwatch kind={d.swatch} group={d.group} />
-                  <h3 className={styles.swatchTitle}>{d.name}</h3>
-                  <p className={styles.swatchText}>{d.text}</p>
-                  <TextLink to={`/designs#${d.id}`}>View option</TextLink>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       {/* Questions */}
-      <Section id="questions" labelledBy="faq-title">
+      <Section id="questions" tone="alt" labelledBy="faq-title">
         <div className={styles.split}>
-          <SectionHead id="faq-title" floor={n(7)} title="Questions we are asked" align="stack" />
+          <SectionHead id="faq-title" floor={n(4)} title="Questions we are asked" align="stack" />
           <Faq items={questions} />
         </div>
       </Section>
 
       {/* Other lifts */}
-      <Section id="other-lifts" tone="alt" labelledBy="others-title">
-        <SectionHead id="others-title" floor={n(8)} title="Other lifts we build" />
+      <Section id="other-lifts" labelledBy="others-title">
+        <SectionHead id="others-title" floor={n(5)} title="Other lifts we build" />
         <ul role="list" className={styles.others}>
           {others.map((o) => (
             <li key={o.slug}>
               <Card
                 to={`/elevators/${o.slug}`}
                 photo={o.photo}
+                sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 20vw"
                 meta={[o.code, o.capacity]}
                 title={o.name}
               />

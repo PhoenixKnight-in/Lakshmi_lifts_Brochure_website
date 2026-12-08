@@ -86,7 +86,7 @@ test.describe('quote form', () => {
     await page.route('https://api.web3forms.com/submit', (route) =>
       route.fulfill({ json: { success: true } }),
     );
-    await page.goto(`${SEND}/quote?type=goods&design=collapsible-gate`);
+    await page.goto(`${SEND}/quote?type=goods`);
     await expect(page.getByLabel('Goods lift')).toBeChecked();
 
     // Step 1 needs a building type
@@ -96,9 +96,8 @@ test.describe('quote form', () => {
     await page.getByLabel('Floors the lift serves').fill('3');
     await page.getByRole('button', { name: /Next: your site/ }).click();
 
-    // Step 2: heading focused, design chip carried over
+    // Step 2: heading focused
     await expect(page.getByRole('heading', { name: /Your site/ })).toBeFocused();
-    await expect(page.getByText('Collapsible gate')).toBeVisible();
     await page.getByLabel('Town').selectOption('Tiruppur');
     await page.getByLabel('In one to three months').check();
     await page.getByRole('button', { name: /Next: your details/ }).click();

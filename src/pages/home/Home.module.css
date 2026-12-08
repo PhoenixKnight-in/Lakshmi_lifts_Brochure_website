@@ -51,50 +51,6 @@
   font-size: var(--t-small);
 }
 
-/* Figures band */
-/* G.03 Modernization */
-.modern {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--s-10);
-  align-items: center;
-}
-
-.modernCopy {
-  display: grid;
-  gap: var(--s-6);
-  justify-items: start;
-}
-
-.modernCopy > header {
-  margin-block-end: 0;
-}
-
-.bodyText {
-  color: var(--text-2);
-  max-width: var(--measure);
-}
-
-.ticks {
-  display: grid;
-  gap: var(--s-2);
-}
-
-.ticks li {
-  position: relative;
-  padding-inline-start: var(--s-6);
-}
-
-.ticks li::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: 0.7em;
-  width: 12px;
-  height: 1px;
-  background: var(--coral-600);
-}
-
 /* G.04 Services */
 .services {
   display: grid;
@@ -277,11 +233,11 @@
   line-height: 1.2;
 }
 
-/* G.07 Journal */
-.posts {
+/* G.01 Our products */
+.products {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-6);
+  gap: var(--s-9) var(--s-6);
 }
 
 /* G.08 Coverage */
@@ -330,19 +286,18 @@
 /* Closing */
 
 @media (max-width: 1000px) {
-  .clientGrid {
+  .clientGrid,
+  .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
   .intro,
-  .modern,
   .services,
   .why,
   .voices,
-  .coverage,
-  .posts {
+  .coverage {
     grid-template-columns: 1fr;
     gap: var(--s-8);
   }
@@ -356,7 +311,8 @@
 }
 
 @media (max-width: 560px) {
-  .whyGrid {
+  .whyGrid,
+  .products {
     grid-template-columns: 1fr;
   }
   .whyItem:nth-child(even) {

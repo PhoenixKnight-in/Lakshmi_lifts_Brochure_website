@@ -145,48 +145,48 @@ Redirects (`public/_redirects` + preview mirror): `/designs` → `/elevators`, `
 - [x] This section; §2, §5, §7, §9 updated; CLAUDE.md updated (layout, products, moments, rule changes)
 
 ### B. Real content and config
-- [ ] `site.js`: email lakshmiliftscbe@gmail.com; phones +91 73391 47773 (primary) and +91 73394 17773 (second, replaces `servicePhone`); WhatsApp = primary until confirmed; one office: Chinniyampalayam, Coimbatore, Tamil Nadu 641062 (demo Tiruppur branch removed); `demo` flags cleared on these
-- [ ] `socials`: Instagram, Facebook, Twitter (replaces LinkedIn), email; URLs stay demo until supplied
-- [ ] `stats` → real figures only: 50 happy customers, 100% satisfied customers; demo years/installs/AMC/response removed; tagline → "We provide quality products and services…" line
-- [ ] `data/about.js`: story → "We Lakshmi Lifts"; `expertise` (4) and `approach` (4); `purpose` → client vision and mission; demo milestone timeline in `proof.js` removed
-- [ ] LocalBusiness JSON-LD gains phone, email, address
-- [ ] `data/enquiry.js` requirement options → six types + Maintenance (AMC) + Repair/modernization + Other
+- [x] `site.js`: email lakshmiliftscbe@gmail.com; phones +91 73391 47773 (primary) and +91 73394 17773 (`phone2`, shown as "Or call", replaces `servicePhone`); WhatsApp = primary, still `demo` until the client confirms which number has WhatsApp; one office: Chinniyampalayam, Coimbatore, Tamil Nadu 641062 (demo Tiruppur branch removed; Tiruppur stays a service town); `demo` cleared on phones, email, office
+- [x] `socials`: Instagram, Facebook, Twitter (replaces LinkedIn), URLs demo until supplied. *Deviation:* Gmail is not a social entry, since the email address is already listed in the footer and on Contact
+- [x] `stats` → 50 happy customers, 100% satisfied customers; demo figures removed. *Deviation:* the short SEO tagline is kept; the client's "We provide quality products and services…" statement is `site.promise`, shown beside the figures
+- [x] `data/about.js`: story "We are Lakshmi Lifts", `expertise` (4), `approach` (4), `purpose` (client vision and mission, not demo); `values` and `milestones` removed from `proof.js`, `differentiators` removed (Home uses `expertise`)
+- [x] LocalBusiness JSON-LD carries phone, email, street/district, city, postcode (it adds each fact only once it is no longer demo)
+- [x] `data/enquiry.js`: six types + Maintenance (AMC) + Repair or modernization + Something else
 
 ### C. Remove Designs, Journal, Modernization
-- [ ] Delete `pages/designs|journal|modernization`, `data/designs.js`, `data/posts/`, `data/modernization.js`, `DesignSwatch` (keep `Lightbox`)
-- [ ] Unhook `router.jsx`, `floors.js` (renumber; drop `/journal/` extra and unused `navFloors`), `scripts/routes.mjs`, `scripts/demo-report.mjs`, Header links + "Doors, cars and panels", Footer `company`, ElevatorDetail Finishes, QuoteForm design picker / `?design=` / "Browse designs"
-- [ ] Home: G.03 modernization and G.07 journal sections removed
-- [ ] Redirects for the removed URLs
+- [x] Deleted `pages/designs|journal|modernization`, `data/designs.js`, `data/posts.js`, `data/modernization.js`, `DesignSwatch` (Lightbox kept; it now takes `{slot}` or `{node}` items)
+- [x] Unhooked router, `floors.js` (renumbered; `navFloors` kept, NotFound uses it), `routes.mjs`, `demo-report.mjs`, Header links + panel link, Footer, ElevatorDetail Finishes, QuoteForm design picker / `?design=` (old drafts drop the key)
+- [x] Home: modernization and journal sections removed
+- [x] 301 redirects in `public/_redirects`, mirrored by router `redirect` loaders and the preview middleware; e2e-tested
 
 ### D. Six products and the product page
-- [ ] `elevators.js`: Home 2A, Passenger 2B, Hospital 2C (stretcher renamed, slug `hospital`), Hydraulic 2D (new), Goods 2E, Commercial 2F (new); `specs.summary` per type (usage, material, drive type, power supply, safety device, capacity, speed), demo; `faqs.js` keys updated
-- [ ] Stand-in photos for `hydraulic` and `commercial` (+3 gallery slots each) via taste `photos.mjs`; `photos.js` meta and `credits.js` updated
-- [ ] `ElevatorDetail` top: breadcrumbs → product gallery (main image, thumbnail rail, prev/next, opens `Lightbox`) beside name, summary, spec summary table, "Send an inquiry" (→ `/quote?type=`) and "Request a call back"
-- [ ] `CallbackDialog`: name + phone, type prefilled; reuses `Dialog`, `useForm`, `web3forms.js`, WhatsApp hand-off without a key
-- [ ] Below the top: features, sizes (shaft drawing + full spec table), drives, FAQs, other lifts (5), QuoteCta; old Photos section removed
-- [ ] Hub, header dropdown ("Compare all six types"), footer and mobile menu show six; comparison table checked at 390
+- [x] `elevators.js`: Home 2A, Passenger 2B, Hospital 2C (slug `hospital`), Hydraulic 2D, Goods 2E, Commercial 2F; `summarySpecs` (usage, material, drive type, power supply, safety devices, capacity, speed), demo; `faqs.js` keys updated
+- [x] Photo slots `hospital` (renamed), `hydraulic`, `commercial`, `modernize-after`, `hero-home`, `hero-buildings`, `hero-service`. *Deviation:* these are copies of existing licensed stand-ins (credited from their source entry in `credits.js`), not new downloads; galleries reuse existing slots. They exist so the client can drop real photos in 1:1
+- [x] `ElevatorDetail` top: breadcrumbs → `ProductGallery` (main image, thumbnail rail, prev/next, Lightbox; only the current photo loads) beside floor plate, name, summary, specification table, "Send an inquiry" (→ `/quote?type=`) and "Request a call back"
+- [x] `CallbackDialog`: name, phone, optional time, consent, honeypot; `useForm` + `web3forms.js`; hand-off to WhatsApp/email without a key
+- [x] Below: where used + features, sizes (shaft drawing + full spec table), drives, FAQs, other lifts (5), QuoteCta
+- [x] Hub, header dropdown ("Compare all products"), footer and mobile menu list six; `/elevators` passes the responsive audit at 320–1920
 
 ### E. Home page
-- [ ] `blocks/HeroSlider` + `data/hero-slides.js`: 4 slides (eyebrow, headline, lead, "Contact us" + "Request a quote"), slide 1 priority image, others lazy; carousel semantics (`aria-roledescription`, labelled slides, live region off while playing); no invented badges or seals
-- [ ] Order: HeroSlider → Our products (6 photo cards, `Card` recipe, replaces `ProductDirectory`) → Introduction → Figures → Services → Why us (Our expertise) → Testimonials + clients (demo) → Coverage → Vision and mission → QuoteCta
-- [ ] `blocks/VisionMission` (two panels, cream + forest) shared with About
+- [x] `HeroSlider` + `data/hero-slides.js`: 4 slides, each with "Contact us" and a slide-specific link (products, home lifts, passenger lifts, services); slide 1 priority image; carousel semantics, inactive slides `inert`; pause button, arrows (hidden ≤400px where pause + dots suffice), dots; pauses on hover/focus; no autoplay under reduced motion; real figures only in the bar
+- [x] Order: HeroSlider → Our products (G.01, six `Card`s) → Introduction → Figures → Services → Our expertise → Testimonials + clients (demo) → Coverage → Vision and mission → QuoteCta. Old `HomeHero`/`ProductDirectory` deleted
+- [x] `VisionMission` (cream + forest panels) on Home (G.07) and About (1.05)
 
 ### F. Services
-- [ ] Repair chapter (`#repair`): `BeforeAfter` (`modernize-before` / new `modernize-after`) replaces the static photo; "Plan a repair or upgrade" → `/quote?type=modernization`
+- [x] Repair chapter: `BeforeAfter` (`modernize-before` / `modernize-after`, demo-marked as stand-ins) + "Plan a repair or upgrade" → `/quote?type=modernization`
 
 ### G. About, Certificates, Brochure
-- [ ] About: PageHead → We Lakshmi Lifts → Figures → Our expertise → Our proactive approach → certificates teaser → Vision and mission → service line → QuoteCta
-- [ ] `/certificates`: grid from `data/certificates.js`, `Lightbox` viewer; `scripts/watermark.mjs` (sharp) makes watermarked ≤1200px images; until scans arrive, lists credential names (demo)
-- [ ] `/brochure`: cover + contents + "Download the brochure (PDF, n MB)" from `site.brochure`; until the PDF arrives, "Ask for the brochure on WhatsApp" instead (demo, no dead link)
-- [ ] Both routes in `router.jsx`, `floors.js`, `routes.mjs`, header, mobile menu, footer
+- [x] About: PageHead → story → Figures → Our expertise → Our proactive approach → Licences (→ `/certificates`) → Vision and mission → Call us (both numbers) → QuoteCta
+- [x] `/certificates`: `data/certificates.js` (3, demo); "Scan to follow" tiles until scans exist; `npm run certificates` (`scripts/watermark-certificates.mjs`, sharp) turns `certificates-src/` (git-ignored) into watermarked ≤1200px WebP in `src/assets/certificates/`; images open in the Lightbox, no drag, no context menu, no file link; the page says copies can be asked for
+- [x] `/brochure`: cover + contents; "Download the brochure" appears once `site.brochure.file` is set; until then "Ask for it on WhatsApp" / "Ask by email" (demo)
+- [x] Both routes in router, floors (4, 5), `routes.mjs`, header, mobile menu, footer, sitemap
 
 ### H. Floating actions
-- [ ] Three square tiles (WhatsApp, Call, Instagram) bottom-right on desktop; ≤1100px bottom bar with three coloured segments (+ coral Quote ≤640px); footer socials get icons
+- [x] Separate 64px tiles in `--brand-whatsapp` / `--brand-call` / `--brand-instagram` (white label ≥4.9:1, in `contrast.mjs`); ≤1100px coloured bottom bar, + coral Quote ≤640px; hidden on `/quote` and `/contact`; footer socials use `BrandIcon` (lucide 1.x has no brand glyphs)
 
 ### I. Tests and QA
-- [ ] Update `pages.spec.js` (drop designs/journal tests), `home.spec.js` (menu target, before/after → `/services`, slider tests), `floors.test.js` (new floors)
-- [ ] New e2e: product gallery + lightbox by keyboard; call-back dialog (errors, mocked 200, no-key hand-off); certificates (lightbox, no download link); brochure button state; redirects; floating action hrefs
-- **Accept:** lint, unit, contrast, build green; e2e + axe clean on every route (desktop + mobile); linkinator 0 broken; `npm run responsive` no issues; demo-report lists exactly §7; screenshots at 390/768/1440 reviewed; copy-lint clean or waived.
+- [x] `pages.spec.js` (designs/journal tests dropped; redirects; product gallery; spec table; inquiry prefill; call back hand-off + mocked send; certificates view-only; brochure; floating actions), `home.spec.js` (products menu, mobile menu → Certificates, products below hero, vision/mission position, slider arrows/dots/pause/reduced motion, before/after on `/services`), `floors.test.js`, `forms.spec.js` (design prefill removed)
+- [x] Results 2026-12-09: lint + Prettier clean; contrast all pass; unit 4/4; build 17 routes; e2e 105 passed, 3 skipped (device-specific), axe 0 serious/critical on every route, desktop + mobile; linkinator 342 links, 0 broken; `npm run responsive` no issues (fixed: tile labels 11→12px, slider dots 44px, 320px control overflow); demo-report lists §7 items (49 fields + 28 stand-in photos); screenshots at 1440, 768 and 390 reviewed (fixed: product photo 4:3 when stacked ≤900px; compact certificate placeholders; hero height leaves room for the phone bar)
+- [ ] Not yet run: taste copy-lint on client copy (waivers recorded in `.taste-skill/waivers.json` ahead of it)
 
 ## 5. Pass 3 — Animations, elevator transitions, responsive behaviour *(deps: Pass 2, round 1)*
 - [ ] IntroDoors: CSS hairline-steel leaves in a landing frame with floor display; indicator ticks to G → doors part (900ms) → frame recedes (400ms); ≤2.2s total; Skip button + Esc + click; once per session; off under reduced motion / no JS; hero DOM beneath — doors open onto slide 1 of the hero slider, which starts autoplay only after the intro ends

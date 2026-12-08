@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, Mail, Clock, Wrench } from 'lucide-react';
+import { Phone, MessageCircle, Mail, Clock } from 'lucide-react';
 import Seo from '../../components/ui/Seo.jsx';
 import PageHead from '../../components/blocks/PageHead.jsx';
 import Section, { SectionHead } from '../../components/ui/Section.jsx';
@@ -19,16 +19,16 @@ export default function Contact() {
     {
       id: 'phone',
       Icon: Phone,
-      label: 'Sales and enquiries',
+      label: 'Call us',
       value: site.contact.phone.display,
       href: telHref(),
     },
     {
-      id: 'service',
-      Icon: Wrench,
-      label: 'Breakdowns and service',
-      value: site.contact.servicePhone.display,
-      href: telHref(site.contact.servicePhone),
+      id: 'phone2',
+      Icon: Phone,
+      label: 'Or call',
+      value: site.contact.phone2.display,
+      href: telHref(site.contact.phone2),
     },
     {
       id: 'whatsapp',
@@ -51,7 +51,7 @@ export default function Contact() {
     <>
       <Seo
         title="Contact"
-        description="Call, WhatsApp or email Lakshmi Lifts in Coimbatore and Tiruppur, or send an enquiry about a new lift, a service contract or a repair."
+        description="Call, WhatsApp or email Lakshmi Lifts in Chinniyampalayam, Coimbatore, or send an enquiry about a new lift, a service contract or a repair."
         jsonLd={organizationLd()}
       />
       <PageHead
@@ -65,7 +65,7 @@ export default function Contact() {
             <h2 id="ways-title" className="visually-hidden">
               Ways to reach us
             </h2>
-            <Demo as="ul" role="list" className={styles.ways}>
+            <Demo as="ul" role="list" when={site.contact.whatsapp.demo} className={styles.ways}>
               {ways.map(({ id, Icon, label, value, href, external }) => (
                 <li key={id}>
                   <a
@@ -100,7 +100,7 @@ export default function Contact() {
       <Section id="offices" tone="alt" labelledBy="offices-title">
         <SectionHead
           id="offices-title"
-          floor="8.01"
+          floor="7.01"
           title="Find us"
           lead="Visits to the works are welcome by appointment: see doors, panels and finishes before you choose."
         />
@@ -111,7 +111,7 @@ export default function Contact() {
         <div className={styles.coverage}>
           <SectionHead
             id="coverage-title"
-            floor="8.02"
+            floor="7.02"
             title="Where we work"
             lead={locations.map((l) => l.name).join(', ')}
             action={<TextLink to="/service-areas">Service areas</TextLink>}

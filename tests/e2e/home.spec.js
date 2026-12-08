@@ -45,14 +45,24 @@ test.describe('home page', () => {
     await expect(page.locator('a[href="#"]')).toHaveCount(0);
   });
 
-  test('before/after slider responds to the keyboard', async ({ page }) => {
+  test('our six products sit directly below the hero', async ({ page }) => {
     await page.goto('/');
-    const range = page.getByLabel(/Compare before and after/);
-    await range.focus();
-    await page.keyboard.press('End');
-    await expect(range).toHaveValue('100');
-    await page.keyboard.press('Home');
-    await expect(range).toHaveValue('0');
+    const products = page.locator('#products');
+    await expect(products.getByRole('heading', { name: 'Our products' })).toBeVisible();
+    await expect(products.locator('li a[href^="/elevators/"]')).toHaveCount(6);
+    const next = await page.evaluate(
+      () => document.querySelector('[aria-roledescription="carousel"]').nextElementSibling?.id,
+    );
+    expect(next).toBe('products');
+  });
+
+  test('vision and mission come just before the closing contact band', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Our vision', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Our mission', exact: true })).toBeVisible();
+    // The last section in main is the quote band; vision and mission sit right before it
+    const ids = await page.$$eval('main > section', (s) => s.map((el) => el.id));
+    expect(ids.at(-2)).toBe('vision-mission');
   });
 
   test('contact links use tel, wa.me and mailto', async ({ page }) => {
@@ -63,11 +73,74 @@ test.describe('home page', () => {
   });
 });
 
+test.describe('hero slider', () => {
+  const dot = (page, n) => page.getByRole('button', { name: new RegExp(`^Show slide ${n}:`) });
+
+  test('arrows and dots change the slide; only the current slide is exposed', async ({ page }) => {
+    await page.goto('/');
+    const carousel = page.locator('[aria-roledescription="carousel"]');
+    await expect(carousel.locator('[aria-roledescription="slide"]')).toHaveCount(4);
+    await expect(dot(page, 1)).toHaveAttribute('aria-current', 'true');
+    await page.getByRole('button', { name: 'Pause the slides' }).click();
+    await page.getByRole('button', { name: 'Next slide' }).click();
+    await expect(dot(page, 2)).toHaveAttribute('aria-current', 'true');
+    await expect(carousel.getByRole('group', { name: '2 of 4' })).not.toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+    await expect(
+      carousel.getByRole('group', { name: '1 of 4', includeHidden: true }),
+    ).toHaveAttribute('aria-hidden', 'true');
+    await page.getByRole('button', { name: 'Previous slide' }).click();
+    await page.getByRole('button', { name: 'Previous slide' }).click();
+    await expect(dot(page, 4)).toHaveAttribute('aria-current', 'true');
+    await dot(page, 3).click();
+    await expect(dot(page, 3)).toHaveAttribute('aria-current', 'true');
+    // Every slide offers "Contact us"
+    await expect(
+      carousel.getByRole('group', { name: '3 of 4' }).getByRole('link', { name: 'Contact us' }),
+    ).toHaveAttribute('href', '/contact');
+  });
+
+  test('the pause button stops the slides advancing', async ({ page }) => {
+    await page.goto('/');
+    const pause = page.getByRole('button', { name: 'Pause the slides' });
+    await pause.click();
+    await expect(page.getByRole('button', { name: 'Play the slides' })).toBeVisible();
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(7000);
+    await expect(dot(page, 1)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('does not autoplay under reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'Play the slides' })).toBeVisible();
+    await page.waitForTimeout(7000);
+    await expect(dot(page, 1)).toHaveAttribute('aria-current', 'true');
+  });
+});
+
+test.describe('services', () => {
+  test('repair chapter has a keyboard before/after slider', async ({ page }) => {
+    await page.goto('/services#repair');
+    const range = page.locator('#repair').getByLabel(/Compare before and after/);
+    await range.focus();
+    await page.keyboard.press('End');
+    await expect(range).toHaveValue('100');
+    await page.keyboard.press('Home');
+    await expect(range).toHaveValue('0');
+    await expect(
+      page.locator('#repair').getByRole('link', { name: 'Plan a repair or upgrade' }),
+    ).toHaveAttribute('href', '/quote?type=modernization');
+  });
+});
+
 test.describe('navigation chrome', () => {
-  test('elevators menu opens, closes with Escape and navigates', async ({ page, isMobile }) => {
+  test('products menu opens, closes with Escape and navigates', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop menu');
     await page.goto('/');
-    const btn = page.getByRole('button', { name: 'Elevators' });
+    const btn = page.getByRole('button', { name: 'Products' });
     await btn.click();
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Escape');
@@ -89,14 +162,14 @@ test.describe('navigation chrome', () => {
     await page.getByRole('button', { name: 'Menu' }).click();
     const dialog = page.getByRole('dialog', { name: 'Site menu' });
     await expect(dialog).toBeVisible();
-    await dialog.getByRole('link', { name: /Modernization/ }).click();
-    await expect(page).toHaveURL(/\/modernization$/);
+    await dialog.getByRole('link', { name: /Certificates/ }).click();
+    await expect(page).toHaveURL(/\/certificates$/);
     await expect(dialog).toBeHidden();
   });
 
   test('floor indicator follows the route', async ({ page }) => {
     await page.goto('/services');
-    await expect(page.getByRole('status')).toContainText('Floor 4, Services');
+    await expect(page.getByRole('status')).toContainText('Floor 3, Services');
   });
 
   test('unknown routes show the service floor page', async ({ page }) => {

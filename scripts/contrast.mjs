@@ -37,6 +37,10 @@ const pairs = [
   ['coral-500', 'forest-900', 3, 'coral marks on dark'],
   ['forest-800', 'cream-50', 7, 'forest links on page'],
   ['danger', 'cream-50', 4.5, 'error text'],
+  ['white', 'brand-whatsapp', 4.5, 'WhatsApp floating button label'],
+  ['white', 'brand-call', 4.5, 'Call floating button label'],
+  ['white', 'brand-instagram', 4.5, 'Instagram floating button label'],
+  ['cream-50', 'forest-950', 7, 'hero slider text on the darkest scrim'],
 ];
 
 let failed = 0;

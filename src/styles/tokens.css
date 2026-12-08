@@ -42,6 +42,12 @@
   --danger: #a3352a;
   --ok: #2f5d4a;
 
+  /* Brand colours for the floating contact buttons only (client change round 1).
+     Darkened from the brands' own shades so white icons and labels pass 4.5:1. */
+  --brand-whatsapp: #1a7f4b;
+  --brand-call: #1a66c9;
+  --brand-instagram: #c13584;
+
   /* Roles */
   --bg: var(--cream-50);
   --bg-alt: var(--cream-100);
@@ -55,6 +61,9 @@
   --on-dark: var(--cream-50);
   --on-dark-2: var(--forest-200);
   --hairline-dark: rgb(247 242 232 / 0.16);
+  /* Shade over hero photographs so cream text stays legible (one hue, varying opacity) */
+  --scrim-strong: rgb(15 31 24 / 0.84);
+  --scrim-soft: rgb(15 31 24 / 0.2);
   --action: var(--coral-600);
   --action-hover: var(--coral-700);
   --focus: var(--coral-600);

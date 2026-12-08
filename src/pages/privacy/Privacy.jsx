@@ -3,7 +3,7 @@ import PageHead from '../../components/blocks/PageHead.jsx';
 import Section from '../../components/ui/Section.jsx';
 import Demo from '../../components/ui/Demo.jsx';
 import { privacy } from '../../data/privacy.js';
-import { site } from '../../config/site.js';
+import { site, officeLine } from '../../config/site.js';
 import { mailHref } from '../../lib/contact-links.js';
 import { slugify, dateFmt } from '../../lib/text.js';
 import styles from './Privacy.module.css';
@@ -41,7 +41,7 @@ export default function Privacy() {
               Contact
             </h2>
             <p>
-              {site.name}, {site.offices[0].district}, {site.offices[0].city}. Email{' '}
+              {site.name}, {officeLine(site.offices[0])}. Email{' '}
               <a href={mailHref('Privacy request')}>{site.contact.email.value}</a>.
             </p>
           </section>

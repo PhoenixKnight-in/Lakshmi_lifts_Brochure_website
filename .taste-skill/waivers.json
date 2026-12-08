@@ -1,0 +1,28 @@
+{
+  "waivers": [
+    {
+      "rule": "copy-lint (hype words, long sentences)",
+      "scope": "src/data/about.js (story, expertise, approach, purpose), site.promise",
+      "reason": "Client-supplied copy from Doc_changes (2026-12-08), used as written with only typos fixed. The client brief overrides the copy rules for this text.",
+      "added": "2026-12-09"
+    },
+    {
+      "rule": "palette: colours outside the brand ramp",
+      "scope": "--brand-whatsapp, --brand-call, --brand-instagram (FloatingActions only)",
+      "reason": "Client asked for WhatsApp green, call blue and Instagram buttons. Solid shades darkened so white labels pass 4.5:1, checked in scripts/contrast.mjs. No gradients.",
+      "added": "2026-12-09"
+    },
+    {
+      "rule": "real-format contact details instead of .example placeholders",
+      "scope": "src/config/site.js contact, email, offices",
+      "reason": "Real Lakshmi Lifts phones, email and address supplied by the client; links are built by lib/contact-links.js.",
+      "added": "2026-12-09"
+    },
+    {
+      "rule": "no sliders / auto-advancing content",
+      "scope": "src/components/blocks/HeroSlider.jsx",
+      "reason": "Client asked for a four-slide home hero. Opacity cross-fade only, pause button (WCAG 2.2.2), pauses on hover/focus, no autoplay under reduced motion.",
+      "added": "2026-12-09"
+    }
+  ]
+}

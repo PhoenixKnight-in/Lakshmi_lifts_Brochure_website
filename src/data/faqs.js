@@ -32,10 +32,22 @@ export const faqs = {
       a: 'Take the heaviest single load, add the trolley or pallet truck and the person moving it, and allow a margin. We check this at the survey.',
     },
   ],
-  stretcher: [
+  hospital: [
     {
       q: 'What size car does a stretcher need?',
       a: 'A car about 2.4 m deep takes a standard stretcher with staff at both ends. We confirm with your hospital equipment sizes.',
+    },
+  ],
+  hydraulic: [
+    {
+      q: 'How many floors can a hydraulic lift serve?',
+      a: 'Hydraulic lifts suit buildings up to about six floors. Above that, a traction lift is usually quicker and uses less power.',
+    },
+  ],
+  commercial: [
+    {
+      q: 'How many lifts does my building need?',
+      a: 'It depends on the number of floors, the people on each floor and the peak times. We work it out from your drawings and recommend the number, size and speed of cars.',
     },
   ],
   passenger: [

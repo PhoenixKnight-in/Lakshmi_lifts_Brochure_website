@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Button from '../../components/ui/Button.jsx';
 import { Field, Choices, ErrorSummary, Honeypot } from '../../components/ui/Field.jsx';
 import FormOutcome from '../../components/blocks/FormOutcome.jsx';
@@ -23,7 +23,6 @@ import {
   shaftStates,
   contactPrefs,
 } from '../../data/enquiry.js';
-import { designs } from '../../data/designs.js';
 import { locations } from '../../data/locations.js';
 import styles from './QuoteForm.module.css';
 
@@ -85,7 +84,6 @@ const blank = {
   town: '',
   timeline: '',
   shaft: '',
-  designs: [],
   notes: '',
   name: '',
   phone: '',
@@ -103,27 +101,22 @@ const readDraft = () => {
   }
 };
 
-const designName = (id) => designs.find((d) => d.id === id)?.name ?? id;
 const labelOf = (list, id) => list.find((o) => o.id === id)?.label ?? id;
 
 /**
  * Three-step quote request. Answers are kept in session storage so the visitor can leave to look
- * at designs and come back. `?type=` and `?design=` prefill the first answers.
+ * at the products and come back. `?type=` prefills the first answer.
  */
 export default function QuoteForm() {
   const [params] = useSearchParams();
   const [initial] = useState(() => {
-    const draft = readDraft();
+    const { designs: _old, ...draft } = readDraft();
     const type = params.get('type');
-    const picked = (params.get('design') ?? '')
-      .split(',')
-      .filter((id) => designs.some((d) => d.id === id));
     return {
       ...blank,
       ...draft,
       botcheck: false,
       ...(requirements.some((r) => r.id === type) ? { requirement: type } : {}),
-      designs: [...new Set([...(draft.designs ?? []), ...picked])],
     };
   });
   const f = useForm(initial, schema);
@@ -161,7 +154,6 @@ export default function QuoteForm() {
     Town: values.town,
     When: labelOf(timelines, values.timeline),
     'Lift shaft': values.shaft ? labelOf(shaftStates, values.shaft) : '',
-    Designs: values.designs.map(designName).join(', '),
     Notes: values.notes.trim(),
     Name: values.name.trim(),
     Phone: normalisePhone(values.phone),
@@ -323,36 +315,6 @@ export default function QuoteForm() {
             value={values.shaft}
             onChange={(v) => f.set('shaft', v)}
           />
-          <div className={styles.designs}>
-            <p className={styles.designsTitle}>Finishes you like</p>
-            {values.designs.length > 0 ? (
-              <ul role="list" className={styles.chips}>
-                {values.designs.map((id) => (
-                  <li key={id} className={styles.chip}>
-                    {designName(id)}
-                    <button
-                      type="button"
-                      className={styles.chipRemove}
-                      onClick={() =>
-                        f.set(
-                          'designs',
-                          values.designs.filter((x) => x !== id),
-                        )
-                      }
-                    >
-                      <X size={16} strokeWidth={1.5} aria-hidden="true" />
-                      <span className="visually-hidden">Remove {designName(id)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className={styles.muted}>None chosen yet.</p>
-            )}
-            <Link to="/designs" className={styles.inlineLink}>
-              Browse designs and add finishes
-            </Link>
-          </div>
           <Field
             id="f-notes"
             label="Anything else"
@@ -409,7 +371,6 @@ export default function QuoteForm() {
                 ],
                 ['Town', values.town, 1],
                 ['When', labelOf(timelines, values.timeline), 1],
-                ['Finishes', values.designs.map(designName).join(', ') || 'None chosen', 1],
               ].map(([k, v, s]) => (
                 <div key={k} className={styles.reviewRow}>
                   <dt>{k}</dt>

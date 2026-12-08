@@ -6,40 +6,31 @@
 export const floors = [
   { id: 'lobby', path: '/', code: 'G', level: 0, label: 'Lobby', nav: 'Home' },
   { id: 'about', path: '/about', code: '1', level: 1, label: 'About', nav: 'About' },
+  { id: 'elevators', path: '/elevators', code: '2', level: 2, label: 'Products', nav: 'Products' },
+  { id: 'services', path: '/services', code: '3', level: 3, label: 'Services', nav: 'Services' },
   {
-    id: 'elevators',
-    path: '/elevators',
-    code: '2',
-    level: 2,
-    label: 'Elevators',
-    nav: 'Elevators',
+    id: 'certificates',
+    path: '/certificates',
+    code: '4',
+    level: 4,
+    label: 'Certificates',
+    nav: 'Certificates',
   },
-  { id: 'designs', path: '/designs', code: '3', level: 3, label: 'Designs', nav: 'Designs' },
-  { id: 'services', path: '/services', code: '4', level: 4, label: 'Services', nav: 'Services' },
-  {
-    id: 'modernization',
-    path: '/modernization',
-    code: '5',
-    level: 5,
-    label: 'Modernization',
-    nav: 'Modernization',
-  },
-  { id: 'journal', path: '/journal', code: '6', level: 6, label: 'Journal', nav: 'Journal' },
+  { id: 'brochure', path: '/brochure', code: '5', level: 5, label: 'Brochure', nav: 'Brochure' },
   {
     id: 'service-areas',
     path: '/service-areas',
-    code: '7',
-    level: 7,
+    code: '6',
+    level: 6,
     label: 'Service areas',
     nav: 'Service areas',
   },
-  { id: 'contact', path: '/contact', code: '8', level: 8, label: 'Contact', nav: 'Contact' },
+  { id: 'contact', path: '/contact', code: '7', level: 7, label: 'Contact', nav: 'Contact' },
 ];
 
 const extra = [
   { prefix: '/elevators/', base: 'elevators' },
-  { prefix: '/journal/', base: 'journal' },
-  { prefix: '/quote', base: 'contact', code: '8', label: 'Quote' },
+  { prefix: '/quote', base: 'contact', label: 'Quote' },
 ];
 
 const service = { id: 'service', code: 'B1', level: -1, label: 'Service floor' };
@@ -58,6 +49,9 @@ export function floorFor(pathname) {
   return service;
 }
 
+/** Every floor above the lobby, for directory lists (404 page). */
+export const navFloors = floors.filter((f) => f.id !== 'lobby');
+
 /** 'up' | 'down' | 'none' between two pathnames. */
 export function travelDirection(from, to) {
   const a = floorFor(from).level;
@@ -65,9 +59,3 @@ export function travelDirection(from, to) {
   if (a === b) return 'none';
   return b > a ? 'up' : 'down';
 }
-
-export const navFloors = floors.filter((f) =>
-  ['about', 'elevators', 'designs', 'services', 'modernization', 'journal', 'contact'].includes(
-    f.id,
-  ),
-);

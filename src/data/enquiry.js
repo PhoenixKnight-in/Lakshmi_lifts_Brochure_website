@@ -1,15 +1,14 @@
 /* Options shared by the contact and quote forms. */
 
 export const requirements = [
-  { id: 'passenger', label: 'Passenger lift' },
-  { id: 'goods', label: 'Goods lift' },
-  { id: 'stretcher', label: 'Stretcher lift' },
   { id: 'home', label: 'Home lift' },
+  { id: 'passenger', label: 'Passenger lift' },
+  { id: 'hospital', label: 'Hospital lift' },
   { id: 'hydraulic', label: 'Hydraulic lift' },
-  { id: 'mrl', label: 'Machine-room-less lift' },
+  { id: 'goods', label: 'Goods lift' },
+  { id: 'commercial', label: 'Commercial lift' },
   { id: 'amc', label: 'Maintenance contract (AMC)' },
-  { id: 'modernization', label: 'Modernization of an older lift' },
-  { id: 'repair', label: 'Repair or breakdown' },
+  { id: 'modernization', label: 'Repair or modernization of an older lift' },
   { id: 'other', label: 'Something else' },
 ];
 

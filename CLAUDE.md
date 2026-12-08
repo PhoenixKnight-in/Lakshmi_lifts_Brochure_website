@@ -110,7 +110,8 @@ tests/          e2e/*.spec.js, unit/*.test.js
   - *Demo testimonials/clients.* Authorised by the user for design, flagged `demo: true`, removed or replaced before launch.
 - **Client change round 1 (2026-12-08) — client brief wins over the rules above:**
   - *Hero slider.* Four slides replace the single hero. Opacity cross-fade only, about 6s per slide, pause button (WCAG 2.2.2). It pauses on hover/focus, has arrows, dots and keyboard support, and does not autoplay under reduced motion or before the doors intro ends. It is the only auto-advancing element on the site.
-  - *Floating buttons.* Solid brand colours (WhatsApp green, call blue, Instagram magenta), defined as tokens in `tokens.css`. Shades are chosen so the white icon passes 3:1 and the pairs are checked in `contrast.mjs`. No gradients, icons stay lucide. This is the only place brand colours outside the palette appear.
+  - *Floating buttons.* Solid brand colours (WhatsApp green, call blue, Instagram magenta), defined as tokens in `tokens.css`. Shades are chosen so the white label passes 4.5:1 and the pairs are checked in `contrast.mjs`. No gradients. This is the only place brand colours outside the palette appear.
+  - *Brand glyphs.* lucide-react 1.x ships no brand icons, so `components/ui/BrandIcon.jsx` draws Instagram, Facebook and Twitter in lucide's stroke style (ISC paths from older lucide). Use it only for social links; everything else stays lucide.
   - *Client copy.* About, vision and mission text is used as the client wrote it, with only typos fixed. copy-lint hits on it are waived in `.taste-skill/waivers.json` as client-supplied.
   - *Certificates.* "View, not download" means watermarked images of at most 1200px in a lightbox: no PDF or original-file link, no download button, no drag or context-menu save. Screenshots cannot be prevented; say so, never promise otherwise.
   - *Product pages.* Specs only. No price, MOQ or trade rows unless the client supplies them.

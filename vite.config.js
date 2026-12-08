@@ -17,9 +17,31 @@ function staticHostPreview() {
       outDir = config.build.outDir;
     },
     configurePreviewServer(server) {
+      // 301 rules from _redirects (Netlify/Cloudflare format), so preview behaves like the host.
+      const rulesFile = join(outDir, '_redirects');
+      const moved = existsSync(rulesFile)
+        ? readFileSync(rulesFile, 'utf8')
+            .split(/\r?\n/)
+            .map((l) => l.trim().split(/\s+/))
+            .filter(([from, , status]) => from && status === '301')
+            .map(([from, to]) => ({ from, to }))
+        : [];
+      const matchMoved = (path) =>
+        moved.find(({ from }) =>
+          from.endsWith('/*')
+            ? path.startsWith(from.slice(0, -1))
+            : path.replace(/\/+$/, '') === from,
+        );
+
       server.middlewares.use((req, res, next) => {
         const path = decodeURIComponent(req.url.split('?')[0]);
         if (req.method !== 'GET' || /\.[a-z0-9]+$/i.test(path)) return next();
+        const rule = matchMoved(path);
+        if (rule) {
+          res.statusCode = 301;
+          res.setHeader('Location', rule.to);
+          return res.end();
+        }
         const page = join(outDir, path, 'index.html');
         if (path !== '/' && existsSync(page)) {
           res.setHeader('Content-Type', 'text/html; charset=utf-8');

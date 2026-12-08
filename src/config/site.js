@@ -2,6 +2,7 @@
   Business facts: the single source of truth for every phone, email, address and figure on the site.
   Anything marked `demo: true` is placeholder content for design and MUST be replaced with the
   client's real details before launch (`npm run demo-report` lists them).
+  Real values below came from the client's change document (2026-12-08).
 */
 
 export const site = {
@@ -13,67 +14,50 @@ export const site = {
   region: 'Tamil Nadu',
 
   contact: {
-    // DEMO: replace with the real numbers. Format: E.164 for links, display form for text.
-    phone: { e164: '+910000000000', display: '+91 00000 00000', demo: true },
-    servicePhone: { e164: '+910000000001', display: '+91 00000 00001', demo: true },
-    whatsapp: { e164: '910000000000', demo: true },
-    email: { value: 'enquiries@lakshmilifts.example', demo: true },
+    // Format: E.164 for links, display form for text.
+    phone: { e164: '+917339147773', display: '+91 73391 47773' },
+    phone2: { e164: '+917339417773', display: '+91 73394 17773' },
+    // DEMO: assumed to be the first number until the client confirms which one has WhatsApp.
+    whatsapp: { e164: '917339147773', demo: true },
+    email: { value: 'lakshmiliftscbe@gmail.com' },
     hours: { value: 'Monday to Saturday, 9:00 to 18:00', demo: true },
     breakdownLine: { value: 'Breakdown calls answered every day', demo: true },
   },
 
   offices: [
     {
-      id: 'head-office',
-      label: 'Head office and works',
-      street: 'Street address to be confirmed',
-      district: 'Sowripalayam',
+      id: 'office',
+      label: 'Office',
+      street: null, // street and door number not supplied yet
+      district: 'Chinniyampalayam',
       city: 'Coimbatore',
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sowripalayam+Coimbatore',
-      demo: true,
-    },
-    {
-      id: 'branch-tiruppur',
-      label: 'Tiruppur branch',
-      street: 'Street address to be confirmed',
-      district: 'Kumaranandapuram',
-      city: 'Tiruppur',
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kumaranandapuram+Tiruppur',
-      demo: true,
+      postcode: '641062',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chinniyampalayam+Coimbatore+641062',
     },
   ],
 
   socials: [
-    // DEMO: real profile URLs, or remove the entry.
+    // DEMO: real profile URLs from the client, or remove the entry.
     { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/', demo: true },
     { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/', demo: true },
-    { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/', demo: true },
+    { id: 'twitter', label: 'Twitter', url: 'https://x.com/', demo: true },
   ],
 
+  // Figures supplied by the client ("Milestones" in the change document).
   stats: [
-    { id: 'years', value: 25, suffix: '', label: 'years building lifts in Coimbatore', demo: true },
-    {
-      id: 'installs',
-      value: 1200,
-      suffix: '',
-      label: 'lifts installed and handed over',
-      demo: true,
-    },
-    {
-      id: 'amc',
-      value: 480,
-      suffix: '',
-      label: 'lifts on our service contracts today',
-      demo: true,
-    },
-    {
-      id: 'response',
-      value: 4,
-      suffix: ' h',
-      label: 'average breakdown response in the city',
-      demo: true,
-    },
+    { id: 'customers', value: 50, suffix: '', label: 'happy customers' },
+    { id: 'satisfied', value: 100, suffix: '%', label: 'satisfied customers' },
   ],
+
+  // The client's own statement, shown beside the figures.
+  promise: {
+    title: 'We provide quality products and services',
+    text: 'Our team of experts works with the latest tools and technologies to deliver high-performance, comfortable vertical transportation to your building.',
+  },
+
+  // DEMO: the brochure PDF has not been supplied. When it arrives, put it at
+  // public/downloads/lakshmi-lifts-brochure.pdf, set `file` and `size`, and remove `demo`.
+  brochure: { file: null, size: null, demo: true },
 
   credentials: [
     { id: 'iso', name: 'ISO 9001:2015', detail: 'Quality management certification', demo: true },
@@ -96,3 +80,7 @@ export const site = {
 
 /** Builds the line used where a business fact is still a placeholder. */
 export const isDemo = (field) => Boolean(field && field.demo);
+
+/** One-line address of an office: "Chinniyampalayam, Coimbatore 641062". */
+export const officeLine = (o) =>
+  [o.street, o.district, [o.city, o.postcode].filter(Boolean).join(' ')].filter(Boolean).join(', ');

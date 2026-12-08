@@ -1,0 +1,139 @@
+.gallery {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.rail {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-control);
+  overflow: hidden;
+  background: var(--raised);
+  transition: border-color var(--d-fast) var(--ease);
+}
+
+.thumb:hover {
+  border-color: var(--hairline-strong);
+}
+
+.thumb[aria-current='true'] {
+  border-color: var(--forest-800);
+  box-shadow: 0 0 0 1px var(--forest-800);
+}
+
+.thumbPhoto,
+.thumbPhoto img {
+  display: block;
+  width: 100%;
+}
+
+.thumbPhoto img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.stage {
+  position: relative;
+}
+
+.main {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--raised);
+  cursor: zoom-in;
+}
+
+.mainPhoto,
+.mainPhoto img {
+  display: block;
+  width: 100%;
+}
+
+.mainPhoto img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.expand {
+  position: absolute;
+  inset-block-start: var(--s-3);
+  inset-inline-end: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.arrows {
+  position: absolute;
+  inset-block-end: var(--s-4);
+  inset-inline-end: var(--s-4);
+  display: flex;
+  gap: var(--s-2);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--d-fast) var(--ease);
+}
+
+.arrow:hover {
+  background: var(--raised);
+}
+
+.count {
+  position: absolute;
+  inset-block-end: var(--s-4);
+  inset-inline-start: var(--s-4);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-tag);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stacked above the product details on tablets: a landscape frame keeps the name in view */
+@media (max-width: 900px) {
+  .mainPhoto img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    order: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mainPhoto img {
+    aspect-ratio: 4 / 3;
+  }
+}

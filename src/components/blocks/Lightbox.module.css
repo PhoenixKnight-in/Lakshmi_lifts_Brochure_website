@@ -13,12 +13,6 @@
   object-fit: contain;
 }
 
-.swatch {
-  border-radius: 0;
-  border: 0;
-  max-height: 68dvh;
-}
-
 .bar {
   display: flex;
   align-items: flex-start;

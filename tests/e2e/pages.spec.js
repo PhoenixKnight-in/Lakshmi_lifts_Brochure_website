@@ -30,9 +30,9 @@ test('prerendered HTML carries the page content and metadata without JavaScript'
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   for (const [route, h1] of [
-    ['/elevators/stretcher', 'Stretcher lifts'],
+    ['/elevators/hospital', 'Hospital lifts'],
     ['/services', 'One team from the first drawing'],
-    ['/journal/what-an-amc-covers', 'What an annual maintenance contract covers'],
+    ['/certificates', 'Our licences and certificates'],
   ]) {
     await page.goto(route);
     await expect(page.locator('h1')).toContainText(h1);
@@ -66,62 +66,100 @@ test('no internal link anywhere leads to a missing page', async ({ page }) => {
   }
 });
 
-test.describe('interactions', () => {
-  test('designs filter, lightbox and add to quote', async ({ page }) => {
-    await page.goto('/designs');
-    const items = page.locator('main li[id]');
-    const all = await items.count();
-    await page.getByRole('button', { name: /^Manual doors/ }).click();
-    await expect(page.getByRole('button', { name: /^Manual doors/ })).toHaveAttribute(
-      'aria-pressed',
+test.describe('removed pages', () => {
+  for (const [from, to] of [
+    ['/designs', /\/elevators$/],
+    ['/modernization', /\/services#repair$/],
+    ['/journal', /localhost:\d+\/$/],
+    ['/journal/what-an-amc-covers', /localhost:\d+\/$/],
+    ['/elevators/stretcher', /\/elevators\/hospital$/],
+  ]) {
+    test(`${from} redirects to its replacement`, async ({ page }) => {
+      await page.goto(from);
+      await expect(page).toHaveURL(to);
+      await expect(page.locator('h1')).not.toContainText('This floor isn’t in the building');
+    });
+  }
+});
+
+test.describe('product page', () => {
+  test('gallery thumbnails, arrows and a keyboard lightbox', async ({ page }) => {
+    await page.goto('/elevators/home');
+    const count = page
+      .getByRole('main')
+      .getByText(/^\d \/ 4$/)
+      .first();
+    await expect(count).toHaveText('1 / 4');
+    await page.getByRole('button', { name: 'Show photograph 3 of 4' }).click();
+    await expect(page.getByRole('button', { name: 'Show photograph 3 of 4' })).toHaveAttribute(
+      'aria-current',
       'true',
     );
-    await expect(page).toHaveURL(/#manual-doors$/);
-    expect(await items.count()).toBeLessThan(all);
+    await page.getByRole('button', { name: 'Next photograph' }).click();
+    await expect(count).toHaveText('4 / 4');
 
-    await page.getByRole('button', { name: 'Add to quote: Collapsible gate' }).click();
-    await expect(
-      page.getByRole('button', { name: 'Added to quote: Collapsible gate' }),
-    ).toBeFocused();
-    await expect(page.getByRole('link', { name: 'Request a quote with these' })).toHaveAttribute(
-      'href',
-      '/quote?design=collapsible-gate',
-    );
-
-    await page.getByRole('button', { name: 'View larger: Imperforate gate' }).click();
+    await page.getByRole('button', { name: /^Open larger/ }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('heading')).toHaveText('Imperforate gate');
+    await expect(dialog).toContainText('4 / 4');
     await page.keyboard.press('ArrowRight');
-    await expect(dialog.getByRole('heading')).toHaveText('Collapsible gate');
+    await expect(dialog).toContainText('1 / 4');
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+    await expect(count).toHaveText('1 / 4');
   });
 
-  test('design links from a product page open the full catalogue at that option', async ({
-    page,
-  }) => {
-    await page.goto('/designs#wood-car');
-    await expect(page.getByRole('button', { name: /^All options/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await expect(page.locator('#wood-car')).toBeInViewport();
+  test('shows a specification table and no price rows', async ({ page }) => {
+    await page.goto('/elevators/hydraulic');
+    const table = page.getByRole('table', { name: 'Specification' });
+    await expect(table).toContainText('Drive type');
+    await expect(table).toContainText('Safety devices');
+    await expect(table).not.toContainText(/price|MOQ|FOB/i);
   });
 
-  test('product gallery opens a keyboard lightbox', async ({ page }) => {
-    await page.goto('/elevators/home');
-    await page
-      .getByRole('button', { name: /^Open larger/ })
-      .first()
-      .click();
-    const dialog = page.getByRole('dialog');
+  test('"Send an inquiry" prefills the quote form', async ({ page }) => {
+    await page.goto('/elevators/hospital');
+    await page.getByRole('main').getByRole('link', { name: 'Send an inquiry' }).click();
+    await expect(page).toHaveURL(/\/quote\?type=hospital$/);
+    await expect(page.getByRole('radio', { name: 'Hospital lift' })).toBeChecked();
+  });
+
+  test('call back request validates, then hands off without a form key', async ({ page }) => {
+    await page.goto('/elevators/goods');
+    await page.getByRole('button', { name: 'Request a call back' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Request a call back' });
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText('1 / 4');
-    await page.keyboard.press('ArrowLeft');
-    await expect(dialog).toContainText('4 / 4');
-    await dialog.getByRole('button', { name: 'Close' }).click();
-    await expect(dialog).toBeHidden();
+    await dialog.getByRole('button', { name: 'Request the call' }).click();
+    await expect(dialog.getByRole('alert')).toBeFocused();
+    await expect(dialog.getByLabel('Name')).toHaveAttribute('aria-invalid', 'true');
+
+    await dialog.getByLabel('Name').fill('Site Engineer');
+    await dialog.getByLabel('Phone').fill('98765 43210');
+    await dialog.getByLabel(/Call me about this request/).check();
+    await dialog.getByRole('button', { name: 'Request the call' }).click();
+    await expect(dialog.getByRole('heading', { name: /WhatsApp or by email/ })).toBeVisible();
+    await expect(dialog.getByRole('link', { name: 'Send on WhatsApp' })).toHaveAttribute(
+      'href',
+      /wa\.me\/.*Site%20Engineer/,
+    );
+    await expect(dialog.getByText('Request sent')).toHaveCount(0);
+  });
+
+  test('call back request sends through Web3Forms', async ({ page }) => {
+    let payload;
+    await page.route('https://api.web3forms.com/submit', async (route) => {
+      payload = route.request().postDataJSON();
+      await route.fulfill({ json: { success: true, message: 'Email sent' } });
+    });
+    await page.goto('http://localhost:4174/elevators/passenger');
+    await page.getByRole('button', { name: 'Request a call back' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Request a call back' });
+    await dialog.getByLabel('Name').fill('Site Engineer');
+    await dialog.getByLabel('Phone').fill('98765 43210');
+    await dialog.getByLabel(/Call me about this request/).check();
+    await dialog.getByRole('button', { name: 'Request the call' }).click();
+    await expect(dialog.getByRole('heading', { name: 'Request sent' })).toBeVisible();
+    expect(payload.subject).toMatch(/Call back request/);
   });
 
   test('spec table scrolls inside its own region on phones', async ({ page, isMobile }) => {
@@ -132,30 +170,53 @@ test.describe('interactions', () => {
     expect(sizes[0]).toBeGreaterThan(sizes[1]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   });
+});
 
-  test('journal filter shows one category', async ({ page }) => {
-    await page.goto('/journal');
-    await page.getByRole('button', { name: 'Maintenance' }).click();
-    await expect(
-      page.getByRole('main').getByRole('link', { name: /maintenance contract covers/ }),
-    ).toBeVisible();
-    await expect(page.getByRole('main').getByRole('link', { name: /home lift/ })).toHaveCount(0);
+test.describe('certificates and brochure', () => {
+  test('certificates are view only: no download or file link', async ({ page }) => {
+    await page.goto('/certificates');
+    await expect(page.getByRole('main').getByRole('heading', { level: 3 })).toHaveCount(3);
+    await expect(page.locator('main a[download]')).toHaveCount(0);
+    await expect(page.locator('main a[href$=".pdf"], main a[href$=".jpg"]')).toHaveCount(0);
+    await expect(page.locator('main img[draggable="true"]')).toHaveCount(0);
   });
 
-  test('article has a table of contents that links to its sections', async ({ page }) => {
-    await page.goto('/journal/mrl-or-hydraulic-home-lift');
-    const toc = page.getByRole('navigation', { name: 'In this article' });
-    const first = toc.getByRole('link').first();
-    const target = (await first.getAttribute('href')).slice(1);
-    await expect(page.locator(`h2#${target}`)).toHaveCount(1);
-    const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
-    expect(JSON.parse(ld)[0]['@type']).toBe('Article');
+  test('brochure offers a working way to get it until the PDF arrives', async ({ page }) => {
+    await page.goto('/brochure');
+    const download = page.locator('main a[download]');
+    if (await download.count()) {
+      const res = await page.request.get(await download.getAttribute('href'));
+      expect(res.status()).toBe(200);
+    } else {
+      await expect(page.getByRole('link', { name: 'Ask for it on WhatsApp' })).toHaveAttribute(
+        'href',
+        /wa\.me\/91\d{10}\?text=.*brochure/,
+      );
+      await expect(page.getByRole('link', { name: 'Ask by email' })).toHaveAttribute(
+        'href',
+        /^mailto:/,
+      );
+    }
   });
+});
 
-  test('product quote buttons prefill the quote form', async ({ page }) => {
-    await page.goto('/elevators/stretcher');
-    await page.getByRole('main').getByRole('link', { name: 'Request a quote' }).first().click();
-    await expect(page).toHaveURL(/\/quote\?type=stretcher$/);
-    await expect(page.getByRole('radio', { name: 'Stretcher lift' })).toBeChecked();
+test.describe('floating actions', () => {
+  test('WhatsApp, call and Instagram, hidden where the page already has them', async ({ page }) => {
+    await page.goto('/services');
+    const bar = page.getByRole('complementary', { name: 'Quick contact' });
+    await expect(bar.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
+      'href',
+      /^https:\/\/wa\.me\/91\d{10}/,
+    );
+    await expect(bar.getByRole('link', { name: 'Call' })).toHaveAttribute(
+      'href',
+      'tel:+917339147773',
+    );
+    await expect(bar.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
+      'href',
+      /instagram\.com/,
+    );
+    await page.goto('/contact');
+    await expect(page.getByRole('complementary', { name: 'Quick contact' })).toHaveCount(0);
   });
 });

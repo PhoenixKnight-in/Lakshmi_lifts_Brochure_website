@@ -1,0 +1,125 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-9) var(--s-6);
+}
+
+.item {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+}
+
+.open,
+.pending {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-block-end: var(--s-3);
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.open {
+  padding: 0;
+  cursor: zoom-in;
+}
+
+/* No scan yet: a short tile, not an empty portrait frame */
+.pending {
+  aspect-ratio: auto;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  border-style: dashed;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-size: var(--t-small);
+}
+
+/* View-only image: no selection, no drag, a transparent layer over the picture */
+.viewOnly {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.viewOnly img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.shield {
+  position: absolute;
+  inset: 0;
+}
+
+.large {
+  height: 72dvh;
+  background: var(--surface);
+}
+
+.expand {
+  position: absolute;
+  inset-block-start: var(--s-3);
+  inset-inline-end: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-control);
+  background: var(--raised);
+  color: var(--text);
+}
+
+.title {
+  font-size: 1.125rem;
+}
+
+.detail {
+  color: var(--text-2);
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  color: var(--text-muted);
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  margin-block-start: var(--s-10);
+  padding-block-start: var(--s-6);
+  border-block-start: 1px solid var(--hairline);
+  color: var(--text-2);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .open {
+    aspect-ratio: 4 / 3;
+  }
+}
