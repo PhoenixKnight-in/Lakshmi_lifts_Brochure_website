@@ -177,7 +177,7 @@ Redirects (`public/_redirects` + preview mirror): `/designs` → `/elevators`, `
 ### G. About, Certificates, Brochure
 - [x] About: PageHead → story → Figures → Our expertise → Our proactive approach → Licences (→ `/certificates`) → Vision and mission → Call us (both numbers) → QuoteCta
 - [x] `/certificates`: `data/certificates.js` (3, demo); "Scan to follow" tiles until scans exist; `npm run certificates` (`scripts/watermark-certificates.mjs`, sharp) turns `certificates-src/` (git-ignored) into watermarked ≤1200px WebP in `src/assets/certificates/`; images open in the Lightbox, no drag, no context menu, no file link; the page says copies can be asked for
-- [x] `/brochure`: cover + contents; "Download the brochure" appears once `site.brochure.file` is set; until then "Ask for it on WhatsApp" / "Ask by email" (demo)
+- [x] `/brochure`: the client's PDF (2026-12-09). Cover is page 1 of the PDF, contents list follows its sections, "PDF, 8 pages, 740 KB" line, "Download the brochure" (`download` with a friendly file name) + "Open it in your browser". If `site.brochure.file` is ever emptied, "Ask for it on WhatsApp" / "Ask by email" returns instead of a dead link
 - [x] Both routes in router, floors (4, 5), `routes.mjs`, header, mobile menu, footer, sitemap
 
 ### H. Floating actions
@@ -217,7 +217,7 @@ Still needed:
 - [ ] Which number is on WhatsApp; office hours; Maps link for Chinniyampalayam
 - [ ] Facebook, Instagram and Twitter profile URLs
 - [ ] Certificate scans (ISO / CEIG / others) with numbers — for `/certificates`
-- [ ] Brochure PDF — for `/brochure`
+- [x] Brochure PDF (received 2026-12-09, `Brochure/`): served at `/downloads/lakshmi-lifts-brochure.pdf`, cover rendered for `/brochure`. It also gives a street address (2/413-B, Krishna Gounder Nagar), the domain lakshmilifts.com and real dimension tables, not yet used on the site
 - [ ] Spec values and photographs for all six types (Home, Passenger, Hospital, Hydraulic, Goods, Commercial); drive types offered
 - [ ] Hero slide photographs (4); project photographs; before/after modernization pairs
 - [ ] Testimonials and client names/logos (with permission), or OK to keep the demo ones until launch

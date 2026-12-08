@@ -5,10 +5,13 @@
   align-items: center;
 }
 
+/* The brochure's own cover (A4 portrait, 3:4): shown whole, never cropped */
 .cover {
   display: block;
   overflow: hidden;
+  border: 1px solid var(--hairline);
   border-radius: var(--r-card);
+  box-shadow: var(--shadow-md);
 }
 
 .cover img {
@@ -24,20 +27,6 @@
 
 .body > header {
   margin-block-end: 0;
-}
-
-.lists {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-7);
-}
-
-.listTitle {
-  font-family: var(--font-ui);
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-block-end: var(--s-3);
 }
 
 .list {
@@ -61,18 +50,26 @@
   color: var(--text-2);
 }
 
+.facts {
+  flex-basis: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+  .actions > :not(p) {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
     gap: var(--s-8);
   }
-  .cover img {
-    aspect-ratio: 16 / 10;
-  }
-}
-
-@media (max-width: 560px) {
-  .lists {
-    grid-template-columns: 1fr;
+  .cover {
+    inline-size: min(100%, 360px);
   }
 }

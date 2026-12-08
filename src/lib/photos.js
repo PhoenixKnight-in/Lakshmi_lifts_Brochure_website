@@ -36,6 +36,11 @@ const meta = {
     focus: '50% 50%',
   },
   'hero-home': { alt: 'Glass-walled lift car inside a building atrium', focus: '50% 50%' },
+  // The client's own brochure cover (page 1 of the PDF), not a stand-in: no credit needed.
+  'brochure-cover': {
+    alt: 'Cover of the Lakshmi Lifts brochure: a glass home lift beside a staircase, with new lift installation, modernization, all lift maintenance and material supply listed',
+    focus: '50% 50%',
+  },
   'hero-buildings': {
     alt: 'Lift car interior with wood-grain panels and a steel handrail',
     focus: '50% 50%',

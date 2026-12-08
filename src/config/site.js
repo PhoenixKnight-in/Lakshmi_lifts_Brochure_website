@@ -55,9 +55,22 @@ export const site = {
     text: 'Our team of experts works with the latest tools and technologies to deliver high-performance, comfortable vertical transportation to your building.',
   },
 
-  // DEMO: the brochure PDF has not been supplied. When it arrives, put it at
-  // public/downloads/lakshmi-lifts-brochure.pdf, set `file` and `size`, and remove `demo`.
-  brochure: { file: null, size: null, demo: true },
+  // The client's brochure (Brochure/ folder, 2026-12-09), served as-is from public/downloads.
+  // The cover image is page 1 rendered to src/assets/photos/brochure-cover.jpg. If the PDF is
+  // replaced, update size, pages and contents, and re-render the cover.
+  brochure: {
+    file: '/downloads/lakshmi-lifts-brochure.pdf',
+    size: '740 KB',
+    pages: 8,
+    contents: [
+      'About Lakshmi Lifts, our vision and mission',
+      'Passenger, hospital, goods, MRL, hydraulic and home lifts',
+      'Cabin and door finishes',
+      'False ceilings, floorings and hand rails',
+      'Operating panels, machines and safety components',
+      'Load capacity and dimension tables',
+    ],
+  },
 
   credentials: [
     { id: 'iso', name: 'ISO 9001:2015', detail: 'Quality management certification', demo: true },

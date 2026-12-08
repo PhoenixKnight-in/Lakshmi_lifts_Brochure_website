@@ -60,6 +60,11 @@ test('no internal link anywhere leads to a missing page', async ({ page }) => {
   for (const h of hrefs) {
     if (seen.has(h)) continue;
     seen.add(h);
+    // Files (the brochure PDF) download instead of rendering: fetch them instead of visiting
+    if (/\.\w+$/.test(h)) {
+      expect((await page.request.get(h)).status(), h).toBe(200);
+      continue;
+    }
     const res = await page.goto(h);
     expect(res.status(), h).toBe(200);
     await expect(page.locator('h1'), h).not.toContainText('This floor isn’t in the building');
@@ -181,22 +186,27 @@ test.describe('certificates and brochure', () => {
     await expect(page.locator('main img[draggable="true"]')).toHaveCount(0);
   });
 
-  test('brochure offers a working way to get it until the PDF arrives', async ({ page }) => {
+  test('brochure downloads the real PDF', async ({ page }) => {
     await page.goto('/brochure');
-    const download = page.locator('main a[download]');
-    if (await download.count()) {
-      const res = await page.request.get(await download.getAttribute('href'));
-      expect(res.status()).toBe(200);
-    } else {
-      await expect(page.getByRole('link', { name: 'Ask for it on WhatsApp' })).toHaveAttribute(
-        'href',
-        /wa\.me\/91\d{10}\?text=.*brochure/,
-      );
-      await expect(page.getByRole('link', { name: 'Ask by email' })).toHaveAttribute(
-        'href',
-        /^mailto:/,
-      );
-    }
+    const download = page.getByRole('link', { name: 'Download the brochure' });
+    await expect(page.locator('#brochure-facts')).toHaveText('PDF, 8 pages, 740 KB');
+    await expect(download).toHaveAttribute('download', 'Lakshmi Lifts brochure.pdf');
+    const href = await download.getAttribute('href');
+    const res = await page.request.get(href);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/application\/pdf/);
+    expect((await res.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    await expect(page.getByRole('link', { name: 'Open it in your browser' })).toHaveAttribute(
+      'href',
+      href,
+    );
+    await expect(
+      page.getByRole('img', { name: /Cover of the Lakshmi Lifts brochure/ }),
+    ).toBeVisible();
+
+    // A real click starts a file download with the friendly name
+    const [file] = await Promise.all([page.waitForEvent('download'), download.click()]);
+    expect(file.suggestedFilename()).toBe('Lakshmi Lifts brochure.pdf');
   });
 });
 
