@@ -8,11 +8,13 @@ import { useReducedMotion } from '../../hooks/useReducedMotion.js';
 import styles from './HeroSlider.module.css';
 
 const INTERVAL = 6000;
-const numFmt = new Intl.NumberFormat('en-IN');
 
 /**
  * Home page slider: four full-width slides that cross-fade (opacity only).
- * - Advances every 6s; pauses while hovered or focused, and with the pause button (WCAG 2.2.2).
+ * - Advances every 6s by default; the pause button stops it (WCAG 2.2.2).
+ * - It does not pause on hover (the slider fills the first screen, so the pointer is nearly always
+ *   over it) or on programmatic focus (route changes focus the h1 inside it). It pauses only while
+ *   a keyboard user is on one of its links or buttons, so a slide cannot change under them.
  * - Never autoplays under prefers-reduced-motion; the visitor can still press play.
  * - Hidden slides are inert, so only the visible slide's links can be reached.
  * - The first slide's title is the page's h1.
@@ -21,9 +23,9 @@ export default function HeroSlider() {
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState(null); // null = default (play unless reduced motion)
-  const [held, setHeld] = useState({ hover: false, focus: false });
+  const [held, setHeld] = useState(false); // keyboard focus on a slider link or button
   const playing = choice ?? !reduced;
-  const running = playing && !held.hover && !held.focus;
+  const running = playing && !held;
   const count = heroSlides.length;
   const go = (i) => setIndex((i + count) % count);
 
@@ -38,11 +40,9 @@ export default function HeroSlider() {
       className={styles.slider}
       aria-roledescription="carousel"
       aria-label={`${site.name}: highlights`}
-      onPointerEnter={() => setHeld((h) => ({ ...h, hover: true }))}
-      onPointerLeave={() => setHeld((h) => ({ ...h, hover: false }))}
-      onFocus={() => setHeld((h) => ({ ...h, focus: true }))}
+      onFocus={(e) => setHeld(e.target.matches('a:focus-visible, button:focus-visible'))}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setHeld((h) => ({ ...h, focus: false }));
+        if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false);
       }}
     >
       <div className={styles.slides} aria-live={running ? 'off' : 'polite'}>
@@ -88,17 +88,6 @@ export default function HeroSlider() {
       </div>
 
       <div className={`wrap ${styles.bar} on-dark`}>
-        <ul role="list" className={styles.figures} aria-label={`${site.name} in figures`}>
-          {site.stats.map((s) => (
-            <li key={s.id}>
-              <span className={styles.figure}>
-                {numFmt.format(s.value)}
-                {s.suffix}
-              </span>{' '}
-              {s.label}
-            </li>
-          ))}
-        </ul>
         <div className={styles.controls}>
           <button
             type="button"

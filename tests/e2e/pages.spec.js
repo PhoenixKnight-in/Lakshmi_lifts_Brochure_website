@@ -151,7 +151,7 @@ test.describe('product page', () => {
       payload = route.request().postDataJSON();
       await route.fulfill({ json: { success: true, message: 'Email sent' } });
     });
-    await page.goto('http://localhost:4174/elevators/passenger');
+    await page.goto(`${process.env.E2E_SEND_URL ?? 'http://localhost:4174'}/elevators/passenger`);
     await page.getByRole('button', { name: 'Request a call back' }).click();
     const dialog = page.getByRole('dialog', { name: 'Request a call back' });
     await dialog.getByLabel('Name').fill('Site Engineer');

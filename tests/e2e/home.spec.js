@@ -102,6 +102,26 @@ test.describe('hero slider', () => {
     ).toHaveAttribute('href', '/contact');
   });
 
+  test('moves on its own by default, even with the pointer over it', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('h1').hover();
+    await expect(dot(page, 2)).toHaveAttribute('aria-current', 'true', { timeout: 8000 });
+  });
+
+  test('keeps moving after navigating back to the home page', async ({ page }) => {
+    await page.goto('/about');
+    await page.getByRole('link', { name: 'Lakshmi Lifts' }).first().click();
+    await expect(page).toHaveURL(/localhost:\d+\/$/);
+    await expect(dot(page, 2)).toHaveAttribute('aria-current', 'true', { timeout: 8000 });
+  });
+
+  test('shows no figures line in the hero', async ({ page }) => {
+    await page.goto('/');
+    await expect(
+      page.locator('[aria-roledescription="carousel"]').getByText('happy customers'),
+    ).toHaveCount(0);
+  });
+
   test('the pause button stops the slides advancing', async ({ page }) => {
     await page.goto('/');
     const pause = page.getByRole('button', { name: 'Pause the slides' });

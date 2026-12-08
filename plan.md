@@ -120,7 +120,7 @@ Source: `Doc_changes/Laskhmi Lift changes.docx` (text + 9 screenshots), reviewed
 **Decisions (user, 2026-12-08):** before/after → Services repair section only · vision/mission on Home **and** About · doors intro kept, opening onto slide 1 · product pages show specs only (no price, MOQ or trade rows until the client supplies them).
 
 **Rule changes (client brief wins; recorded in CLAUDE.md)**
-- Hero slider replaces "single hero, no slider": opacity cross-fade only, ~6s per slide, pause button (WCAG 2.2.2), pauses on hover/focus, arrows + dots, keyboard; no autoplay under reduced motion.
+- Hero slider replaces "single hero, no slider": opacity cross-fade only, ~6s per slide, pause button (WCAG 2.2.2), plays by default, pauses only for keyboard focus on its controls (hover pause removed 2026-12-09), arrows + dots, keyboard; no autoplay under reduced motion.
 - Floating buttons use solid brand colours (WhatsApp green, call blue, Instagram magenta; no gradient), shades chosen so the white icon passes 3:1; tokens in `tokens.css`, pairs in `contrast.mjs`; icons stay lucide.
 - Client copy used as written, typos fixed only ("comfortable", "transportation"); copy-lint hits on it are waived as client-supplied.
 - Certificates "not downloadable" = watermarked, reduced-resolution images only, no PDF/original link, no download button, no drag or context-menu save. Screenshots can't be prevented; the client is told so.
@@ -167,7 +167,7 @@ Redirects (`public/_redirects` + preview mirror): `/designs` → `/elevators`, `
 - [x] Hub, header dropdown ("Compare all products"), footer and mobile menu list six; `/elevators` passes the responsive audit at 320–1920
 
 ### E. Home page
-- [x] `HeroSlider` + `data/hero-slides.js`: 4 slides, each with "Contact us" and a slide-specific link (products, home lifts, passenger lifts, services); slide 1 priority image; carousel semantics, inactive slides `inert`; pause button, arrows (hidden ≤400px where pause + dots suffice), dots; pauses on hover/focus; no autoplay under reduced motion; real figures only in the bar
+- [x] `HeroSlider` + `data/hero-slides.js`: 4 slides, each with "Contact us" and a slide-specific link (products, home lifts, passenger lifts, services); slide 1 priority image; carousel semantics, inactive slides `inert`; pause button, arrows (hidden ≤400px where pause + dots suffice), dots; plays by default (no hover pause; pauses only while a keyboard user is on its links or buttons, since route changes focus the h1 inside it); no autoplay under reduced motion; no figures in the hero (removed 2026-12-09 at the user's request; the figures band below stays)
 - [x] Order: HeroSlider → Our products (G.01, six `Card`s) → Introduction → Figures → Services → Our expertise → Testimonials + clients (demo) → Coverage → Vision and mission → QuoteCta. Old `HomeHero`/`ProductDirectory` deleted
 - [x] `VisionMission` (cream + forest panels) on Home (G.07) and About (1.05)
 

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const SEND = 'http://localhost:4174';
+const SEND = process.env.E2E_SEND_URL ?? 'http://localhost:4174';
 
 async function fillContact(page) {
   await page.getByLabel('Name').fill('Test Person');
