@@ -2,7 +2,7 @@
 
 Status: `[ ]` todo · `[~]` in progress · `[x]` done and verified in a browser. Never tick unverified work.
 Stack: Vite + React 19 (JSX) + React Router 7 + CSS tokens. Rules: CLAUDE.md.
-Sequence: Pass 1 → Pass 2 → Pass 3 → Pass 4 (fixed by the user).
+Sequence: Pass 1 → Pass 2 → **Client change round 1 (§4b)** → Pass 3 → Pass 4 (passes fixed by the user; round 1 inserted 2026-12-08 from the client's change document).
 
 ## 1. Reference inventory (vistaelevators.com, audited 2026-12-04)
 
@@ -28,6 +28,8 @@ Sequence: Pass 1 → Pass 2 → Pass 3 → Pass 4 (fixed by the user).
 Requirement options: Passenger, Goods, Stretcher, Hydraulic, MRL, Home lift, Maintenance (AMC), Modernization, Other.
 
 ## 2. Floor map
+> Superseded by the round 1 floor map in §4b once group C lands (Designs, Modernization and Journal floors removed; Certificates and Brochure added). Kept below as the Pass 2 record.
+
 | Floor | Route | Label |
 |---|---|---|
 | G | `/` | Lobby |
@@ -100,8 +102,94 @@ Travel direction = sign(target − current); duration grows with distance, cappe
 - Status: verified 2026-12-04 on the production build — Playwright 87 passed (3 device-specific skips) on desktop and mobile; linkinator 362 links, 0 broken; `npm run responsive` no issues on 18 routes × 11 viewports (320–1920 + landscape); lint clean; Vitest 3 passed; contrast pairs pass; taste copy-lint 0 FAIL on all 21 prerendered pages (WARNs: footer credential strip and demo figures strip, numbered steps on real sequences). Screenshots reviewed at 1440 and 390 for every new page.
 - Notes carried to later passes: shaft drawing labels are ~11px at 390 wide (Pass 4); taste `gate.mjs`/`perf.mjs`/`consistency.mjs` not yet run (Pass 4); Lighthouse not yet run (Pass 3 acceptance).
 
-## 5. Pass 3 — Animations, elevator transitions, responsive behaviour *(deps: Pass 2)*
-- [ ] IntroDoors: CSS hairline-steel leaves in a landing frame with floor display; indicator ticks to G → doors part (900ms) → frame recedes (400ms); ≤2.2s total; Skip button + Esc + click; once per session; off under reduced motion / no JS; hero DOM beneath
+## 4b. Client change round 1 *(deps: Pass 2; before Pass 3)*
+Source: `Doc_changes/Laskhmi Lift changes.docx` (text + 9 screenshots), reviewed 2026-12-08. References named by the client, for **layout/features only** (never their visuals, copy, images or code): royalelevator.in (home slider), mythrielevators.com (product grid), delfelevators.com product page (product detail).
+
+**What the client asked for**
+1. Home: 4-slide moving hero with text and "Contact us", like royalelevator.in.
+2. Floating buttons: separate green WhatsApp and blue Call squares instead of the dark stack; add Instagram.
+3. "Our products" directly below the hero: Home, Passenger, Hospital, Hydraulic, Goods, Commercial.
+4. Product pages like delfelevators.com: thumbnail gallery, spec table, "Send inquiry", "Request a call back".
+5. Remove the Designs, Journal and Modernization pages.
+6. Before/after lift images on the Services repair section.
+7. Certificates in the menu: viewable, not downloadable (files to follow).
+8. Brochure download in the menu (file to follow).
+9. Vision and mission section before contact.
+10. Replace demo content: About copy, milestones, tagline, contact details.
+
+**Decisions (user, 2026-12-08):** before/after → Services repair section only · vision/mission on Home **and** About · doors intro kept, opening onto slide 1 · product pages show specs only (no price, MOQ or trade rows until the client supplies them).
+
+**Rule changes (client brief wins; recorded in CLAUDE.md)**
+- Hero slider replaces "single hero, no slider": opacity cross-fade only, ~6s per slide, pause button (WCAG 2.2.2), pauses on hover/focus, arrows + dots, keyboard; no autoplay under reduced motion.
+- Floating buttons use solid brand colours (WhatsApp green, call blue, Instagram magenta; no gradient), shades chosen so the white icon passes 3:1; tokens in `tokens.css`, pairs in `contrast.mjs`; icons stay lucide.
+- Client copy used as written, typos fixed only ("comfortable", "transportation"); copy-lint hits on it are waived as client-supplied.
+- Certificates "not downloadable" = watermarked, reduced-resolution images only, no PDF/original link, no download button, no drag or context-menu save. Screenshots can't be prevented; the client is told so.
+
+**Floor map after round 1**
+| Floor | Route | Label |
+|---|---|---|
+| G | `/` | Lobby |
+| 1 | `/about` | About |
+| 2 (2A–2F) | `/elevators`, `/elevators/home·passenger·hospital·hydraulic·goods·commercial` | Products |
+| 3 | `/services` | Services |
+| 4 | `/certificates` | Certificates |
+| 5 | `/brochure` | Brochure |
+| 6 | `/service-areas` | Coverage |
+| 7 | `/contact`, `/quote` | Contact |
+| B1 | 404, `/privacy`, `/credits` | Service floor |
+
+Header: About · Products ▾ · Services · Certificates · Brochure · Contact + "Request a quote" (URLs stay `/elevators/*`).
+Redirects (`public/_redirects` + preview mirror): `/designs` → `/elevators`, `/modernization` → `/services#repair`, `/journal*` → `/`, `/elevators/stretcher` → `/elevators/hospital`.
+
+### A. Docs
+- [x] This section; §2, §5, §7, §9 updated; CLAUDE.md updated (layout, products, moments, rule changes)
+
+### B. Real content and config
+- [ ] `site.js`: email lakshmiliftscbe@gmail.com; phones +91 73391 47773 (primary) and +91 73394 17773 (second, replaces `servicePhone`); WhatsApp = primary until confirmed; one office: Chinniyampalayam, Coimbatore, Tamil Nadu 641062 (demo Tiruppur branch removed); `demo` flags cleared on these
+- [ ] `socials`: Instagram, Facebook, Twitter (replaces LinkedIn), email; URLs stay demo until supplied
+- [ ] `stats` → real figures only: 50 happy customers, 100% satisfied customers; demo years/installs/AMC/response removed; tagline → "We provide quality products and services…" line
+- [ ] `data/about.js`: story → "We Lakshmi Lifts"; `expertise` (4) and `approach` (4); `purpose` → client vision and mission; demo milestone timeline in `proof.js` removed
+- [ ] LocalBusiness JSON-LD gains phone, email, address
+- [ ] `data/enquiry.js` requirement options → six types + Maintenance (AMC) + Repair/modernization + Other
+
+### C. Remove Designs, Journal, Modernization
+- [ ] Delete `pages/designs|journal|modernization`, `data/designs.js`, `data/posts/`, `data/modernization.js`, `DesignSwatch` (keep `Lightbox`)
+- [ ] Unhook `router.jsx`, `floors.js` (renumber; drop `/journal/` extra and unused `navFloors`), `scripts/routes.mjs`, `scripts/demo-report.mjs`, Header links + "Doors, cars and panels", Footer `company`, ElevatorDetail Finishes, QuoteForm design picker / `?design=` / "Browse designs"
+- [ ] Home: G.03 modernization and G.07 journal sections removed
+- [ ] Redirects for the removed URLs
+
+### D. Six products and the product page
+- [ ] `elevators.js`: Home 2A, Passenger 2B, Hospital 2C (stretcher renamed, slug `hospital`), Hydraulic 2D (new), Goods 2E, Commercial 2F (new); `specs.summary` per type (usage, material, drive type, power supply, safety device, capacity, speed), demo; `faqs.js` keys updated
+- [ ] Stand-in photos for `hydraulic` and `commercial` (+3 gallery slots each) via taste `photos.mjs`; `photos.js` meta and `credits.js` updated
+- [ ] `ElevatorDetail` top: breadcrumbs → product gallery (main image, thumbnail rail, prev/next, opens `Lightbox`) beside name, summary, spec summary table, "Send an inquiry" (→ `/quote?type=`) and "Request a call back"
+- [ ] `CallbackDialog`: name + phone, type prefilled; reuses `Dialog`, `useForm`, `web3forms.js`, WhatsApp hand-off without a key
+- [ ] Below the top: features, sizes (shaft drawing + full spec table), drives, FAQs, other lifts (5), QuoteCta; old Photos section removed
+- [ ] Hub, header dropdown ("Compare all six types"), footer and mobile menu show six; comparison table checked at 390
+
+### E. Home page
+- [ ] `blocks/HeroSlider` + `data/hero-slides.js`: 4 slides (eyebrow, headline, lead, "Contact us" + "Request a quote"), slide 1 priority image, others lazy; carousel semantics (`aria-roledescription`, labelled slides, live region off while playing); no invented badges or seals
+- [ ] Order: HeroSlider → Our products (6 photo cards, `Card` recipe, replaces `ProductDirectory`) → Introduction → Figures → Services → Why us (Our expertise) → Testimonials + clients (demo) → Coverage → Vision and mission → QuoteCta
+- [ ] `blocks/VisionMission` (two panels, cream + forest) shared with About
+
+### F. Services
+- [ ] Repair chapter (`#repair`): `BeforeAfter` (`modernize-before` / new `modernize-after`) replaces the static photo; "Plan a repair or upgrade" → `/quote?type=modernization`
+
+### G. About, Certificates, Brochure
+- [ ] About: PageHead → We Lakshmi Lifts → Figures → Our expertise → Our proactive approach → certificates teaser → Vision and mission → service line → QuoteCta
+- [ ] `/certificates`: grid from `data/certificates.js`, `Lightbox` viewer; `scripts/watermark.mjs` (sharp) makes watermarked ≤1200px images; until scans arrive, lists credential names (demo)
+- [ ] `/brochure`: cover + contents + "Download the brochure (PDF, n MB)" from `site.brochure`; until the PDF arrives, "Ask for the brochure on WhatsApp" instead (demo, no dead link)
+- [ ] Both routes in `router.jsx`, `floors.js`, `routes.mjs`, header, mobile menu, footer
+
+### H. Floating actions
+- [ ] Three square tiles (WhatsApp, Call, Instagram) bottom-right on desktop; ≤1100px bottom bar with three coloured segments (+ coral Quote ≤640px); footer socials get icons
+
+### I. Tests and QA
+- [ ] Update `pages.spec.js` (drop designs/journal tests), `home.spec.js` (menu target, before/after → `/services`, slider tests), `floors.test.js` (new floors)
+- [ ] New e2e: product gallery + lightbox by keyboard; call-back dialog (errors, mocked 200, no-key hand-off); certificates (lightbox, no download link); brochure button state; redirects; floating action hrefs
+- **Accept:** lint, unit, contrast, build green; e2e + axe clean on every route (desktop + mobile); linkinator 0 broken; `npm run responsive` no issues; demo-report lists exactly §7; screenshots at 390/768/1440 reviewed; copy-lint clean or waived.
+
+## 5. Pass 3 — Animations, elevator transitions, responsive behaviour *(deps: Pass 2, round 1)*
+- [ ] IntroDoors: CSS hairline-steel leaves in a landing frame with floor display; indicator ticks to G → doors part (900ms) → frame recedes (400ms); ≤2.2s total; Skip button + Esc + click; once per session; off under reduced motion / no JS; hero DOM beneath — doors open onto slide 1 of the hero slider, which starts autoplay only after the intro ends
 - [ ] Floor travel: `viewTransition` navigation, `data-travel` direction from `floors.js`, header + indicator excluded from the transition (`view-transition-name`), content slides vertically, indicator numerals roll through intermediate floors; ≤800ms; instant fallback
 - [ ] ShaftRail (≥1024, `aria-hidden`) with car marker and section ticks
 - [ ] Section-heading reveal (once, 400ms) + hero entrance; micro-interactions (button step/press, link underline draw, card 2px lift, photo 1.03 zoom, menu fade-rise)
@@ -119,18 +207,23 @@ Travel direction = sign(target − current); duration grows with distance, cappe
 - **Accept:** audit list empty or each remaining item justified; qa green.
 
 ## 7. Client data needed (ask the user; demo values used until supplied)
-- [ ] Legal name, logo, brand mark
-- [ ] Phone(s), WhatsApp, email, office addresses, hours, Maps links, social URLs
-- [ ] Years in operation, installations, clients, response time
-- [ ] Certifications (ISO / CEIG / others) with numbers or scans
-- [ ] Testimonials and client names/logos (with permission)
-- [ ] Spec tables per elevator type; drive types offered
-- [ ] Design catalogue photos and option names
-- [ ] Project photographs; before/after modernization pairs
+Received 2026-12-08 (change document; applied in §4b group B):
+- [x] Phones +91 73391 47773 and +91 73394 17773, email lakshmiliftscbe@gmail.com, address Chinniyampalayam, Coimbatore, Tamil Nadu 641062
+- [x] Company story ("We Lakshmi Lifts", Our expertise, Our proactive approach), vision and mission wording
+- [x] Figures: 50 happy customers, 100% satisfied customers; tagline
+
+Still needed:
+- [ ] Legal name, logo, brand mark; confirm domain (lakshmilifts.com?)
+- [ ] Which number is on WhatsApp; office hours; Maps link for Chinniyampalayam
+- [ ] Facebook, Instagram and Twitter profile URLs
+- [ ] Certificate scans (ISO / CEIG / others) with numbers — for `/certificates`
+- [ ] Brochure PDF — for `/brochure`
+- [ ] Spec values and photographs for all six types (Home, Passenger, Hospital, Hydraulic, Goods, Commercial); drive types offered
+- [ ] Hero slide photographs (4); project photographs; before/after modernization pairs
+- [ ] Testimonials and client names/logos (with permission), or OK to keep the demo ones until launch
 - [ ] Service towns, AMC plans, warranty terms
-- [ ] Articles to publish (4 demo articles written for layout); privacy notice review and the responsible person's details
-- [ ] Company story, milestones, mission and vision wording (`data/about.js`, `milestones` in `data/proof.js`)
-- [ ] Web3Forms key and receiving email; domain; hosting target
+- [ ] Privacy notice review and the responsible person's details
+- [ ] Web3Forms key and receiving email; hosting target
 
 ## 8. Launch readiness *(deps: Pass 4 + §7)*
 - [ ] `demo-report` prints nothing; real photos in slots; credits updated
@@ -143,3 +236,6 @@ Travel direction = sign(target − current); duration grows with distance, cappe
 - 2026-12-04 Region Coimbatore, TN · Forms Web3Forms · Demo data for design, flagged, real data requested.
 - 2026-12-04 Stack: Vite + React 19 plain JS + React Router 7; View Transitions API for floor travel; Playwright prerender for SEO.
 - 2026-12-04 Sequence: 4 passes (user). Mikowski skill not installed; unslop (primary) + taste-skill applied.
+- 2026-12-08 Client change round 1 inserted before Pass 3 (§4b). Designs, Journal and Modernization removed; six product types; Certificates and Brochure floors added; floors renumbered.
+- 2026-12-08 Before/after moves to Services repair only; vision and mission on Home and About; doors intro kept and opens onto the slider; product pages show specs only, no price or trade rows (user).
+- 2026-12-08 Rule changes for the client brief: hero slider (cross-fade, pausable), brand-coloured floating buttons, client copy kept as written, view-only watermarked certificates (see CLAUDE.md).

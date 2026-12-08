@@ -3,6 +3,9 @@
 Premium brochure website for **Lakshmi Lifts**: elevator design, manufacturing, sales, installation,
 maintenance, repair and modernization, Coimbatore, Tamil Nadu. Feature coverage mirrors
 vistaelevators.com (information architecture only — never its visuals, copy, images or code).
+Client change round 1 (2026-12-08, `Doc_changes/`, plan.md §4b) adds client-named references for layout/features
+only, under the same rule: royalelevator.in (home slider), mythrielevators.com (product grid), delfelevators.com
+(product page). It removes Designs, Journal and Modernization and adds Certificates and Brochure.
 Roadmap and status live in `plan.md`; update it as work lands and never tick unfinished work.
 
 ## Build sequence (fixed by the user)
@@ -26,13 +29,15 @@ src/
   main.jsx, App.jsx, router.jsx      routes (lazy), RootLayout with chrome
   config/site.js                     business facts — single source of truth (DEMO-flagged until real)
   config/floors.js                   route → floor number/label; travel direction helper
-  data/                              elevators.js, designs.js, services.js, posts/*.js, testimonials.js,
-                                     clients.js, locations.js, faqs.js, credits.js (each item may carry demo: true)
+  data/                              elevators.js (6 types), services.js, about.js, hero-slides.js, certificates.js,
+                                     proof.js, locations.js, faqs.js, enquiry.js, credits.js (each item may carry demo: true)
+                                     (designs.js, posts/ and modernization.js are removed in round 1, group C)
   components/
     chrome/     Header, MegaMenu, MobileMenu, Footer, FloatingActions, FloorIndicator, ShaftRail, SkipLink, BackToTop
     elevator/   IntroDoors, useFloorTravel
     ui/         Button, TextLink, Section, Wrap, Heading, Card, Stat, SpecTable, Photo, Icon, Field, Select, Textarea, Dialog, Seo
-    blocks/     page sections (HomeHero, ProductFloors, ServiceChapters, BeforeAfter, Testimonials, ClientWall, QuoteCta …)
+    blocks/     page sections (HeroSlider, product grid, ServiceChapters, BeforeAfter, VisionMission, Gallery, Lightbox,
+                CallbackDialog, Testimonials, ClientWall, QuoteCta …)
   pages/        one folder per route
   hooks/        useForm, useReducedMotion, useMediaQuery, useLockBody
   lib/          validation.js, web3forms.js, contact-links.js (tel/mailto/wa.me builders), seo.js
@@ -42,10 +47,10 @@ tests/          e2e/*.spec.js, unit/*.test.js
 ```
 
 ## Design direction (unslop "five lines" — every pass follows these)
-- **Product:** Lakshmi Lifts designs, builds, installs and looks after passenger, goods, stretcher and home lifts for buildings across Coimbatore and western Tamil Nadu.
+- **Product:** Lakshmi Lifts designs, builds, installs and looks after home, passenger, hospital, hydraulic, goods and commercial lifts for buildings across Coimbatore and western Tamil Nadu.
 - **Character:** exact, steady, quietly warm.
 - **World:** the lift lobby and machine room — hairline stainless doors, polished granite landings, cream plaster, brass call buttons, the engineer's shaft-section drawing.
-- **Moments:** (1) the brushed-steel doors opening onto the hero; (2) each product's shaft-section drawing with dimension lines beside its spec table; (3) the before/after modernization slider.
+- **Moments:** (1) the brushed-steel doors opening onto slide 1 of the hero slider; (2) each product's shaft-section drawing with dimension lines beside its spec table; (3) the before/after slider in the Services repair chapter.
 - **Signature:** the floor indicator — an engraved numeral with a direction chevron, as on a hall position indicator. Used in the header, during page travel and as section floor markers. Nowhere else.
 
 ## Design tokens (`src/styles/tokens.css` is the only place values are defined)
@@ -103,6 +108,12 @@ tests/          e2e/*.spec.js, unit/*.test.js
   - *Smooth scrolling.* CSS `scroll-behavior: smooth` for anchors only (off under reduced motion). No scroll-jacking.
   - *Contacts.* Taste wants `.example` addresses and no real-format phones. We build functional links from `site.js` with demo values until real ones arrive, and record the waiver in `.taste-skill/waivers.json`.
   - *Demo testimonials/clients.* Authorised by the user for design, flagged `demo: true`, removed or replaced before launch.
+- **Client change round 1 (2026-12-08) — client brief wins over the rules above:**
+  - *Hero slider.* Four slides replace the single hero. Opacity cross-fade only, about 6s per slide, pause button (WCAG 2.2.2). It pauses on hover/focus, has arrows, dots and keyboard support, and does not autoplay under reduced motion or before the doors intro ends. It is the only auto-advancing element on the site.
+  - *Floating buttons.* Solid brand colours (WhatsApp green, call blue, Instagram magenta), defined as tokens in `tokens.css`. Shades are chosen so the white icon passes 3:1 and the pairs are checked in `contrast.mjs`. No gradients, icons stay lucide. This is the only place brand colours outside the palette appear.
+  - *Client copy.* About, vision and mission text is used as the client wrote it, with only typos fixed. copy-lint hits on it are waived in `.taste-skill/waivers.json` as client-supplied.
+  - *Certificates.* "View, not download" means watermarked images of at most 1200px in a lightbox: no PDF or original-file link, no download button, no drag or context-menu save. Screenshots cannot be prevented; say so, never promise otherwise.
+  - *Product pages.* Specs only. No price, MOQ or trade rows unless the client supplies them.
 - **Mikowski skill:** not installed (checked 2026-12-04). Do not claim to use it.
 
 ## Coding standards
