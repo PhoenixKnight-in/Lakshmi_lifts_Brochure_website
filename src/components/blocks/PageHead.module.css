@@ -1,0 +1,39 @@
+.head {
+  padding-block: var(--s-12) var(--s-10);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.inner {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.floor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.code {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-control);
+  background: var(--forest-950);
+  color: var(--cream-50);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  max-width: 18ch;
+}
+
+.lead {
+  max-width: 40rem;
+}

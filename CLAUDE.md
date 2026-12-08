@@ -1,0 +1,121 @@
+# Lakshmi Lifts — project instructions
+
+Premium brochure website for **Lakshmi Lifts**: elevator design, manufacturing, sales, installation,
+maintenance, repair and modernization, Coimbatore, Tamil Nadu. Feature coverage mirrors
+vistaelevators.com (information architecture only — never its visuals, copy, images or code).
+Roadmap and status live in `plan.md`; update it as work lands and never tick unfinished work.
+
+## Build sequence (fixed by the user)
+1. **Pass 1** — architecture, creative direction, design system, homepage.
+2. **Pass 2** — every remaining page and the product detail pages.
+3. **Pass 3** — animations, elevator intro, floor transitions, responsive behaviour.
+4. **Pass 4** — `/unslop` the entire site: audit and fix every visual inconsistency, preserving the direction.
+Do not pull Pass 3 motion work into earlier passes beyond the minimum (hover/focus states, static door design).
+
+## Stack and commands
+- Vite 8 + React 19 + **plain JavaScript (JSX)** + React Router 7 (library mode). No TypeScript, no meta-framework, no Tailwind, no UI kit, no animation library (no Framer Motion, GSAP, Lenis).
+- Styling: `src/styles/tokens.css` (all values), `base.css`, `type.css`, plus `*.module.css` per component.
+- Icons: `lucide-react` only. Images: `vite-imagetools` via the `<Photo>` component.
+- `npm run dev` · `npm run build` (vite build + prerender: static HTML per route, 404.html, sitemap.xml, robots.txt) · `npm run preview` (serves like a static host) · `npm run lint` · `npm run test` (Vitest) · `npm run e2e` (Playwright + axe; also starts `build:e2e`/`preview:e2e` on :4174 with a dummy form key for mocked send tests) · `npm run links` · `npm run responsive` (11 viewports × every route) · `npm run demo-report` · `npm run qa` (all).
+- New public routes are listed in `scripts/routes.mjs` (prerender + sitemap) as well as `router.jsx` and `floors.js`.
+- Env: `VITE_WEB3FORMS_KEY`, `VITE_SITE_URL`. Never commit `.env`.
+
+## Code layout
+```
+src/
+  main.jsx, App.jsx, router.jsx      routes (lazy), RootLayout with chrome
+  config/site.js                     business facts — single source of truth (DEMO-flagged until real)
+  config/floors.js                   route → floor number/label; travel direction helper
+  data/                              elevators.js, designs.js, services.js, posts/*.js, testimonials.js,
+                                     clients.js, locations.js, faqs.js, credits.js (each item may carry demo: true)
+  components/
+    chrome/     Header, MegaMenu, MobileMenu, Footer, FloatingActions, FloorIndicator, ShaftRail, SkipLink, BackToTop
+    elevator/   IntroDoors, useFloorTravel
+    ui/         Button, TextLink, Section, Wrap, Heading, Card, Stat, SpecTable, Photo, Icon, Field, Select, Textarea, Dialog, Seo
+    blocks/     page sections (HomeHero, ProductFloors, ServiceChapters, BeforeAfter, Testimonials, ClientWall, QuoteCta …)
+  pages/        one folder per route
+  hooks/        useForm, useReducedMotion, useMediaQuery, useLockBody
+  lib/          validation.js, web3forms.js, contact-links.js (tel/mailto/wa.me builders), seo.js
+  styles/       tokens.css, base.css, type.css, motion.css
+scripts/        prerender.mjs, demo-report.mjs, contrast.mjs
+tests/          e2e/*.spec.js, unit/*.test.js
+```
+
+## Design direction (unslop "five lines" — every pass follows these)
+- **Product:** Lakshmi Lifts designs, builds, installs and looks after passenger, goods, stretcher and home lifts for buildings across Coimbatore and western Tamil Nadu.
+- **Character:** exact, steady, quietly warm.
+- **World:** the lift lobby and machine room — hairline stainless doors, polished granite landings, cream plaster, brass call buttons, the engineer's shaft-section drawing.
+- **Moments:** (1) the brushed-steel doors opening onto the hero; (2) each product's shaft-section drawing with dimension lines beside its spec table; (3) the before/after modernization slider.
+- **Signature:** the floor indicator — an engraved numeral with a direction chevron, as on a hall position indicator. Used in the header, during page travel and as section floor markers. Nowhere else.
+
+## Design tokens (`src/styles/tokens.css` is the only place values are defined)
+- Colour, ~90% neutral, warm-cream ramp tinted toward the world:
+  - Cream: `--cream-50 #F7F2E8` (page) · `--cream-100 #EFE7D8` (alt ground) · `--cream-200 #E4D9C5` (raised/inputs)
+  - Forest (brand): `--forest-950 #0F1F18` · `--forest-900 #14271F` (dark band, footer) · `--forest-800 #1B3A2D` (primary) · `--forest-700 #24493A` · `--forest-600 #2F5D4A`
+  - Ink: `--ink #1A1F1B` (text; 12–15% for hairlines) · `--ink-2 #424A41` (secondary) · `--muted #646A5F` (meta only)
+  - Coral accent, rare (<3% of a screen): `--coral-500 #D9694E` (marks on dark) · `--coral-600 #B9533B` (filled primary action, white text ≈4.8:1) · `--coral-700 #A4472F` (coral as text on cream)
+  - Material, inside the door/drawing moments only: `--steel-200 #D6D8D3` · `--steel-400 #A7AAA4` · `--steel-600 #6F736E` · `--brass #B08D57`
+  - `scripts/contrast.mjs` verifies every pair: body ≥7:1, muted ≥4.5:1, large text ≥3:1.
+- Type, self-hosted via @fontsource, weights 400/500 (600 rare):
+  - Display serif **Newsreader**, for h1/h2 and large figures.
+  - Interface **Instrument Sans**.
+  - **IBM Plex Mono** for floor numerals, spec figures and meta.
+- Scales:
+  - Spacing on a 4px grid: 4 8 12 16 24 32 48 64 96 128.
+  - Radius: controls 8, cards 12, panels 16, nested = outer − padding (≥4). Photographs square-cornered.
+  - Motion: one easing `cubic-bezier(0.22,1,0.36,1)`; 150ms feedback · 200ms menus · 400ms entrances · 600–800ms floor travel.
+
+## Non-negotiable rules
+1. **unslop is the governing design skill.** Use its direction, its nine-pass order (spacing → color → icons → copy → type → layout → details → visuals → motion) and its checklist on every page. Pass 4 runs the full `/unslop` audit across the site.
+2. **No slop:**
+   - no hue-to-hue gradients, gradient text, glows, glassmorphism, blobs or orbs
+   - no emoji icons; lucide at 16/18px, 1.5 stroke, inheriting the text colour
+   - no uppercase tracked labels, no 700+ weights, no italic emphasis, no exclamation marks, no hype words
+   - no `transition: all`, no looping pulse/float, hover = colour step / 2px lift / 1.03 photo zoom only
+   - one button pair, one card recipe, one link style, one hairline
+3. **Never invent business facts.** Stats, certifications, clients, testimonials, specs, phones, addresses and years come from `site.js` and `data/`. Demo values carry `demo: true` (or a `// DEMO` comment in config), are listed in plan.md "Client data needed", and `npm run demo-report` prints them. Ask the user for real data; replace before launch.
+4. **No dead ends:** no `href="#"`, no inert buttons, no fake success. Internal links use router `<Link>`. tel/mailto/wa.me links are built by `lib/contact-links.js` from `site.js`.
+5. **Accessibility:**
+   - WCAG 2.2 AA; landmarks; one h1 per route; ordered headings
+   - visible focus ring (coral-600 on cream, cream on forest)
+   - skip link first; keyboard-operable menu, mega-menu, gallery, lightbox, slider and forms
+   - errors tied to fields (`aria-describedby`, `aria-invalid`) plus an error summary; tap targets ≥44px
+   - after route change, focus moves to the new h1 and the title updates
+6. **Accessible motion:** `prefers-reduced-motion` removes the intro, floor travel and reveals, so content shows in place. The intro is skippable (button, Esc, click) and plays once per session on `/` only. The hero is real DOM beneath the doors, so LCP is unaffected.
+7. **Performance budget:**
+   - LCP < 2.5s mid mobile, CLS < 0.05
+   - initial JS ≤ 130 KB gz (React 19 + Router ≈ 95 KB of it); routes lazy-loaded
+   - images AVIF/WebP with srcset, lazy below the fold, explicit width/height
+   - only transform/opacity animated
+8. **SEO:**
+   - per route `<Seo>`: title `<Page> | Lakshmi Lifts, Coimbatore`, description, canonical, OG/Twitter
+   - JSON-LD Organization/LocalBusiness from real `site.js` facts only, BreadcrumbList, Article for posts
+   - prerendered HTML per route, sitemap.xml and robots.txt generated at build; clean slugs (`/elevators/passenger`)
+9. **Photographs:** the client has none yet. Use licensed stand-ins (Unsplash/Wikimedia via taste `photos.mjs`), recorded in `data/credits.js` and on `/credits`, and never described as the client's own projects. Slot names let the client swap files 1:1.
+
+## Skill usage and known conflicts (user brief wins; resolutions fixed here)
+- **taste-skill:**
+  - Use its copy rules (`copy-lint.mjs`), section conventions (one idea per section, a heading first, equal edges), photo pipeline, `perf.mjs`, `consistency.mjs` and `gate.mjs`, run against `npm run preview` (`--start http://localhost:4173/`).
+  - Kind: `service`, site-kind `other`; palette registered via `start.mjs brand` with the tokens above.
+- **Conflicts resolved:**
+  - *Reveals.* Taste forbids scroll reveals; the brief asks for choreographed reveals. Only section headings and the dealt moment animate (once, 400ms, no per-card stagger), and nothing is hidden without JS or under reduced motion.
+  - *Progress element.* Taste forbids progress lines; the brief asks for an elevator progress element. One ShaftRail (≥1024px, `aria-hidden`), nothing else scroll-linked.
+  - *Smooth scrolling.* CSS `scroll-behavior: smooth` for anchors only (off under reduced motion). No scroll-jacking.
+  - *Contacts.* Taste wants `.example` addresses and no real-format phones. We build functional links from `site.js` with demo values until real ones arrive, and record the waiver in `.taste-skill/waivers.json`.
+  - *Demo testimonials/clients.* Authorised by the user for design, flagged `demo: true`, removed or replaced before launch.
+- **Mikowski skill:** not installed (checked 2026-12-04). Do not claim to use it.
+
+## Coding standards
+- Function components and hooks only. Props are documented with JSDoc where non-obvious; PropTypes are not used.
+- Components stay small and presentational. Data comes from `data/` and `config/`, never hard-coded in JSX.
+- CSS uses tokens only (a grep check finds no raw hex outside tokens.css), logical properties and named transitions.
+- Copy: sentence case, plain and specific, no trailing periods on headings/buttons/labels; buttons are verb + object ("Request a quote").
+- A new route registers in `router.jsx`, `floors.js`, nav/footer (if public), the prerender list and the sitemap.
+- Commit per completed checklist group; messages say what and why.
+
+## Definition of done
+- Renders at 390 / 768 / 1024 / 1440, with no overflow at 320.
+- Keyboard-only walkthrough passes; axe shows zero serious/critical issues.
+- Every link and form works in `npm run preview`; Playwright spec added.
+- unslop checklist passes; copy-lint is clean or waivers are justified.
+- plan.md is updated honestly.

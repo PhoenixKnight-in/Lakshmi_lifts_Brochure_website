@@ -1,0 +1,52 @@
+{
+  "name": "lakshmi-lifts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "share": "npm run build && vite preview --port 8080 --strictPort --bypass-lock",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "links": "linkinator http://localhost:4173 --recurse --skip \"^(?!http://localhost)\"",
+    "contrast": "node scripts/contrast.mjs",
+    "demo-report": "node scripts/demo-report.mjs",
+    "qa": "npm run lint && npm run contrast && npm run test && npm run build && npm run e2e",
+    "responsive": "node scripts/responsive-audit.mjs http://localhost:4173 home,about,elevators,elevators/passenger,elevators/goods,elevators/stretcher,elevators/home,designs,services,modernization,journal,journal/what-an-amc-covers,service-areas,contact,quote,privacy,credits,no-such-page",
+    "build:e2e": "vite build --mode e2e --outDir dist-e2e",
+    "preview:e2e": "vite preview --outDir dist-e2e --port 4174 --strictPort --bypass-lock"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "linkinator": "^8.1.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.1",
+    "vite-imagetools": "^12.0.2",
+    "vitest": "^5.1.2"
+  }
+}

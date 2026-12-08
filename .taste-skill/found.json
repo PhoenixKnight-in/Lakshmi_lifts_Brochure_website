@@ -1,0 +1,47 @@
+{
+ "note": "Live search results (photos.mjs search): candidates, each looked at full size before use and listed in the build report as a stand-in.",
+ "photos": [
+  {
+   "id": "f39448150",
+   "source": "commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Mori_Tower_Elevator.jpg",
+   "width": 4608,
+   "height": 3456,
+   "ratio": 1.33,
+   "orientation": "landscape",
+   "by": "Syced",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mori_Tower_Elevator.jpg",
+   "alt": "Mori Tower Elevator",
+   "subject": "stand-in",
+   "tone": "mid",
+   "calm": "none",
+   "standIn": true,
+   "query": "elevator interior cabin",
+   "series": "mori tower elevator",
+   "at": "2026-12-03T18:58:14.642Z"
+  },
+  {
+   "id": "f169588413",
+   "source": "commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Cessna_152_Aerobat_-_DPLA_-_c5a4646d04d1faf0e7da4dbfbb7bcc69_%28page_1%29.jpg",
+   "width": 1999,
+   "height": 1328,
+   "ratio": 1.51,
+   "orientation": "landscape",
+   "by": "Cessna Aircraft Company, Inc",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Cessna_152_Aerobat_-_DPLA_-_c5a4646d04d1faf0e7da4dbfbb7bcc69_(page_1).jpg",
+   "alt": "Cessna 152 Aerobat",
+   "subject": "stand-in",
+   "tone": "mid",
+   "calm": "none",
+   "standIn": true,
+   "query": "elevator interior cabin",
+   "series": "cessna aerobat dpla",
+   "at": "2026-12-03T18:58:14.644Z"
+  }
+ ]
+}

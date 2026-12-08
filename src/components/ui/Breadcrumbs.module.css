@@ -1,0 +1,32 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: var(--t-small);
+  color: var(--text-muted);
+}
+
+.list li:not(:last-child)::after {
+  content: '/';
+  margin-inline: var(--s-2);
+  color: var(--steel-400);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--forest-800);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.current {
+  color: var(--text-muted);
+}

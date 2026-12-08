@@ -1,0 +1,67 @@
+.form {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.title {
+  font-size: var(--t-h3);
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6);
+  /* Paired fields: hints stack above, so align on the controls */
+  align-items: end;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-2) var(--s-3);
+  align-items: start;
+  color: var(--text-2);
+  scroll-margin-block-start: calc(var(--nav-h) + var(--s-7));
+}
+
+.consent a {
+  color: var(--forest-800);
+}
+
+.check {
+  width: 24px;
+  height: 24px;
+  margin-block-start: 2px;
+  accent-color: var(--forest-800);
+}
+
+.error {
+  grid-column: 2;
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+}
+
+.note {
+  font-size: var(--t-small);
+  color: var(--text-muted);
+}
+
+.note a {
+  color: var(--forest-800);
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

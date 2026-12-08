@@ -1,0 +1,130 @@
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--gut) var(--s-7);
+  border: 0;
+  background: var(--forest-900);
+  color: var(--on-dark);
+  overflow-y: auto;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: menu-in var(--d-menu) var(--ease);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.dialog::backdrop {
+  background: var(--forest-950);
+}
+
+.dialog :focus-visible {
+  outline-color: var(--cream-50);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  border-block-end: 1px solid var(--hairline-dark);
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  color: var(--forest-300);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 44px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--hairline-dark);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--on-dark);
+  font-weight: 500;
+}
+
+.floors {
+  display: grid;
+  padding-block: var(--s-4);
+}
+
+.floor {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 52px;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  line-height: 1.1;
+  color: var(--on-dark);
+  text-decoration: none;
+  border-block-end: 1px solid var(--hairline-dark);
+}
+
+.floor:global(.active) .code {
+  background: var(--coral-600);
+  border-color: var(--coral-600);
+}
+
+.code {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 1px solid var(--hairline-dark);
+  border-radius: var(--r-control);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+}
+
+.sub {
+  display: grid;
+  padding: var(--s-2) 0 var(--s-3) 52px;
+}
+
+.subLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest-200);
+  text-decoration: none;
+}
+
+.bottom {
+  display: grid;
+  gap: var(--s-4);
+  margin-block-start: auto;
+  padding-block-start: var(--s-6);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  color: var(--on-dark);
+  text-decoration: none;
+}

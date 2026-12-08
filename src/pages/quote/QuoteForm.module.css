@@ -1,0 +1,243 @@
+.form {
+  display: grid;
+  gap: var(--s-7);
+}
+
+/* Progress: three landing stops, like a hall position indicator */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.stop {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block-start: var(--s-3);
+  border-block-start: 2px solid var(--hairline-strong);
+  color: var(--text-muted);
+  font-size: var(--t-small);
+}
+
+.stopNo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+}
+
+.done {
+  border-color: var(--forest-600);
+  color: var(--text-2);
+}
+
+.done .stopNo {
+  border-color: var(--forest-600);
+}
+
+.here {
+  border-color: var(--coral-600);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.here .stopNo {
+  border-color: var(--forest-950);
+  background: var(--forest-950);
+  color: var(--cream-50);
+}
+
+.stepTitle {
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-h2);
+}
+
+.stepTitle:focus {
+  outline: none;
+}
+
+.stepCount {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  color: var(--text-muted);
+  letter-spacing: 0;
+}
+
+.fields {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6);
+  /* Paired fields: hints stack above, so align on the controls */
+  align-items: end;
+}
+
+.designs {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+}
+
+.designsTitle,
+.reviewTitle {
+  font-weight: 500;
+}
+
+.muted {
+  font-size: var(--t-small);
+  color: var(--text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding-inline-start: var(--s-4);
+  border: 1px solid var(--forest-800);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.chipRemove {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text-2);
+}
+
+.chipRemove:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest-800);
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
+.review {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.reviewList {
+  border-block-start: 1px solid var(--hairline);
+}
+
+.reviewRow {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto;
+  gap: var(--s-4);
+  align-items: center;
+  min-height: 52px;
+  border-block-end: 1px solid var(--hairline);
+  font-size: var(--t-small);
+}
+
+.reviewRow dt {
+  color: var(--text-muted);
+}
+
+.change {
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border: 0;
+  background: transparent;
+  color: var(--forest-800);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-2) var(--s-3);
+  align-items: start;
+  color: var(--text-2);
+  scroll-margin-block-start: calc(var(--nav-h) + var(--s-7));
+}
+
+.consent a {
+  color: var(--forest-800);
+}
+
+.check {
+  width: 24px;
+  height: 24px;
+  margin-block-start: 2px;
+  accent-color: var(--forest-800);
+}
+
+.error {
+  grid-column: 2;
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block-start: var(--s-6);
+  border-block-start: 1px solid var(--hairline);
+}
+
+.nav > :only-child {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .stopName {
+    display: none;
+  }
+  .here .stopName {
+    display: inline;
+  }
+  .reviewRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: var(--s-2);
+  }
+  .reviewRow dt {
+    grid-column: 1 / -1;
+  }
+  .nav {
+    flex-direction: column-reverse;
+  }
+}

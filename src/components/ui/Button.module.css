@@ -1,0 +1,77 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: 0 var(--s-5);
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease),
+    color var(--d-fast) var(--ease),
+    transform var(--d-fast) var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.small {
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  font-size: var(--t-small);
+}
+
+.primary {
+  background: var(--action);
+  color: var(--white);
+}
+
+.primary:hover {
+  background: var(--action-hover);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--hairline-strong);
+}
+
+.secondary:hover {
+  background: var(--raised);
+  border-color: var(--text);
+}
+
+.inverse {
+  background: transparent;
+  color: var(--on-dark);
+  border-color: var(--hairline-dark);
+}
+
+.inverse:hover {
+  background: rgb(247 242 232 / 0.08);
+  border-color: var(--on-dark);
+}
+
+.icon {
+  flex: none;
+  transition: transform var(--d-fast) var(--ease);
+}
+
+.btn:hover .icon {
+  transform: translateX(2px);
+}
+
+@media (max-width: 480px) {
+  .btn:not(.small) {
+    width: 100%;
+  }
+}

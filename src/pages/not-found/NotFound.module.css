@@ -1,0 +1,18 @@
+.body {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-8);
+  padding-block: var(--s-10) var(--s-12);
+}
+
+.directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  width: 100%;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.directory li {
+  border-block-end: 1px solid var(--hairline);
+  padding-block: var(--s-2);
+}

@@ -1,0 +1,145 @@
+# Lakshmi Lifts — implementation plan
+
+Status: `[ ]` todo · `[~]` in progress · `[x]` done and verified in a browser. Never tick unverified work.
+Stack: Vite + React 19 (JSX) + React Router 7 + CSS tokens. Rules: CLAUDE.md.
+Sequence: Pass 1 → Pass 2 → Pass 3 → Pass 4 (fixed by the user).
+
+## 1. Reference inventory (vistaelevators.com, audited 2026-12-04)
+
+| Reference page | Sections / features | Our route and treatment |
+|---|---|---|
+| Home | 3-slide hero (CTA → 404), values strip, about intro + ISO/CEIG badges, 3 stats, 4 product cards, modernization banner with before/after, 4 service cards (dead links), 4 features, 6 testimonials, 24 client logos (marquee), 4 latest articles, "We serve across" towns, closing CTA | `/` — single hero behind the doors (no slider), intro + credentials, stats, product floors, modernization teaser with live before/after, service chapters (real anchors), why-us, testimonials (editorial, no carousel), client wall (static), journal teaser, coverage, quote CTA |
+| About | intro + CEIG/ISO, years, stats, 24×7 service, mission, vision, 6 values | `/about` — story, milestones, credentials, stats, mission/vision, values, 24×7 promise |
+| Products (no landing) | dropdown only | `/elevators` — **new hub** comparing the 4 types |
+| Passenger | intro, bullets, 6 feature tiles, gallery, spec table (persons, kg, well W×D, cabin W×D, entrance, speed), machine types (geared/gearless/hydraulic) | `/elevators/passenger` |
+| Goods | same; 500–5000 kg range, no table | `/elevators/goods` |
+| Stretcher | same; spec table (load, well, cabin, entrance) | `/elevators/stretcher` |
+| Home lifts | same; MRL / hydraulic / belt drive | `/elevators/home` |
+| Designs | 22 options: cabins 4, manual doors 3, auto doors 7, control panels 3, LOP/COP 3, false ceilings 2 | `/designs` — filter + lightbox + "add to quote" |
+| Services | 4 sections × 4 items: Design & Manufacturing, Sales & Installation, Service & Maintenance, Repair & Modernization | `/services` with anchors `#design-manufacturing` `#sales-installation` `#maintenance` `#repair`, process timeline, AMC plans |
+| Modernization | problem line, before/after pair | `/modernization` — draggable/keyboard before/after, upgrade list, process, CTA |
+| Blogs + article | 8 cards; article with call/WhatsApp/consult CTA and back link | `/journal` (category filter), `/journal/:slug` (TOC, related, CTA, back link) |
+| Contact | details, enquiry form (name, phone +91, email, requirement, message), 3 offices, find-us, serve-across, success modal | `/contact` — details, offices + directions links, enquiry form, coverage |
+| (none) | quote = contact | `/quote` — **dedicated 3-step quote form** |
+| (none) | towns as plain text | `/service-areas` — coverage page |
+| Global | top bar, header call + quote, footer columns, floating WhatsApp + call, back-to-top | Header + FloorIndicator, Elevators mega-menu, full-screen mobile menu, footer, floating actions (WhatsApp, call, quote), back-to-top |
+| Added | — | `*` 404 ("This floor isn't in the building"), `/privacy`, `/credits` |
+
+Requirement options: Passenger, Goods, Stretcher, Hydraulic, MRL, Home lift, Maintenance (AMC), Modernization, Other.
+
+## 2. Floor map
+| Floor | Route | Label |
+|---|---|---|
+| G | `/` | Lobby |
+| 1 | `/about` | About |
+| 2 (2A–2D) | `/elevators`, `/elevators/passenger|goods|stretcher|home` | Elevators |
+| 3 | `/designs` | Designs |
+| 4 | `/services` | Services |
+| 5 | `/modernization` | Modernization |
+| 6 | `/journal`, `/journal/:slug` | Journal |
+| 7 | `/service-areas` | Coverage |
+| 8 | `/contact`, `/quote` | Contact |
+| B1 | 404, `/privacy`, `/credits` | Service floor |
+
+Travel direction = sign(target − current); duration grows with distance, capped at 800ms.
+
+## 3. Pass 1 — Architecture, creative direction, homepage
+### 1.0 Foundations *(deps: approval)*
+- [x] `git init`, `.gitignore`, `.env.example`; Vite 8 + React 19 (JS); React Router 7; lucide-react; @fontsource (Newsreader, Instrument Sans, IBM Plex Mono); vite-imagetools
+  - [ ] First commit — **blocked**: git has no author identity on this machine (`git config user.name/user.email` needed). CLAUDE.md and plan.md are staged.
+- [x] ESLint 9 (react, hooks, jsx-a11y) + Prettier; Vitest + Testing Library; Playwright + axe; linkinator installed (first run in Pass 2)
+- [x] npm scripts (dev/build/preview/lint/test/e2e/links/contrast/demo-report/qa); `scripts/shots.mjs` for screenshots
+- **Accept:** `npm run build && npm run preview` serves the app; lint clean; one e2e smoke passes.
+### 1.1 Creative direction and design system *(deps: 1.0)*
+- [x] `tokens.css`, `base.css`, `type.css`; `scripts/contrast.mjs` passes all 18 pairs (`--ink-2` darkened to #424A41 to reach 7:1 on the alt ground)
+- [x] UI built in Pass 1: Button, TextLink, Section + SectionHead (floor marker, muted run-on), Photo, Seo, Demo (placeholder marker, `?demo=1`), PageHead, BeforeAfter
+- [x] UI built in Pass 2: Card, SpecTable, Field/Choices/ErrorSummary (native select and textarea styled through Field), Dialog + Lightbox (see §4)
+- [x] Logo: Newsreader wordmark + door-leaf mark (SVG) + favicon — placeholder identity until the client supplies a logo
+- [ ] Dev-only `/styleguide` route showing tokens and components — not built; deferred to Pass 4 review
+- [ ] Register palette with taste `start.mjs brand` — deferred to Pass 4 (gate run); type pairing kept as Newsreader / Instrument Sans / IBM Plex Mono
+- **Accept:** styleguide correct at 390/768/1440; no raw hex outside tokens; every control keyboard reachable with visible focus.
+- Status: tokens, contrast and keyboard focus verified; styleguide outstanding.
+### 1.2 Content model *(deps: 1.0)*
+- [x] `site.js` (all facts, DEMO-flagged), `floors.js`, `data/*`: elevators (4, demo spec tables), designs (23 options in 6 groups), services, process, AMC plans (demo), 4 demo posts, 4 demo testimonials, 8 demo client names, 8 towns, faqs, values, milestones (demo)
+- [x] 22 stand-in photographs from Wikimedia Commons (searched and fetched with taste `photos.mjs`, reviewed on contact sheets), slot-named in `src/assets/photos`, credited in `credits.js` and on `/credits`
+- [x] `demo-report.mjs` (currently lists 50 placeholder fields + 22 stand-in photographs)
+- **Accept:** demo-report lists exactly the items in §7.
+### 1.3 App shell *(deps: 1.1, 1.2)*
+- [x] Router with lazy routes + RootLayout; Header with FloorIndicator, Elevators disclosure menu, MobileMenu (`<dialog>`: focus trap, Esc); Footer; FloatingActions (desktop stack / phone bar); skip link; back-to-top; 404 ("This floor isn’t in the building"); `/credits`
+- [x] Every Pass 2 route answers with a working temporary page (`src/pages/stub/*`): real h1, metadata, quote CTA, related links — replaced in Pass 2
+- [x] Focus to h1 + scroll restoration on route change (StrictMode-safe)
+- **Accept:** every nav/footer link resolves (stub pages allowed only for Pass 2 routes, each showing its title and floor, no dead links).
+### 1.4 Homepage *(deps: 1.3)*
+- [x] Hero: h1 names category + Coimbatore, lead, "Request a quote" + "See the elevators", credentials line; photograph set inside a steel landing entrance with hall lantern (the frame the Pass 3 doors close in)
+- [x] Intro + credentials; figures band (demo); product directory board 2A–2D with photo stage; modernization with a working before/after slider (keyboard + pointer); service chapters → `/services#…`; why-us; testimonials + client wall (demo); journal teaser; coverage board; closing quote CTA
+- [x] `<Seo>` + LocalBusiness JSON-LD (demo phone/email/address left out until confirmed)
+- **Accept:** unslop checklist on `/`; screenshots 390/768/1440 reviewed; axe clean; all CTAs land.
+- Status: verified 2026-12-04 on the production build — screenshots at 1440 and 390 reviewed (768 reviewed in 1.5), no console errors, no horizontal overflow, axe zero serious/critical on desktop and mobile, every internal link on `/` lands on a real page, taste copy-lint 0 FAIL (1 WARN: figures strip uses demo numbers, kept until the client confirms them). Full `/unslop` audit is Pass 4.
+### 1.5 Responsive gate before Pass 2 *(requested by the user, 2026-12-04)*
+- [x] `scripts/responsive-audit.mjs` (`npm run responsive`, against preview): 11 viewports (320×568, 375, 390, 430, 844×390 landscape, 768, 820, 1024, 1280, 1440, 1920) × every route; checks horizontal overflow, tap targets <44px, text <12px, fixed elements covering >20% of the screen
+- [x] Fixed: 8px header overflow at 320 (tighter gaps ≤400px); header nav links, small buttons, mega-menu "All" link and footer links raised to 44px; credit links treated as inline text links with a larger hit area; hero switches to equal columns at 901–1200px (headline no longer breaks into five lines at 1024); floating actions become the bottom bar wherever the header collapses to the menu (≤1100px) so they no longer cover content on tablets, slimmer stack (56px, 16px inset) on desktop
+- Status: audit reports no issues on all 18 routes; screenshots at 320, 768, 1024, 1280 reviewed; lint, unit (3) and e2e (16 + 2 skipped) green. Pass 2 pages are added to the audit as they land; the full walk stays a Pass 3 acceptance item.
+
+## 4. Pass 2 — Remaining pages and product details *(deps: Pass 1)*
+- [x] Shared UI: `Card` (one recipe, `feature` variant), `SpecTable` (own focusable scroll region, sticky first column, highlighted row), `Faq` (native details), `Dialog` (native `<dialog>`), `Breadcrumbs`, `Field`/`Choices`/`ErrorSummary`/`Honeypot`; blocks `QuoteCta`, `Figures`, `Offices`, `ShaftDrawing`, `Gallery` + `Lightbox`, `DesignSwatch`, `CoverageMap`, `FormOutcome` (home page now uses QuoteCta, Figures and Card too)
+- [x] `/elevators` hub: four types in alternating rows (photo, code, capacity, speed, drives), comparison table, FAQs, CTA
+- [x] `ElevatorDetail` template → 4 routes: breadcrumbs, quote CTA prefilled `?type=`, overview + uses + key figures, features, **shaft-plan SVG drawn from spec data beside the spec table** (drawn row highlighted), drives with explanations, gallery + keyboard lightbox, finishes linking to `/designs#id`, FAQs, other lifts, BreadcrumbList JSON-LD
+- [x] `/designs`: group filter (`aria-pressed`, URL hash), 23 options, drawn samples (material + line drawing, labelled "Drawn sample") where no photo exists, `<dialog>` lightbox (arrows, Esc), multi-select "Add to quote" → `/quote?design=a,b`
+- [x] `/services`: jump links, 4 anchored chapters (`#design-manufacturing` `#sales-installation` `#maintenance` `#repair`), 6-step process, AMC plans (demo), FAQs, CTA
+- [x] `/modernization`: before/after slider, signs, six upgrades, staged process, link to the article, CTA prefilled `?type=modernization`
+- [x] `/about`: story (demo), figures, milestones (demo), credentials (demo), mission/vision (demo), values, service line, CTA
+- [x] `/journal` (category filter with URL hash, lead article + grid) + `/journal/:slug` (breadcrumbs, reading time, TOC, call/WhatsApp/quote box, back link, related, Article + BreadcrumbList JSON-LD)
+- [x] `/service-areas`: schematic map placed from town coordinates with 50/100 km rings, towns with distance and response notes (demo), offices, CTA
+- [x] `/contact`: phone, service line, WhatsApp, email, hours (demo), enquiry form, offices with directions links, coverage
+- [x] `/quote`: 3 steps (lift → site → details) with progress stops, focus to step heading, per-step validation, review with "Change" links, prefill from `?type=` and `?design=`, draft kept in sessionStorage
+- [x] `useForm` + `lib/validation.js` + `lib/web3forms.js`: inline errors (`aria-invalid`, `aria-describedby`), focused error summary with links, honeypot, submit lock, 15s timeout, sent / failed (retry + alternatives, answers kept) states; **no key → WhatsApp/email hand-off with the answers prefilled, never a fake success**
+- [x] `/privacy` (describes what the site actually does; demo until reviewed), `/credits`
+- [x] SEO for every route (title, description, canonical, OG/Twitter); `scripts/prerender.mjs` renders 20 routes + `404.html` with Playwright, writes `sitemap.xml` and `robots.txt`; app keeps the prerendered HTML until the first route chunk loads, then replaces head tags; `public/_redirects` sends unknown URLs to `404.html` with a 404 status; `vite preview` mirrors static-host behaviour
+- [x] Tests: `tests/e2e/pages.spec.js` (every route: 200, one h1, metadata, axe 0 serious/critical, no console errors; prerendered HTML without JS; no internal link reaches a missing page; designs filter/lightbox/add-to-quote; gallery lightbox; spec table scroll on phones; journal filter; article TOC + JSON-LD; quote prefill) and `tests/e2e/forms.spec.js` (errors + summary; phone rule; hand-off without key; mocked 200 → sent with payload checked; mocked 500 → retry; three-step quote with prefill and review; conditional email). Send-path tests run against a second build with a dummy key (`npm run build:e2e`, port 4174)
+- **Accept:** linkinator zero broken; Playwright: forms (empty → errors; mocked 200 → success; mocked 500 → retry + alternatives), prefill from query, gallery/lightbox and slider by keyboard; axe clean on all routes; view-source of each prerendered route shows its h1 and meta.
+- Status: verified 2026-12-04 on the production build — Playwright 87 passed (3 device-specific skips) on desktop and mobile; linkinator 362 links, 0 broken; `npm run responsive` no issues on 18 routes × 11 viewports (320–1920 + landscape); lint clean; Vitest 3 passed; contrast pairs pass; taste copy-lint 0 FAIL on all 21 prerendered pages (WARNs: footer credential strip and demo figures strip, numbered steps on real sequences). Screenshots reviewed at 1440 and 390 for every new page.
+- Notes carried to later passes: shaft drawing labels are ~11px at 390 wide (Pass 4); taste `gate.mjs`/`perf.mjs`/`consistency.mjs` not yet run (Pass 4); Lighthouse not yet run (Pass 3 acceptance).
+
+## 5. Pass 3 — Animations, elevator transitions, responsive behaviour *(deps: Pass 2)*
+- [ ] IntroDoors: CSS hairline-steel leaves in a landing frame with floor display; indicator ticks to G → doors part (900ms) → frame recedes (400ms); ≤2.2s total; Skip button + Esc + click; once per session; off under reduced motion / no JS; hero DOM beneath
+- [ ] Floor travel: `viewTransition` navigation, `data-travel` direction from `floors.js`, header + indicator excluded from the transition (`view-transition-name`), content slides vertically, indicator numerals roll through intermediate floors; ≤800ms; instant fallback
+- [ ] ShaftRail (≥1024, `aria-hidden`) with car marker and section ticks
+- [ ] Section-heading reveal (once, 400ms) + hero entrance; micro-interactions (button step/press, link underline draw, card 2px lift, photo 1.03 zoom, menu fade-rise)
+- [ ] Product image transitions: shared `view-transition-name` from home/hub card photo to detail hero
+- [ ] Responsive walk 320/390/768/1024/1440 on every route; tap targets ≥44; mobile menu and floating actions never cover content
+- [ ] `useReducedMotion` honoured everywhere
+- **Accept:** Playwright: intro skippable, absent on revisit and with reduced motion; Home→Contact travels up, Contact→About travels down; no horizontal scroll at 320; Lighthouse mobile ≥90 perf / 100 a11y / 100 SEO on `/`, a product page, `/quote`; taste `perf.mjs` no FAIL; CLS < 0.05.
+
+## 6. Pass 4 — /unslop the entire site *(deps: Pass 3)*
+- [ ] Run `/unslop`: audit every route against signs.md → `docs/unslop-audit.md` (one line per sign, with location)
+- [ ] Apply the nine passes site-wide in order, preserving the direction; re-render and compare
+- [ ] Template check (swap the name: does it still fit? push copy/visual/signature harder)
+- [ ] Taste `copy-lint`, `consistency.mjs`, `check.mjs`, `gate.mjs` — fix FAILs or record waivers with reasons
+- [ ] Final `npm run qa` + screenshots at 5 widths
+- **Accept:** audit list empty or each remaining item justified; qa green.
+
+## 7. Client data needed (ask the user; demo values used until supplied)
+- [ ] Legal name, logo, brand mark
+- [ ] Phone(s), WhatsApp, email, office addresses, hours, Maps links, social URLs
+- [ ] Years in operation, installations, clients, response time
+- [ ] Certifications (ISO / CEIG / others) with numbers or scans
+- [ ] Testimonials and client names/logos (with permission)
+- [ ] Spec tables per elevator type; drive types offered
+- [ ] Design catalogue photos and option names
+- [ ] Project photographs; before/after modernization pairs
+- [ ] Service towns, AMC plans, warranty terms
+- [ ] Articles to publish (4 demo articles written for layout); privacy notice review and the responsible person's details
+- [ ] Company story, milestones, mission and vision wording (`data/about.js`, `milestones` in `data/proof.js`)
+- [ ] Web3Forms key and receiving email; domain; hosting target
+
+## 8. Launch readiness *(deps: Pass 4 + §7)*
+- [ ] `demo-report` prints nothing; real photos in slots; credits updated
+- [ ] Env set; canonical URL; deploy
+- **Accept:** `npm run qa` green on the production build.
+
+## 9. Decisions log
+- 2026-12-04 JS budget revised from 90 KB to 130 KB gz initial: React 19 + React Router 7 alone are ~95 KB gz; current entry chunk is 123 KB gz.
+- 2026-12-04 Pass 1 headings: only the closing CTA keeps the "X. Y" two-sentence form (taste copy-lint budget of one per page).
+- 2026-12-04 Region Coimbatore, TN · Forms Web3Forms · Demo data for design, flagged, real data requested.
+- 2026-12-04 Stack: Vite + React 19 plain JS + React Router 7; View Transitions API for floor travel; Playwright prerender for SEO.
+- 2026-12-04 Sequence: 4 passes (user). Mikowski skill not installed; unslop (primary) + taste-skill applied.

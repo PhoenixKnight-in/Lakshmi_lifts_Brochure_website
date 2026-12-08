@@ -1,0 +1,35 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  color: var(--forest-800);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+:global(.on-dark) .link {
+  color: var(--on-dark);
+}
+
+.label {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-block-end: 2px;
+  transition: background-size var(--d-menu) var(--ease);
+}
+
+.link:hover .label,
+.link:focus-visible .label {
+  background-size: 100% 1px;
+}
+
+.arrow {
+  transition: transform var(--d-fast) var(--ease);
+}
+
+.link:hover .arrow {
+  transform: translateX(3px);
+}

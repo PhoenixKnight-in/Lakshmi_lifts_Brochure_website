@@ -1,0 +1,87 @@
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.page {
+  background: var(--bg);
+}
+
+.alt {
+  background: var(--bg-alt);
+}
+
+.dark {
+  background: var(--forest-900);
+  color: var(--on-dark);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-6);
+  margin-block-end: var(--s-10);
+}
+
+.headSplit {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  column-gap: var(--s-10);
+}
+
+.headStack {
+  max-width: 52rem;
+}
+
+.titleCol {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.titleCol h2 {
+  max-width: 20ch;
+}
+
+.aside {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+/* Floor marker: the site's signature, a hall-indicator code on a hairline */
+.floor {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.floor::after {
+  content: '';
+  inline-size: var(--s-9);
+  block-size: 1px;
+  background: var(--hairline-strong);
+}
+
+:global(.on-dark) .floor::after {
+  background: var(--hairline-dark);
+}
+
+.floorCode {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  line-height: 1;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+:global(.on-dark) .floorCode {
+  color: var(--forest-300);
+}
+
+@media (max-width: 900px) {
+  .headSplit {
+    grid-template-columns: 1fr;
+  }
+  .head {
+    margin-block-end: var(--s-8);
+  }
+}

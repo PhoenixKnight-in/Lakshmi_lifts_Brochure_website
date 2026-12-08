@@ -1,0 +1,108 @@
+.figure {
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  aspect-ratio: 4 / 3;
+  background: var(--forest-950);
+  touch-action: pan-y;
+}
+
+.stage :is(.after, .before) img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.beforeClip {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.before img {
+  filter: saturate(0.85);
+}
+
+.tag {
+  position: absolute;
+  inset-block-start: var(--s-4);
+  padding: var(--s-1) var(--s-3);
+  background: rgb(15 31 24 / 0.82);
+  color: var(--cream-50);
+  border-radius: var(--r-tag);
+  font-size: var(--t-label);
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.tagBefore {
+  inset-inline-start: var(--s-4);
+}
+
+.tagAfter {
+  inset-inline-end: var(--s-4);
+}
+
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--pos);
+  width: 2px;
+  translate: -1px 0;
+  background: var(--cream-50);
+  pointer-events: none;
+}
+
+.grip {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--cream-50);
+  box-shadow: var(--shadow-md);
+}
+
+.grip::before,
+.grip::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  width: 0;
+  height: 0;
+  border-block: 5px solid transparent;
+  translate: 0 -50%;
+}
+
+.grip::before {
+  inset-inline-start: 11px;
+  border-inline-end: 6px solid var(--forest-800);
+}
+
+.grip::after {
+  inset-inline-end: 11px;
+  border-inline-start: 6px solid var(--forest-800);
+}
+
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.stage:has(.range:focus-visible) .grip {
+  outline: 2px solid var(--coral-600);
+  outline-offset: 3px;
+}

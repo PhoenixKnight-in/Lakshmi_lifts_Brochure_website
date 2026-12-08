@@ -1,0 +1,55 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-10);
+  align-items: start;
+}
+
+.mapCol {
+  position: sticky;
+  inset-block-start: calc(var(--nav-h) + var(--s-7));
+}
+
+.towns {
+  border-block-start: 1px solid var(--hairline);
+}
+
+.town {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.townHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.townName {
+  font-size: 1.125rem;
+}
+
+.km {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-size: var(--t-small);
+  color: var(--text-2);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: var(--s-8);
+  }
+  .mapCol {
+    position: static;
+  }
+}

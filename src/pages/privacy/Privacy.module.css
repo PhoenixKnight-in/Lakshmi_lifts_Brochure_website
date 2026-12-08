@@ -1,0 +1,25 @@
+.updated {
+  font-size: var(--t-small);
+  color: var(--text-muted);
+}
+
+.body {
+  display: grid;
+  gap: var(--s-9);
+  max-width: var(--measure);
+}
+
+.part {
+  display: grid;
+  gap: var(--s-4);
+  color: var(--text-2);
+}
+
+.part a {
+  color: var(--forest-800);
+}
+
+.h2 {
+  font-size: var(--t-h3);
+  color: var(--text);
+}

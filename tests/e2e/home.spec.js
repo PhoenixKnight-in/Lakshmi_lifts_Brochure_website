@@ -1,0 +1,106 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test.describe('home page', () => {
+  test('renders hero, metadata and one h1', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle(/Lakshmi Lifts/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText('Coimbatore');
+    await expect(page.locator('meta[name="description"]').first()).toHaveAttribute(
+      'content',
+      /lifts/i,
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  });
+
+  test('has no serious accessibility violations', async ({ page }) => {
+    await page.goto('/');
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+    expect(
+      serious,
+      JSON.stringify(
+        serious.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+        null,
+        1,
+      ),
+    ).toEqual([]);
+  });
+
+  test('every internal link on the page resolves to a real route', async ({ page }) => {
+    await page.goto('/');
+    const hrefs = await page.$$eval('a[href^="/"]', (as) => [
+      ...new Set(as.map((a) => a.getAttribute('href').split('#')[0])),
+    ]);
+    expect(hrefs.length).toBeGreaterThan(10);
+    for (const href of hrefs) {
+      await page.goto(href);
+      await expect(page.locator('h1'), href).not.toContainText('This floor isn’t in the building');
+    }
+    await page.goto('/');
+    // No dead "#" links anywhere
+    await expect(page.locator('a[href="#"]')).toHaveCount(0);
+  });
+
+  test('before/after slider responds to the keyboard', async ({ page }) => {
+    await page.goto('/');
+    const range = page.getByLabel(/Compare before and after/);
+    await range.focus();
+    await page.keyboard.press('End');
+    await expect(range).toHaveValue('100');
+    await page.keyboard.press('Home');
+    await expect(range).toHaveValue('0');
+  });
+
+  test('contact links use tel, wa.me and mailto', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('a[href^="tel:+91"]').first()).toBeAttached();
+    await expect(page.locator('a[href^="https://wa.me/"]').first()).toBeAttached();
+    await expect(page.locator('a[href^="mailto:"]').first()).toBeAttached();
+  });
+});
+
+test.describe('navigation chrome', () => {
+  test('elevators menu opens, closes with Escape and navigates', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop menu');
+    await page.goto('/');
+    const btn = page.getByRole('button', { name: 'Elevators' });
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(btn).toHaveAttribute('aria-expanded', 'false');
+    await expect(btn).toBeFocused();
+    await btn.click();
+    await page
+      .locator('#elevators-menu')
+      .getByRole('link', { name: /Goods lifts/ })
+      .click();
+    await expect(page).toHaveURL(/\/elevators\/goods$/);
+    await expect(page.locator('h1')).toHaveText('Goods lifts');
+    await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('mobile menu opens as a dialog and navigates', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'mobile menu');
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Site menu' });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('link', { name: /Modernization/ }).click();
+    await expect(page).toHaveURL(/\/modernization$/);
+    await expect(dialog).toBeHidden();
+  });
+
+  test('floor indicator follows the route', async ({ page }) => {
+    await page.goto('/services');
+    await expect(page.getByRole('status')).toContainText('Floor 4, Services');
+  });
+
+  test('unknown routes show the service floor page', async ({ page }) => {
+    await page.goto('/no-such-floor');
+    await expect(page.locator('h1')).toContainText('This floor isn’t in the building');
+  });
+});

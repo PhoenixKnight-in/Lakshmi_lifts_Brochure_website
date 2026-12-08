@@ -1,0 +1,373 @@
+/* G.01 Introduction */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-10);
+  align-items: end;
+}
+
+.intro > header {
+  margin-block-end: 0;
+}
+
+.intro h2 {
+  max-width: 22ch;
+}
+
+.introBody {
+  display: grid;
+  gap: var(--s-6);
+  justify-items: start;
+}
+
+.introText {
+  font-size: 1.0625rem;
+  color: var(--text-2);
+}
+
+.creds {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.cred {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-block: var(--s-3);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.cred dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.cred dd {
+  color: var(--text-2);
+  font-size: var(--t-small);
+}
+
+/* Figures band */
+/* G.03 Modernization */
+.modern {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-10);
+  align-items: center;
+}
+
+.modernCopy {
+  display: grid;
+  gap: var(--s-6);
+  justify-items: start;
+}
+
+.modernCopy > header {
+  margin-block-end: 0;
+}
+
+.bodyText {
+  color: var(--text-2);
+  max-width: var(--measure);
+}
+
+.ticks {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.ticks li {
+  position: relative;
+  padding-inline-start: var(--s-6);
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.7em;
+  width: 12px;
+  height: 1px;
+  background: var(--coral-600);
+}
+
+/* G.04 Services */
+.services {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-10);
+}
+
+.servicesHead {
+  display: grid;
+  align-content: start;
+  gap: var(--s-7);
+}
+
+.servicesHead > header {
+  margin-block-end: 0;
+}
+
+.servicesPhoto img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-card);
+}
+
+.serviceList {
+  border-block-start: 1px solid var(--hairline-strong);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-block: var(--s-7);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.serviceNo {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  color: var(--text-muted);
+  padding-block-start: 6px;
+}
+
+.serviceBody {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+.serviceLine {
+  color: var(--text-2);
+}
+
+.serviceItems {
+  color: var(--text-muted);
+  font-size: var(--t-small);
+}
+
+/* G.05 Why */
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-10);
+  align-items: stretch;
+}
+
+.whyPhoto img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  border-radius: var(--r-card);
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block-start: 1px solid var(--hairline-strong);
+}
+
+.whyItem {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-6) var(--s-6) var(--s-6) 0;
+  border-block-end: 1px solid var(--hairline);
+  color: var(--text-2);
+}
+
+.whyItem:nth-child(even) {
+  padding-inline: var(--s-6) 0;
+  border-inline-start: 1px solid var(--hairline);
+}
+
+.whyTitle {
+  font-size: 1.1875rem;
+  color: var(--text);
+}
+
+/* G.06 Voices */
+.voices {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-10);
+}
+
+.leadQuote {
+  display: grid;
+  align-content: start;
+  gap: var(--s-6);
+}
+
+.leadQuote blockquote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.quotes {
+  display: grid;
+  border-block-start: 1px solid var(--hairline-strong);
+}
+
+.quote {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.quote blockquote p {
+  color: var(--text-2);
+}
+
+.cite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  font-size: var(--t-small);
+  color: var(--text-muted);
+}
+
+.citeName {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.clients {
+  margin-block-start: var(--s-11);
+}
+
+.clientsTitle {
+  font-size: var(--t-body);
+  color: var(--text-muted);
+  margin-block-end: var(--s-4);
+}
+
+.clientGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block-start: 1px solid var(--hairline);
+  border-inline-start: 1px solid var(--hairline);
+}
+
+.client {
+  display: grid;
+  gap: var(--s-1);
+  min-height: 96px;
+  align-content: center;
+  padding: var(--s-4) var(--s-5);
+  border-inline-end: 1px solid var(--hairline);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.clientName {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
+/* G.07 Journal */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-6);
+}
+
+/* G.08 Coverage */
+.coverage {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-10);
+}
+
+.coverage > header {
+  margin-block-end: 0;
+  align-content: start;
+}
+
+.towns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s-7);
+  border-block-start: 1px solid var(--hairline-strong);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.town {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.townName {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+}
+
+.townKm {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Closing */
+
+@media (max-width: 1000px) {
+  .clientGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .intro,
+  .modern,
+  .services,
+  .why,
+  .voices,
+  .coverage,
+  .posts {
+    grid-template-columns: 1fr;
+    gap: var(--s-8);
+  }
+  .whyPhoto img {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .servicesPhoto img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 560px) {
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+  .whyItem:nth-child(even) {
+    padding-inline: 0;
+    border-inline-start: 0;
+  }
+  .towns {
+    grid-template-columns: 1fr;
+  }
+  .cred {
+    grid-template-columns: 1fr;
+    gap: var(--s-1);
+  }
+}

@@ -1,0 +1,86 @@
+.figure {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--hairline-strong);
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.ringLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  fill: var(--text-muted);
+}
+
+.spoke {
+  stroke: var(--coral-600);
+  stroke-opacity: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.town {
+  fill: var(--surface);
+  stroke: var(--forest-800);
+  stroke-width: 1.5;
+}
+
+.hub {
+  fill: var(--forest-800);
+}
+
+.label,
+.hubLabel {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  fill: var(--text-2);
+}
+
+.hubLabel {
+  font-weight: 500;
+  fill: var(--text);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+  font-size: var(--t-label);
+  color: var(--text-muted);
+}
+
+.caption > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.keyHub,
+.keyTown {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--forest-800);
+}
+
+.keyTown {
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--forest-800);
+}

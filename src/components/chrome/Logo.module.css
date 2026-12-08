@@ -1,0 +1,36 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  color: var(--forest-800);
+  text-decoration: none;
+}
+
+.inverse {
+  color: var(--on-dark);
+}
+
+.mark {
+  flex: none;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .word {
+    font-size: 1.1875rem;
+  }
+}
+
+.inverse .word {
+  color: var(--on-dark);
+}
