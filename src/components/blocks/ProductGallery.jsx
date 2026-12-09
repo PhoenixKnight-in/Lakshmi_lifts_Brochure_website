@@ -42,7 +42,7 @@ export default function ProductGallery({ slots, label }) {
             key={items[current].slot}
             slot={items[current].slot}
             priority={current === 0}
-            sizes="(max-width: 900px) 100vw, 50vw"
+            sizes="(max-width: 900px) 100vw, 400px"
             className={styles.mainPhoto}
           />
           <span className={styles.expand} aria-hidden="true">

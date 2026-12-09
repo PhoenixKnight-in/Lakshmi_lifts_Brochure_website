@@ -75,6 +75,8 @@ async function render(route) {
       el.removeAttribute('data-pour');
     });
     document.documentElement.removeAttribute('data-travel');
+    document.documentElement.removeAttribute('data-intro');
+    document.getElementById('intro')?.remove();
     document.documentElement.classList.remove('show-demo');
     if (!document.documentElement.getAttribute('class'))
       document.documentElement.removeAttribute('class');

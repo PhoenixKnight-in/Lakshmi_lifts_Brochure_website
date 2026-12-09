@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/type.css';
+import './styles/intro.css';
 import { router } from './router.jsx';
 
 function start() {

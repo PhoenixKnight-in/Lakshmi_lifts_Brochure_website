@@ -123,11 +123,6 @@ export default function Footer() {
                 Privacy
               </Link>
             </li>
-            <li>
-              <Link to="/credits" viewTransition>
-                Photograph credits
-              </Link>
-            </li>
             {site.socials.map((s) => (
               <li key={s.id}>
                 <Demo as="span" when={s.demo}>

@@ -101,7 +101,7 @@ export default function Header({ direction }) {
                     ))}
                   </ul>
                   <div className={styles.panelSide}>
-                    <Photo slot="glass-atrium" sizes="240px" className={styles.panelPhoto} alt="" />
+                    <Photo slot="commercial" sizes="240px" className={styles.panelPhoto} alt="" />
                     <Link to="/elevators" className={styles.panelAll} viewTransition>
                       Compare all products
                     </Link>

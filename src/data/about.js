@@ -34,6 +34,9 @@ export const expertise = [
   },
 ];
 
+/** Brochure photo slots shown beside "Our expertise" on the home page (car finishes). */
+export const expertisePhotos = ['cabin-gold', 'cabin-mirror', 'cabin-decorative', 'cabin-painted'];
+
 export const approach = [
   {
     id: 'innovation',

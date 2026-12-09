@@ -10,7 +10,8 @@
 
 .product {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  /* The gallery column is kept near the brochure photographs' own size (about 400 px) */
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--s-10);
   align-items: start;
 }
@@ -70,10 +71,6 @@
   flex-wrap: wrap;
   gap: var(--s-3);
   margin-block-start: var(--s-2);
-}
-
-.credit {
-  font-size: var(--t-small);
 }
 
 /* Sections below */

@@ -7,8 +7,75 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title data-shell>Lakshmi Lifts | Lifts in Coimbatore</title>
     <meta data-shell name="description" content="Passenger, goods, stretcher and home lifts designed, built, installed and serviced in Coimbatore and western Tamil Nadu." />
+    <script>
+      /* Splash gate (styles/intro.css): the home page only, once per browser session, never
+         under reduced motion. Automated browsers (prerender, audits, tests) skip it unless a
+         test sets sessionStorage "ll-intro-allow". */
+      (function () {
+        try {
+          var s = sessionStorage;
+          if (location.pathname !== '/' || s.getItem('ll-intro-seen')) return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (navigator.webdriver && !s.getItem('ll-intro-allow')) return;
+          document.documentElement.setAttribute('data-intro', 'on');
+        } catch (e) {
+          /* no storage: no splash */
+        }
+      })();
+    </script>
   </head>
   <body>
+    <template id="intro-template">
+      <div id="intro" class="intro">
+        <div class="intro__leaf intro__leaf--l" aria-hidden="true"><span class="intro__word">Lakshmi Lifts</span></div>
+        <div class="intro__leaf intro__leaf--r" aria-hidden="true"><span class="intro__word">Lakshmi Lifts</span></div>
+        <div class="intro__face" aria-hidden="true">
+          <span class="intro__indicator">
+            <svg class="intro__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+            <span class="intro__window"><span class="intro__floors"><span>4</span><span>3</span><span>2</span><span>1</span><span>G</span></span></span>
+          </span>
+          <span></span>
+          <span class="intro__line"><span>New lift installation</span> · <span>Modernization</span> · <span>Maintenance</span> · <span>Material supply</span></span>
+        </div>
+        <button type="button" class="intro__skip">Skip intro</button>
+      </div>
+    </template>
+    <script>
+      /* Splash controller: insert the doors, then remove them when they have opened, or at once
+         on Skip, Esc or a click. Fires `ll:intro-end` so the hero slider can start. */
+      (function () {
+        var root = document.documentElement;
+        if (root.getAttribute('data-intro') !== 'on') return;
+        var el = document.getElementById('intro-template').content.firstElementChild.cloneNode(true);
+        document.body.insertBefore(el, document.body.firstChild);
+        try {
+          sessionStorage.setItem('ll-intro-seen', '1');
+        } catch (e) {
+          /* plays again next time */
+        }
+        var done = false;
+        function end() {
+          if (done) return;
+          done = true;
+          el.remove();
+          root.setAttribute('data-intro', 'done');
+          document.removeEventListener('keydown', onKey);
+          window.dispatchEvent(new Event('ll:intro-end'));
+        }
+        function skip() {
+          if (el.classList.contains('is-skipping')) return;
+          el.classList.add('is-skipping');
+          setTimeout(end, 220);
+        }
+        function onKey(e) {
+          if (e.key === 'Escape') skip();
+        }
+        el.addEventListener('click', skip);
+        document.addEventListener('keydown', onKey);
+        el.querySelector('.intro__leaf--r').addEventListener('animationend', end);
+        setTimeout(end, 3000);
+      })();
+    </script>
     <div id="root"></div>
     <noscript>
       <p style="padding:24px;font-family:system-ui">Lakshmi Lifts builds and services passenger, goods, stretcher and home lifts in Coimbatore. This site needs JavaScript for navigation.</p>

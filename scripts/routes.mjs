@@ -12,7 +12,6 @@ export const staticRoutes = [
   '/contact',
   '/quote',
   '/privacy',
-  '/credits',
 ];
 
 export const routes = [...staticRoutes, ...elevators.map((e) => `/elevators/${e.slug}`)];

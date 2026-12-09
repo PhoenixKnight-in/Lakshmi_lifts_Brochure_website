@@ -1,99 +1,154 @@
 /*
-  Photo slots. Each slot is one file in src/assets/photos/<slot>.jpg. To use the client's own
-  photograph, replace the file with the same name; alt text and focal point live here.
-  vite-imagetools turns each file into AVIF/WebP/JPEG at several widths.
+  Photo slots. Each slot is one file in src/assets/photos/<slot>.jpg. Every photograph comes from
+  the client's own brochure (see src/data/photo-sources.js); to use a better copy, replace the file
+  with the same name. Alt text and focal point live here.
+  vite-imagetools turns each file into AVIF/WebP/JPEG at several widths. It never enlarges, so a
+  small source repeats its own width for every larger step; those repeats are dropped from srcset.
 */
 
 const files = import.meta.glob('../assets/photos/*.jpg', {
-  query: { w: '480;800;1200;1600;1920', format: 'avif;webp;jpg', as: 'picture' },
+  query: { w: '240;480;800;1200;1600', format: 'avif;webp;jpg', as: 'picture' },
   import: 'default',
   eager: true,
 });
 
+/** Keep the first candidate for each width descriptor ("a.avif 240w, b.avif 398w, c.avif 398w"). */
+function uniqueWidths(srcset) {
+  const seen = new Set();
+  return srcset
+    .split(', ')
+    .filter((candidate) => {
+      const width = candidate.slice(candidate.lastIndexOf(' ') + 1);
+      if (seen.has(width)) return false;
+      seen.add(width);
+      return true;
+    })
+    .join(', ');
+}
+
 const bySlot = Object.fromEntries(
-  Object.entries(files).map(([path, pic]) => [path.split('/').pop().replace('.jpg', ''), pic]),
+  Object.entries(files).map(([path, pic]) => [
+    path.split('/').pop().replace('.jpg', ''),
+    {
+      ...pic,
+      sources: Object.fromEntries(
+        Object.entries(pic.sources).map(([type, set]) => [type, uniqueWidths(set)]),
+      ),
+    },
+  ]),
 );
 
-/** Alt text written for each slot (describes what the picture shows, not where it was taken). */
+/** Alt text for each slot: what the picture shows, never where it was taken. */
 const meta = {
-  'hero-lobby': {
-    alt: 'Lift lobby with stainless steel doors, marble walls and warm wall lights',
-    focus: '50% 55%',
-  },
-  passenger: { alt: 'Hairline stainless lift doors set in a dark granite frame', focus: '50% 50%' },
-  goods: { alt: 'Wide four-panel stainless doors of a large-capacity lift', focus: '50% 50%' },
-  hospital: { alt: 'Stainless lift entrance in a marble lobby wall', focus: '50% 50%' },
-  hydraulic: {
-    alt: 'Glass lift travelling up an atrium towards a skylight',
-    focus: '50% 30%',
-  },
-  commercial: {
-    alt: 'Building lobby with a row of lift entrances and a polished floor',
-    focus: '50% 50%',
-  },
-  'modernize-after': {
-    alt: 'Stainless lift entrance in a marble lobby wall after modernization',
-    focus: '50% 50%',
-  },
-  'hero-home': { alt: 'Glass-walled lift car inside a building atrium', focus: '50% 50%' },
-  // The client's own brochure cover (page 1 of the PDF), not a stand-in: no credit needed.
+  // The cover of the client's brochure (page 1 of the PDF), shown on /brochure.
   'brochure-cover': {
     alt: 'Cover of the Lakshmi Lifts brochure: a glass home lift beside a staircase, with new lift installation, modernization, all lift maintenance and material supply listed',
     focus: '50% 50%',
   },
-  'hero-buildings': {
-    alt: 'Lift car interior with wood-grain panels and a steel handrail',
+
+  // Scenes and products (brochure pages 2 and 3)
+  'home-lift-hall': {
+    alt: 'Black-framed glass home lift rising through a double-height living room beside a steel staircase',
+    focus: '70% 50%',
+  },
+  passenger: {
+    alt: 'Passenger lift lobby in dark granite, with one car open to show its wood-panelled walls',
+    focus: '30% 50%',
+  },
+  hospital: {
+    alt: 'Nurse with a patient on a stretcher beside a wide stainless steel hospital lift',
     focus: '50% 50%',
   },
-  'hero-service': {
-    alt: 'Technician fitting rails inside a lift shaft during installation',
-    focus: '50% 40%',
+  goods: {
+    alt: 'Goods lift with its swing doors open onto a plain steel car with timber bump rails',
+    focus: '40% 55%',
   },
-  'home-glass': { alt: 'Glass-walled lift car inside a building atrium', focus: '50% 50%' },
-  'home-residence': { alt: 'Compact home lift beside the steps of a house', focus: '50% 60%' },
-  'cabin-wood': {
-    alt: 'Lift car interior with wood-grain panels and a steel handrail',
+  commercial: { alt: 'Glass lift cars running up a skylit glass atrium', focus: '50% 50%' },
+  hydraulic: { alt: 'Round glass lift in a warmly lit hall', focus: '35% 50%' },
+  home: { alt: 'Home lift with glass doors beside a curved staircase', focus: '65% 50%' },
+
+  // Cabins and doors (page 4)
+  'cabin-hairline': {
+    alt: 'Lift car with hairline-finish stainless steel walls and a lit ceiling',
     focus: '50% 50%',
   },
+  'cabin-mirror': { alt: 'Lift car with mirror-finish stainless steel walls', focus: '50% 50%' },
+  'cabin-wooden': { alt: 'Lift car with wood-grain walls and steel handrails', focus: '50% 50%' },
   'cabin-decorative': {
-    alt: 'Decorative lift car with green panels and a patterned frieze',
+    alt: 'Decorative lift car with an etched medallion panel and an inlaid stone floor',
+    focus: '50% 50%',
+  },
+  'cabin-painted': {
+    alt: 'Spray-painted mild steel lift car with red and white panels',
+    focus: '50% 50%',
+  },
+  'cabin-gold': {
+    alt: 'Gold-finish stainless steel lift car with an etched wave pattern',
+    focus: '50% 50%',
+  },
+  'door-imperforate': {
+    alt: 'Black imperforate manual lift door beside a landing call button',
+    focus: '55% 50%',
+  },
+  'door-painted-auto': {
+    alt: 'Centre-opening spray-painted automatic lift doors with two vision panels',
+    focus: '50% 50%',
+  },
+  'door-steel-centre': {
+    alt: 'Centre-opening stainless steel lift doors with a landing call button',
+    focus: '45% 50%',
+  },
+  'door-telescopic': {
+    alt: 'Yellow spray-painted telescopic lift door with a vision panel',
+    focus: '50% 50%',
+  },
+  'door-glass': { alt: 'Stainless steel framed glass lift doors', focus: '50% 50%' },
+  'door-swing': {
+    alt: 'Mild steel swing door with a narrow vision panel in a marble wall',
+    focus: '55% 50%',
+  },
+
+  // Ceilings, floors and handrails (page 5)
+  'ceiling-medallion': { alt: 'Lift car ceiling with a lit cut-metal medallion', focus: '50% 40%' },
+  'ceiling-lights': {
+    alt: 'Stainless steel lift car ceiling with recessed spot lights',
     focus: '50% 40%',
   },
-  'cabin-glass': {
-    alt: 'Glass lift car with a patterned glass wall and steel rails',
+  'floor-inlay': {
+    alt: 'Lift car floor with a stone inlay of scrolling leaves',
+    focus: '50% 60%',
+  },
+  'handrail-brass': { alt: 'Brass handrail on a gold-finish lift car wall', focus: '40% 50%' },
+  'handrail-steel': {
+    alt: 'Round stainless steel handrail on a patterned car wall',
     focus: '50% 50%',
   },
-  'door-brass': { alt: 'Brass-finished lift doors with an ornamented header', focus: '50% 40%' },
-  'door-deco': { alt: 'Ornamented metal lift doors in a stone lobby', focus: '50% 50%' },
-  'door-heritage': { alt: 'Copper-toned panelled lift doors framed in marble', focus: '50% 50%' },
-  'cop-classic': {
-    alt: 'Lift landing panel with floor indicator and call buttons',
+
+  // Operating panels and components (page 6)
+  'cop-buttons': {
+    alt: 'Car and landing operating panels with digital floor displays and push buttons',
     focus: '50% 50%',
   },
-  'cop-modern': { alt: 'Car operating panel with round stainless floor buttons', focus: '50% 50%' },
-  'car-top': {
-    alt: 'Top of a lift car showing the sling frame, ropes and door operator',
-    focus: '50% 50%',
-  },
-  'roller-guide': { alt: 'Roller guide shoe running on a lift guide rail', focus: '50% 50%' },
-  'machine-room': {
-    alt: 'Lift machine room with traction machines and controller',
-    focus: '50% 50%',
-  },
-  installation: {
-    alt: 'Technician fitting rails inside a lift shaft during installation',
+  'cop-red': {
+    alt: 'Black glass car operating panel with a red floor display and buttons',
     focus: '50% 40%',
   },
-  'modernize-before': { alt: 'Worn lift entrance before modernization', focus: '50% 50%' },
-  'about-lobby': {
-    alt: 'Building lobby with a row of lift entrances and a polished floor',
+  'cop-range': {
+    alt: 'A range of car and landing operating panels with floor displays',
     focus: '50% 50%',
   },
-  'glass-atrium': {
-    alt: 'Glass lift travelling up an atrium towards a skylight',
-    focus: '50% 30%',
+  'machine-geared': {
+    alt: 'Geared traction machine with an orange sheave on a steel base',
+    focus: '50% 50%',
   },
-  'cabin-heritage': { alt: 'Wood-panelled heritage lift car with an open gate', focus: '50% 50%' },
+  'machine-gearless': { alt: 'Gearless traction machine with a yellow sheave', focus: '50% 50%' },
+  'machine-gearless-blue': { alt: 'Gearless traction machine in a blue frame', focus: '50% 50%' },
+  governor: { alt: 'Two overspeed governors with yellow pulleys', focus: '50% 50%' },
+  controller: {
+    alt: 'Open lift controller cabinet with its wiring and circuit boards',
+    focus: '50% 40%',
+  },
+  'guide-rails': { alt: 'Steel T-section lift guide rails', focus: '50% 50%' },
 };
 
 export function photo(slot) {

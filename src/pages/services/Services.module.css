@@ -40,22 +40,20 @@
 .flip .photo,
 .flip .media {
   order: 2;
+  justify-self: end;
 }
 
 .chapterAction {
   justify-self: start;
 }
 
+/* The brochure's photographs are small: the grid stops at about twice their size. */
 .photo {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--r-card);
+  inline-size: min(100%, 34rem);
 }
 
-.photo img {
-  width: 100%;
-  aspect-ratio: 5 / 4;
-  object-fit: cover;
+.media {
+  inline-size: min(100%, 30rem);
 }
 
 .body {
@@ -180,6 +178,7 @@
   .flip .photo,
   .flip .media {
     order: 0;
+    justify-self: start;
   }
   .plans {
     grid-template-columns: 1fr;

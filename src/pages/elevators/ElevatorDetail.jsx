@@ -8,7 +8,6 @@ import SpecTable from '../../components/ui/SpecTable.jsx';
 import Faq from '../../components/ui/Faq.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Demo from '../../components/ui/Demo.jsx';
-import TextLink from '../../components/ui/TextLink.jsx';
 import ShaftDrawing from '../../components/blocks/ShaftDrawing.jsx';
 import ProductGallery from '../../components/blocks/ProductGallery.jsx';
 import CallbackDialog from '../../components/blocks/CallbackDialog.jsx';
@@ -82,9 +81,6 @@ export default function ElevatorDetail() {
                 </Button>
                 <CallbackDialog product={e.name} />
               </div>
-              <TextLink to="/credits" className={styles.credit}>
-                Photograph credits
-              </TextLink>
             </div>
           </div>
         </div>

@@ -196,8 +196,18 @@ Redirects (`public/_redirects` + preview mirror): `/designs` → `/elevators`, `
 - Status (effects): verified 2026-12-09: screenshots at 1440×900, 1280×720, 1024×768 mid-stack, settled and with keyboard focus, `/about` rail reviewed; home + pages e2e 106 passed (4 device skips); forms e2e 14 passed; unit 8 passed; `npm run responsive` no issues; contrast passes
 - Status: verified 2026-12-09 on the production build: screenshots mid-pour and at rest at 1440 and 390 reviewed; 9 headings pour, all at rest above 60% of the viewport, no console errors; home + pages e2e 97 passed (3 device skips) + 6 new; `npm run responsive` no issues; initial JS 128 KB gz (budget 130).
 
+### 4d. Brochure photographs, credits removed, junni-inspired landing and splash *(user request 2026-12-09)*
+- [x] Photographs: 33 slots copied from the brochure PDF as the embedded JPEG bytes (no re-encode), each recorded with its page in `data/photo-sources.js`; all 28 Wikimedia stand-ins removed. Skipped on purpose: the p8 sky-deck photo (not a lift), a p5 handrail carrying a supplier watermark, the numbered floor-layer diagram and PNG renders
+- [x] Product galleries, service chapters (four-tile `TileMosaic` each, repair before/after `door-swing` → `door-painted-auto`), home services and expertise mosaics, About, mega-menu and hero all use brochure slots. Small sources handled with mosaics, narrower frames, a lightbox height cap and a srcset de-duplication in `lib/photos.js`
+- [x] `/credits` page, `credits.js`, its route, prerender entry, footer link and product-page link removed; `/credits` now lands on the 404 page
+- [x] Landing: `HeroSlider` rebuilt as a wall of lobby panels (48 decorative panels behind a 6×4 stage grid; square panels four across at ≤900px), with the slide photograph as a feature panel and five brochure detail tiles. The client's four slides, controls and autoplay rules are unchanged; slide copy now fades out before the next copy fades in
+- [x] Splash (this is the Pass 3 doors intro, built now): see §5
+- [x] Tests: `tests/unit/photos.test.js` (files ↔ `photo-sources.js` ↔ every slot the data names); `tests/e2e/splash.spec.js` (plays once and removes itself, Skip button, Esc, never on other routes or under reduced motion, `/credits` is a 404)
+- Status: verified 2026-12-09 on the production build: lint clean; unit 10 passed; e2e 130 passed + 12 splash (4 device skips); `npm run responsive` no issues; linkinator 247 links, 0 broken; initial JS 128.4 KB gz (budget 130); splash and landing screenshots reviewed at 1440, 1024, 768, 390 and 320, no horizontal scroll at 320.
+- Open: brochure images are 152–631px wide, so they look soft above about 2× their size; the client should send the originals and confirm they may publish the supplier/catalogue pictures online (§7).
+
 ## 5. Pass 3 — Animations, elevator transitions, responsive behaviour *(deps: Pass 2, round 1)*
-- [ ] IntroDoors: CSS hairline-steel leaves in a landing frame with floor display; indicator ticks to G → doors part (900ms) → frame recedes (400ms); ≤2.2s total; Skip button + Esc + click; once per session; off under reduced motion / no JS; hero DOM beneath — doors open onto slide 1 of the hero slider, which starts autoplay only after the intro ends
+- [x] Doors splash (built 2026-12-09, §4d): inline gate + `<template>` in `index.html`, `styles/intro.css`; brushed-steel leaves with the wordmark across the seam, indicator ticks 4 → G (1s), doors part (900ms), splash removes itself at about 2.2s; Skip button + Esc + click (fades out in 200ms); once per session on `/`; off under reduced motion, without JS and in automated browsers; hero DOM beneath, slider autoplay waits for `ll:intro-end` (`hooks/useIntroPlaying.js`). *Deviation:* no receding frame step; the doors part onto the landing directly
 - [ ] Floor travel: `viewTransition` navigation, `data-travel` direction from `floors.js`, header + indicator excluded from the transition (`view-transition-name`), content slides vertically, indicator numerals roll through intermediate floors; ≤800ms; instant fallback
 - [x] ShaftRail (≥1024, `aria-hidden`) with car marker and section ticks: `chrome/ShaftRail.jsx`, ticks from `data-floor` on every SectionHead, coral car moved by transform, reached ticks darken (landed early, §4c)
 - [ ] Section-heading reveal (once, 400ms; home page headings use the pour, §4c) + hero entrance; micro-interactions (button step/press, link underline draw, card 2px lift, photo 1.03 zoom, menu fade-rise)
@@ -228,13 +238,14 @@ Still needed:
 - [x] Brochure PDF (received 2026-12-09, `Brochure/`): served at `/downloads/lakshmi-lifts-brochure.pdf`, cover rendered for `/brochure`. It also gives a street address (2/413-B, Krishna Gounder Nagar), the domain lakshmilifts.com and real dimension tables, not yet used on the site
 - [ ] Spec values and photographs for all six types (Home, Passenger, Hospital, Hydraulic, Goods, Commercial); drive types offered
 - [ ] Hero slide photographs (4); project photographs; before/after modernization pairs
+- [ ] Original, full-size files of the brochure photographs (the PDF holds 152–631px copies), and confirmation that the supplier/catalogue pictures in the brochure may be published on the website
 - [ ] Testimonials and client names/logos (with permission), or OK to keep the demo ones until launch
 - [ ] Service towns, AMC plans, warranty terms
 - [ ] Privacy notice review and the responsible person's details
 - [ ] Web3Forms key and receiving email; hosting target
 
 ## 8. Launch readiness *(deps: Pass 4 + §7)*
-- [ ] `demo-report` prints nothing; real photos in slots; credits updated
+- [ ] `demo-report` prints nothing; full-size photos in slots; image rights confirmed
 - [ ] Env set; canonical URL; deploy
 - **Accept:** `npm run qa` green on the production build.
 
@@ -246,4 +257,5 @@ Still needed:
 - 2026-12-04 Sequence: 4 passes (user). Mikowski skill not installed; unslop (primary) + taste-skill applied.
 - 2026-12-08 Client change round 1 inserted before Pass 3 (§4b). Designs, Journal and Modernization removed; six product types; Certificates and Brochure floors added; floors renumbered.
 - 2026-12-08 Before/after moves to Services repair only; vision and mission on Home and About; doors intro kept and opens onto the slider; product pages show specs only, no price or trade rows (user).
+- 2026-12-09 Photographs come only from the client's brochure; stock stand-ins and the `/credits` page removed; home landing redesigned with junni.co.jp as inspiration only, plus a doors splash before the home page (user).
 - 2026-12-08 Rule changes for the client brief: hero slider (cross-fade, pausable), brand-coloured floating buttons, client copy kept as written, view-only watermarked certificates (see CLAUDE.md).

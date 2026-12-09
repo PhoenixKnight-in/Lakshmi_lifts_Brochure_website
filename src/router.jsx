@@ -41,7 +41,6 @@ export const routes = [
       { path: 'contact', lazy: lazyPage(() => import('./pages/contact/Contact.jsx')) },
       { path: 'quote', lazy: lazyPage(() => import('./pages/quote/Quote.jsx')) },
       { path: 'privacy', lazy: lazyPage(() => import('./pages/privacy/Privacy.jsx')) },
-      { path: 'credits', lazy: lazyPage(() => import('./pages/credits/Credits.jsx')) },
       ...movedRoutes.map((m) => ({ path: m.from.slice(1), loader: () => redirect(m.to) })),
       { path: '*', lazy: lazyPage(() => import('./pages/not-found/NotFound.jsx')) },
     ],

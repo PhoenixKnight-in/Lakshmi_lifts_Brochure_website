@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Dialog from '../ui/Dialog.jsx';
 import Photo from '../ui/Photo.jsx';
+import { photo } from '../../lib/photos.js';
 import styles from './Lightbox.module.css';
 
 /**
@@ -35,6 +36,9 @@ export default function Lightbox({ items, index, onIndex, onClose, label, action
                 slot={item.slot}
                 sizes="(max-width: 640px) 100vw, 1040px"
                 className={styles.photo}
+                // Never more than one and a half times the file's own size: the brochure
+                // photographs are small and blur when blown up to the full viewer.
+                style={{ maxHeight: `min(68dvh, ${Math.round(photo(item.slot).img.h * 1.5)}px)` }}
               />
             ) : (
               item.node

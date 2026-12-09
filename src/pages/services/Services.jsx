@@ -3,11 +3,11 @@ import Seo from '../../components/ui/Seo.jsx';
 import PageHead from '../../components/blocks/PageHead.jsx';
 import Section, { SectionHead } from '../../components/ui/Section.jsx';
 import Button from '../../components/ui/Button.jsx';
-import Photo from '../../components/ui/Photo.jsx';
 import Faq from '../../components/ui/Faq.jsx';
 import Demo from '../../components/ui/Demo.jsx';
 import QuoteCta from '../../components/blocks/QuoteCta.jsx';
 import BeforeAfter from '../../components/blocks/BeforeAfter.jsx';
+import TileMosaic from '../../components/blocks/TileMosaic.jsx';
 import { services, process, amcPlans } from '../../data/services.js';
 import { faqs } from '../../data/faqs.js';
 import { site } from '../../config/site.js';
@@ -41,19 +41,19 @@ export default function Services() {
       {services.map((s, i) => (
         <Section key={s.id} id={s.id} tone={i % 2 ? 'alt' : 'page'} labelledBy={`${s.id}-title`}>
           <div className={`${styles.chapter} ${i % 2 ? styles.flip : ''}`}>
-            {s.id === 'repair' ? (
-              // Stand-in photographs, not one real lift: replace with a client before/after pair.
+            {s.before ? (
+              // Two different doors, not one lift before and after: replace with a client pair.
               <Demo className={styles.media}>
                 <BeforeAfter
-                  before="modernize-before"
-                  after="modernize-after"
-                  sizes="(max-width: 900px) 100vw, 45vw"
+                  before={s.before}
+                  after={s.after}
+                  sizes="(max-width: 560px) 100vw, 480px"
                 />
               </Demo>
             ) : (
-              <Photo
-                slot={s.photo}
-                sizes="(max-width: 900px) 100vw, 45vw"
+              <TileMosaic
+                slots={s.photos}
+                sizes="(max-width: 900px) 50vw, 22vw"
                 className={styles.photo}
               />
             )}

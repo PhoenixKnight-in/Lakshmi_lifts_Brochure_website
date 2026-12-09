@@ -1,4 +1,8 @@
-/* The four service groups. Anchors are used by the home page, footer and /services. */
+/*
+  The four service groups. Anchors are used by the home page, footer and /services.
+  `photos` are four brochure photo slots shown as a 2 Ã— 2 grid on /services (the home page shows
+  the first of each). The repair chapter shows `before` / `after` in the comparison slider instead.
+*/
 
 export const services = [
   {
@@ -6,7 +10,7 @@ export const services = [
     number: '01',
     name: 'Design and manufacturing',
     line: 'Drawn for your shaft, built in our works',
-    photo: 'car-top',
+    photos: ['cabin-wooden', 'door-painted-auto', 'ceiling-medallion', 'handrail-brass'],
     text: 'We start from the building: traffic, shaft size, power supply and the look of the lobby. Cars, frames and doors are then fabricated to that drawing rather than picked from a catalogue.',
     items: [
       'Traffic and shaft study',
@@ -20,7 +24,7 @@ export const services = [
     number: '02',
     name: 'Sales and installation',
     line: 'One team from site survey to handover',
-    photo: 'installation',
+    photos: ['guide-rails', 'machine-gearless', 'machine-geared', 'cop-range'],
     text: 'The same engineer surveys the site, plans the installation with your contractor and stays until the lift is tested and handed over with its inspectorate approval.',
     items: [
       'Site survey and shaft check',
@@ -34,7 +38,7 @@ export const services = [
     number: '03',
     name: 'Service and maintenance',
     line: 'Monthly visits and a breakdown line that answers',
-    photo: 'machine-room',
+    photos: ['governor', 'machine-gearless-blue', 'cop-buttons', 'handrail-steel'],
     text: 'Annual maintenance contracts cover scheduled visits, lubrication, safety checks and breakdown call-outs, with a logbook kept in the machine room so you can see what was done.',
     items: [
       'Monthly preventive visits',
@@ -48,7 +52,10 @@ export const services = [
     number: '04',
     name: 'Repair and modernization',
     line: 'Keep the shaft, replace what has worn out',
-    photo: 'roller-guide',
+    photos: ['controller', 'door-swing', 'door-painted-auto', 'cop-red'],
+    // Not one real lift: a manual swing door beside the automatic doors that replace it.
+    before: 'door-swing',
+    after: 'door-painted-auto',
     text: 'Older lifts usually need a new controller, drive and doors rather than a whole new lift. We repair what can be repaired and upgrade the rest in stages to keep downtime short.',
     items: [
       'Fault diagnosis and repair',

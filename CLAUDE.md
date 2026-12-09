@@ -30,11 +30,11 @@ src/
   config/site.js                     business facts — single source of truth (DEMO-flagged until real)
   config/floors.js                   route → floor number/label; travel direction helper
   data/                              elevators.js (6 types), services.js, about.js, hero-slides.js, certificates.js,
-                                     proof.js, locations.js, faqs.js, enquiry.js, credits.js (each item may carry demo: true)
+                                     proof.js, locations.js, faqs.js, enquiry.js, photo-sources.js (each item may carry demo: true)
                                      (designs.js, posts/ and modernization.js are removed in round 1, group C)
   components/
     chrome/     Header, MegaMenu, MobileMenu, Footer, FloatingActions, FloorIndicator, ShaftRail, SkipLink, BackToTop
-    elevator/   IntroDoors, useFloorTravel
+    elevator/   useFloorTravel (Pass 3, not built yet; the doors splash lives in index.html + styles/intro.css)
     ui/         Button, TextLink, Section, Wrap, Heading, Card, Stat, SpecTable, Photo, Icon, Field, Select, Textarea, Dialog, Seo
     blocks/     page sections (HeroSlider, product grid, ServiceChapters, BeforeAfter, VisionMission, Gallery, Lightbox,
                 CallbackDialog, Testimonials, ClientWall, QuoteCta …)
@@ -96,7 +96,7 @@ tests/          e2e/*.spec.js, unit/*.test.js
    - per route `<Seo>`: title `<Page> | Lakshmi Lifts, Coimbatore`, description, canonical, OG/Twitter
    - JSON-LD Organization/LocalBusiness from real `site.js` facts only, BreadcrumbList, Article for posts
    - prerendered HTML per route, sitemap.xml and robots.txt generated at build; clean slugs (`/elevators/passenger`)
-9. **Photographs:** the client has none yet. Use licensed stand-ins (Unsplash/Wikimedia via taste `photos.mjs`), recorded in `data/credits.js` and on `/credits`, and never described as the client's own projects. Slot names let the client swap files 1:1.
+9. **Photographs:** every photograph comes from the client's brochure PDF (user request 2026-12-09), copied as the embedded JPEG bytes without re-encoding and recorded with its brochure page in `data/photo-sources.js`. There is no stock or third-party photography and no `/credits` page. The brochure images are small (152–631px), so they sit in tile mosaics and narrow frames, never stretched full-bleed, and `demo-report` lists them until the client supplies originals. Slot names let the client swap files 1:1; `tests/unit/photos.test.js` keeps files, sources and data in step.
 
 ## Skill usage and known conflicts (user brief wins; resolutions fixed here)
 - **taste-skill:**
@@ -109,7 +109,7 @@ tests/          e2e/*.spec.js, unit/*.test.js
   - *Contacts.* Taste wants `.example` addresses and no real-format phones. We build functional links from `site.js` with demo values until real ones arrive, and record the waiver in `.taste-skill/waivers.json`.
   - *Demo testimonials/clients.* Authorised by the user for design, flagged `demo: true`, removed or replaced before launch.
 - **Client change round 1 (2026-12-08) — client brief wins over the rules above:**
-  - *Hero slider.* Four slides replace the single hero. Opacity cross-fade only, about 6s per slide, pause button (WCAG 2.2.2). It plays by default and does not pause on hover (user decision 2026-12-09: it fills the first screen, so hover-pause kept it still); it pauses only while keyboard focus is on its links or buttons. It has arrows, dots and keyboard support, and does not autoplay under reduced motion or before the doors intro ends. It is the only auto-advancing element on the site.
+  - *Hero slider.* Four slides replace the single hero. Opacity cross-fade only, about 6s per slide, pause button (WCAG 2.2.2). It plays by default and does not pause on hover (user decision 2026-12-09: it fills the first screen, so hover-pause kept it still); it pauses only while keyboard focus is on its links or buttons. It has arrows, dots and keyboard support, and does not autoplay under reduced motion or before the doors splash ends. Slide copy never cross-fades over itself: the old copy fades out (200ms), then the new copy fades in. It is the only auto-advancing element on the site.
   - *Floating buttons.* Solid brand colours (WhatsApp green, call blue, Instagram magenta), defined as tokens in `tokens.css`. Shades are chosen so the white label passes 4.5:1 and the pairs are checked in `contrast.mjs`. No gradients. This is the only place brand colours outside the palette appear.
   - *Brand glyphs.* lucide-react 1.x ships no brand icons, so `components/ui/BrandIcon.jsx` draws Instagram, Facebook and Twitter in lucide's stroke style (ISC paths from older lucide). Use it only for social links; everything else stays lucide.
   - *Client copy.* About, vision and mission text is used as the client wrote it, with only typos fixed. copy-lint hits on it are waived in `.taste-skill/waivers.json` as client-supplied.
@@ -119,6 +119,9 @@ tests/          e2e/*.spec.js, unit/*.test.js
   - *Pour.* On `/` only (inside `<PourScroll>`), section headings pour in letter by letter, scrubbed to scroll position: letters drop from below, stretched, and settle by the time the heading reaches 60% of the viewport. This replaces the "once, 400ms" heading reveal on the home page only. It uses transform and opacity only and the site's one easing curve. It is off under reduced motion, absent from prerendered HTML (`prerender.mjs` collapses `data-pour`), and screen readers hear the whole heading once.
   - *Source.* It is ported without GSAP from React Bits "Scroll Float" (MIT + Commons Clause, notice kept as a `/*! */` comment in `lib/pour.js`). React Bits 3D components were reviewed and none is used: Model Viewer needs three.js/r3f/drei (~250 KB gz) and a lift model we don't have, and the rest are orbs, glows, glass or particle fields banned by rule 2.
 - **Prismic-inspired effects (user request 2026-12-09):** from prismic.io/blog's scroll-effects roundup, only two are used. (1) The home services chapters stack as sticky landings on desktop (pure CSS; focus scrolls a covered chapter clear). (2) The ShaftRail is the scroll-progress element. The other effects there break rule 2 or the reveal rule and are not used.
+- **Splash and landing (user request 2026-12-09, junni.co.jp as inspiration only):**
+  - *Splash.* Moment 1 is a splash before the home page: brushed-steel doors with the wordmark across the seam, a hall indicator ticking 4 → G, then the doors part (about 2.2s). The gate script, `<template>` and controller are inline in `index.html`, so the doors are in the first paint and play on CSS alone. It runs on `/` once per session, never under reduced motion or in automated browsers (tests opt in with `sessionStorage['ll-intro-allow']`), and is skippable by button, Esc or click. It fires `ll:intro-end`, and the slider waits for it via `useIntroPlaying`.
+  - *Landing.* The hero is a wall of square lobby panels (`HeroSlider`), with photographs and the copy set on the panel grid. Nothing is taken from junni.co.jp except the idea of a tiled grid, a large wordmark and a counting loader.
 - **Mikowski skill:** not installed (checked 2026-12-04). Do not claim to use it.
 
 ## Coding standards

@@ -42,7 +42,7 @@ export default function About() {
       <Section id="story" labelledBy="story-title">
         <div className={styles.story}>
           <Photo
-            slot="about-lobby"
+            slot="home-lift-hall"
             priority
             sizes="(max-width: 900px) 100vw, 50vw"
             className={styles.storyPhoto}

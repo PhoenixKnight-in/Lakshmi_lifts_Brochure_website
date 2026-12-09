@@ -2,7 +2,8 @@
   The six product types, in the order the client listed them (change document, 2026-12-08).
   Spec tables and the specification summaries are DEMO values (typical sizes at 68 kg per person)
   for layout only: replace with the client's own engineering data before launch.
-  `photo` and `gallery` are photo slots (src/assets/photos/<slot>.jpg).
+  `photo` and `gallery` are photo slots (src/assets/photos/<slot>.jpg), all from the client's
+  brochure: the product picture first, then a car finish, a door and a panel or machine.
 */
 
 export const elevators = [
@@ -11,8 +12,8 @@ export const elevators = [
     code: '2A',
     name: 'Home lifts',
     short: 'Home',
-    photo: 'home-glass',
-    gallery: ['home-glass', 'home-residence', 'glass-atrium', 'cabin-decorative'],
+    photo: 'home',
+    gallery: ['home', 'home-lift-hall', 'door-glass', 'cabin-mirror'],
     summary: 'For villas and duplexes: 3 to 6 people, single-phase power, a shallow pit.',
     intro:
       'A home lift has to fit a house that was not always planned for one. We work from your floor plan, keep the pit shallow and the machine out of sight, and run it on the single-phase supply most homes already have.',
@@ -64,7 +65,7 @@ export const elevators = [
     name: 'Passenger lifts',
     short: 'Passenger',
     photo: 'passenger',
-    gallery: ['passenger', 'cabin-wood', 'cop-modern', 'door-heritage'],
+    gallery: ['passenger', 'cabin-hairline', 'door-steel-centre', 'cop-range'],
     summary:
       'For apartments, hostels, schools and offices: 6 to 20 people, geared or gearless drives.',
     intro:
@@ -130,7 +131,7 @@ export const elevators = [
     name: 'Hospital lifts',
     short: 'Hospital',
     photo: 'hospital',
-    gallery: ['hospital', 'cabin-glass', 'roller-guide', 'cop-classic'],
+    gallery: ['hospital', 'cabin-painted', 'door-painted-auto', 'cop-buttons'],
     summary:
       'For hospitals, clinics and nursing homes: a deep car that takes a stretcher and two staff.',
     intro:
@@ -186,7 +187,7 @@ export const elevators = [
     name: 'Hydraulic lifts',
     short: 'Hydraulic',
     photo: 'hydraulic',
-    gallery: ['hydraulic', 'cabin-glass', 'machine-room', 'cop-modern'],
+    gallery: ['hydraulic', 'cabin-gold', 'door-telescopic', 'controller'],
     summary:
       'For low-rise buildings and heavy loads: up to six floors, no machine room on the roof.',
     intro:
@@ -248,7 +249,7 @@ export const elevators = [
     name: 'Goods lifts',
     short: 'Goods',
     photo: 'goods',
-    gallery: ['goods', 'car-top', 'machine-room', 'installation'],
+    gallery: ['goods', 'door-imperforate', 'door-swing', 'machine-geared'],
     summary:
       'For factories, warehouses and textile units: 500 kg to 5 tonnes, sized to your pallets.',
     intro:
@@ -311,7 +312,7 @@ export const elevators = [
     name: 'Commercial lifts',
     short: 'Commercial',
     photo: 'commercial',
-    gallery: ['commercial', 'door-brass', 'cabin-decorative', 'cop-classic'],
+    gallery: ['commercial', 'cabin-decorative', 'cabin-wooden', 'machine-gearless'],
     summary:
       'For malls, hotels, IT parks and office towers: 8 to 20 people, fast doors, heavy daily use.',
     intro:
