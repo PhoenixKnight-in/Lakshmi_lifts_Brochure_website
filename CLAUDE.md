@@ -115,6 +115,9 @@ tests/          e2e/*.spec.js, unit/*.test.js
   - *Client copy.* About, vision and mission text is used as the client wrote it, with only typos fixed. copy-lint hits on it are waived in `.taste-skill/waivers.json` as client-supplied.
   - *Certificates.* "View, not download" means watermarked images of at most 1200px in a lightbox: no PDF or original-file link, no download button, no drag or context-menu save. Screenshots cannot be prevented; say so, never promise otherwise.
   - *Product pages.* Specs only. No price, MOQ or trade rows unless the client supplies them.
+- **Home pour headings (user request 2026-12-09):**
+  - *Pour.* On `/` only (inside `<PourScroll>`), section headings pour in letter by letter, scrubbed to scroll position: letters drop from below, stretched, and settle by the time the heading reaches 60% of the viewport. This replaces the "once, 400ms" heading reveal on the home page only. It uses transform and opacity only and the site's one easing curve. It is off under reduced motion, absent from prerendered HTML (`prerender.mjs` collapses `data-pour`), and screen readers hear the whole heading once.
+  - *Source.* It is ported without GSAP from React Bits "Scroll Float" (MIT + Commons Clause, notice kept as a `/*! */` comment in `lib/pour.js`). React Bits 3D components were reviewed and none is used: Model Viewer needs three.js/r3f/drei (~250 KB gz) and a lift model we don't have, and the rest are orbs, glows, glass or particle fields banned by rule 2.
 - **Mikowski skill:** not installed (checked 2026-12-04). Do not claim to use it.
 
 ## Coding standards

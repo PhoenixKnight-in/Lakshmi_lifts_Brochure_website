@@ -69,6 +69,11 @@ async function render(route) {
       'title, meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"]',
     );
     hoisted.forEach((el) => el.setAttribute('data-prerendered', ''));
+    // Pour headings ship as plain text: the letters are split in the browser only.
+    document.querySelectorAll('[data-pour]').forEach((el) => {
+      el.textContent = el.dataset.pour;
+      el.removeAttribute('data-pour');
+    });
     document.documentElement.removeAttribute('data-travel');
     document.documentElement.classList.remove('show-demo');
     if (!document.documentElement.getAttribute('class'))

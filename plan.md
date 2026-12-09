@@ -188,11 +188,16 @@ Redirects (`public/_redirects` + preview mirror): `/designs` → `/elevators`, `
 - [x] Results 2026-12-09: lint + Prettier clean; contrast all pass; unit 4/4; build 17 routes; e2e 105 passed, 3 skipped (device-specific), axe 0 serious/critical on every route, desktop + mobile; linkinator 342 links, 0 broken; `npm run responsive` no issues (fixed: tile labels 11→12px, slider dots 44px, 320px control overflow); demo-report lists §7 items (49 fields + 28 stand-in photos); screenshots at 1440, 768 and 390 reviewed (fixed: product photo 4:3 when stacked ≤900px; compact certificate placeholders; hero height leaves room for the phone bar)
 - [ ] Not yet run: taste copy-lint on client copy (waivers recorded in `.taste-skill/waivers.json` ahead of it)
 
+### 4c. Home pour headings *(user request 2026-12-09)*
+- [x] React Bits reviewed for 3D components (none suits: see CLAUDE.md) and a scroll effect; Scroll Float ported to `lib/pour.js` (no GSAP, one shared scroll listener, site easing) + `ui/PourText.jsx` (`<PourScroll>` context on `/` only; used by `SectionHead` and `QuoteCta` titles and run-ons)
+- [x] Tests: `tests/unit/pour.test.js` (easing, progress, letter states); `home.spec.js` "pour headings" (scroll mid → unpoured letters, scroll up → all at rest; reduced motion plain; prerendered HTML has no split letters)
+- Status: verified 2026-12-09 on the production build: screenshots mid-pour and at rest at 1440 and 390 reviewed; 9 headings pour, all at rest above 60% of the viewport, no console errors; home + pages e2e 97 passed (3 device skips) + 6 new; `npm run responsive` no issues; initial JS 128 KB gz (budget 130).
+
 ## 5. Pass 3 — Animations, elevator transitions, responsive behaviour *(deps: Pass 2, round 1)*
 - [ ] IntroDoors: CSS hairline-steel leaves in a landing frame with floor display; indicator ticks to G → doors part (900ms) → frame recedes (400ms); ≤2.2s total; Skip button + Esc + click; once per session; off under reduced motion / no JS; hero DOM beneath — doors open onto slide 1 of the hero slider, which starts autoplay only after the intro ends
 - [ ] Floor travel: `viewTransition` navigation, `data-travel` direction from `floors.js`, header + indicator excluded from the transition (`view-transition-name`), content slides vertically, indicator numerals roll through intermediate floors; ≤800ms; instant fallback
 - [ ] ShaftRail (≥1024, `aria-hidden`) with car marker and section ticks
-- [ ] Section-heading reveal (once, 400ms) + hero entrance; micro-interactions (button step/press, link underline draw, card 2px lift, photo 1.03 zoom, menu fade-rise)
+- [ ] Section-heading reveal (once, 400ms; home page headings use the pour, §4c) + hero entrance; micro-interactions (button step/press, link underline draw, card 2px lift, photo 1.03 zoom, menu fade-rise)
 - [ ] Product image transitions: shared `view-transition-name` from home/hub card photo to detail hero
 - [ ] Responsive walk 320/390/768/1024/1440 on every route; tap targets ≥44; mobile menu and floating actions never cover content
 - [ ] `useReducedMotion` honoured everywhere

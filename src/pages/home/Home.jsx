@@ -4,6 +4,7 @@ import TextLink from '../../components/ui/TextLink.jsx';
 import Photo from '../../components/ui/Photo.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Demo from '../../components/ui/Demo.jsx';
+import { PourScroll } from '../../components/ui/PourText.jsx';
 import HeroSlider from '../../components/blocks/HeroSlider.jsx';
 import QuoteCta from '../../components/blocks/QuoteCta.jsx';
 import Figures from '../../components/blocks/Figures.jsx';
@@ -20,7 +21,7 @@ import styles from './Home.module.css';
 export default function Home() {
   const [lead, ...more] = testimonials;
   return (
-    <>
+    <PourScroll>
       <Seo
         description="Home, passenger, hospital, hydraulic, goods and commercial lifts designed, built, installed and serviced by Lakshmi Lifts in Coimbatore and western Tamil Nadu."
         jsonLd={organizationLd()}
@@ -195,6 +196,6 @@ export default function Home() {
       <VisionMission floor="G.07" />
 
       <QuoteCta />
-    </>
+    </PourScroll>
   );
 }

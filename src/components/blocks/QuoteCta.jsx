@@ -1,6 +1,7 @@
 import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import Section from '../ui/Section.jsx';
 import Button from '../ui/Button.jsx';
+import PourText from '../ui/PourText.jsx';
 import { site } from '../../config/site.js';
 import { telHref, whatsappHref } from '../../lib/contact-links.js';
 import styles from './QuoteCta.module.css';
@@ -20,7 +21,7 @@ export default function QuoteCta({
     <Section id="request-quote" tone="dark" labelledBy="cta-title" className={styles.band}>
       <div className={styles.grid}>
         <h2 id="cta-title" className={styles.title}>
-          {title} {runOn && <span className="run-on">{runOn}</span>}
+          <PourText>{title}</PourText> {runOn && <PourText className="run-on">{runOn}</PourText>}
         </h2>
         <div className={styles.actions}>
           <Button to={to} icon={ArrowRight}>

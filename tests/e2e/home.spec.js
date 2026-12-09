@@ -197,3 +197,52 @@ test.describe('navigation chrome', () => {
     await expect(page.locator('h1')).toContainText('This floor isn’t in the building');
   });
 });
+
+test.describe('pour headings', () => {
+  test('letters pour in with scroll and settle as plain text', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    const head = page.locator('#intro-title');
+    await expect(head).toHaveAccessibleName('We are Lakshmi Lifts');
+    const pour = head.locator('[data-pour]');
+    await expect(pour).toHaveCount(1);
+    const vh = page.viewportSize().height;
+    const top = await head.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    // Heading just entering from below: the last letters are still unpoured.
+    await page.evaluate((y) => window.scrollTo(0, y), top - vh * 0.9);
+    await expect
+      .poll(() =>
+        pour
+          .locator('[data-pour-letter]')
+          .last()
+          .evaluate((l) => l.style.opacity),
+      )
+      .toBe('0');
+    // Heading in the upper half: every letter is at rest, no inline style left.
+    await page.evaluate((y) => window.scrollTo(0, y), top - vh * 0.3);
+    await expect
+      .poll(() =>
+        pour.evaluate((el) =>
+          [...el.querySelectorAll('[data-pour-letter]')].every(
+            (l) => l.style.opacity === '' && l.style.transform === '',
+          ),
+        ),
+      )
+      .toBe(true);
+  });
+
+  test('reduced motion keeps plain headings', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('#products-title')).toHaveText('Our products');
+    await expect(page.locator('[data-pour]')).toHaveCount(0);
+    await ctx.close();
+  });
+
+  test('prerendered HTML carries no split letters', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    expect(html).not.toContain('data-pour');
+    expect(html).toContain('Our products');
+  });
+});

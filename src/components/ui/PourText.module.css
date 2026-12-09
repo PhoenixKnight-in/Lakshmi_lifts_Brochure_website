@@ -1,0 +1,10 @@
+/* Words never break inside; letters are boxes so they can stretch and drop. */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  transform-origin: 50% 0%;
+}

@@ -1,3 +1,4 @@
+import PourText from './PourText.jsx';
 import styles from './Section.module.css';
 
 /**
@@ -35,11 +36,11 @@ export function SectionHead({ id, floor, title, runOn, lead, action, align = 'sp
           </p>
         )}
         <h2 id={id}>
-          {title}
+          <PourText>{title}</PourText>
           {runOn && (
             <>
               {' '}
-              <span className="run-on">{runOn}</span>
+              <PourText className="run-on">{runOn}</PourText>
             </>
           )}
         </h2>
