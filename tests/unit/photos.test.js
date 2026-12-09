@@ -12,7 +12,7 @@ const files = readdirSync(resolve(process.cwd(), 'src/assets/photos'))
   .map((f) => f.replace(/\.jpg$/, ''));
 
 describe('brochure photographs', () => {
-  it('records the brochure page of every photo file, and nothing else', () => {
+  it('records where every photo file came from, and nothing else', () => {
     expect(photoSources.map((p) => p.slot).sort()).toEqual([...files].sort());
   });
 
@@ -21,7 +21,7 @@ describe('brochure photographs', () => {
       ...elevators.flatMap((e) => [e.photo, ...(e.gallery ?? [])]),
       ...services.flatMap((s) => [...s.photos, s.before, s.after]),
       ...heroSlides.flatMap((s) => (s.photos ? s.photos : [s.photo])),
-      ...heroTiles,
+      ...heroTiles.flatMap((t) => [t.front, t.back]),
       ...expertisePhotos,
     ].filter(Boolean);
     expect(named.filter((slot) => !files.includes(slot))).toEqual([]);

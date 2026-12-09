@@ -2,12 +2,31 @@
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--s-10);
+  grid-template-areas:
+    'head body'
+    'photo body';
+  column-gap: var(--s-10);
+  row-gap: var(--s-8);
   align-items: end;
 }
 
 .intro > header {
+  grid-area: head;
   margin-block-end: 0;
+}
+
+/* A lift lobby under the heading (stock photograph, home page only) */
+.introPhoto {
+  grid-area: photo;
+  display: block;
+}
+
+.introPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 .intro h2 {
@@ -15,6 +34,7 @@
 }
 
 .introBody {
+  grid-area: body;
   display: grid;
   gap: var(--s-6);
   justify-items: start;
@@ -339,6 +359,12 @@
   .coverage {
     grid-template-columns: 1fr;
     gap: var(--s-8);
+  }
+  .intro {
+    grid-template-areas:
+      'head'
+      'photo'
+      'body';
   }
 }
 

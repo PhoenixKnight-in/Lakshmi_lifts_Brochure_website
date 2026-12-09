@@ -2,6 +2,7 @@ import Seo from '../../components/ui/Seo.jsx';
 import Section, { SectionHead } from '../../components/ui/Section.jsx';
 import TextLink from '../../components/ui/TextLink.jsx';
 import Card from '../../components/ui/Card.jsx';
+import Photo from '../../components/ui/Photo.jsx';
 import Demo from '../../components/ui/Demo.jsx';
 import { PourScroll } from '../../components/ui/PourText.jsx';
 import HeroSlider from '../../components/blocks/HeroSlider.jsx';
@@ -72,6 +73,11 @@ export default function Home() {
       <Section id="introduction" tone="alt" labelledBy="intro-title">
         <div className={styles.intro}>
           <SectionHead id="intro-title" floor="G.02" title={story.title} align="stack" />
+          <Photo
+            slot="lobby-wood"
+            sizes="(max-width: 900px) 100vw, 55vw"
+            className={styles.introPhoto}
+          />
           <div className={styles.introBody}>
             <p className={styles.introText}>{story.paragraphs[0]}</p>
             <Demo as="dl" className={styles.creds}>

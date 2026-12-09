@@ -9,17 +9,19 @@ import { useReducedMotion } from '../../hooks/useReducedMotion.js';
 import { useIntroPlaying } from '../../hooks/useIntroPlaying.js';
 import styles from './HeroSlider.module.css';
 
-const INTERVAL = 6000;
+const INTERVAL = 4500;
 /** Enough plain panels to fill the wall at every width (6 × 4 on desktop, 4 across on phones). */
 const PANELS = Array.from({ length: 48 }, (_, i) => i);
+const TILE_SIZES = '(max-width: 900px) 25vw, 17vw';
 
 /**
  * Home landing: a wall of dark panels, like a lift lobby clad in stone. The slide's photograph
  * fills a 2 × 2 panel, brochure finishes sit in single panels beside it, and the headline is set
- * large across the plain panels on the left.
+ * large across the plain panels on the left. Each finish panel flips on hover to a second finish
+ * of the same part (pointer devices only; no rotation under reduced motion).
  *
- * Slider rules (client change round 1, user decision 2026-12-09):
- * - Four slides cross-fade (opacity only) every 6s; the pause button stops it (WCAG 2.2.2).
+ * Slider rules (client change round 1, user decisions 2026-12-09):
+ * - Four slides cross-fade (opacity only) every 4.5s; the pause button stops it (WCAG 2.2.2).
  * - No hover pause. It pauses only while a keyboard user is on one of its links or buttons.
  * - Never autoplays under prefers-reduced-motion, nor while the splash doors are still closed.
  * - Hidden slides are inert, so only the visible slide's links can be reached.
@@ -83,14 +85,19 @@ export default function HeroSlider() {
           ))}
         </div>
 
-        {heroTiles.map((slot, i) => (
-          <Photo
-            key={slot}
-            slot={slot}
-            sizes="(max-width: 900px) 25vw, 17vw"
-            alt=""
-            className={`${styles.tile} ${styles[`t${i + 1}`]}`}
-          />
+        {/* Single panels: a finish that turns over on hover to show another finish */}
+        {heroTiles.map((t, i) => (
+          <div key={t.front} className={`${styles.tile} ${styles[`t${i + 1}`]}`} aria-hidden="true">
+            <div className={styles.card}>
+              <Photo slot={t.front} sizes={TILE_SIZES} alt="" className={styles.face} />
+              <Photo
+                slot={t.back}
+                sizes={TILE_SIZES}
+                alt=""
+                className={`${styles.face} ${styles.back}`}
+              />
+            </div>
+          </div>
         ))}
 
         <div className={`${styles.copy} on-dark`}>

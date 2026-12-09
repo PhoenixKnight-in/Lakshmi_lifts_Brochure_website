@@ -35,14 +35,15 @@
             <span class="intro__window"><span class="intro__floors"><span>4</span><span>3</span><span>2</span><span>1</span><span>G</span></span></span>
           </span>
           <span></span>
-          <span class="intro__line"><span>New lift installation</span> · <span>Modernization</span> · <span>Maintenance</span> · <span>Material supply</span></span>
+          <span class="intro__line"><span>New lift installation</span> <span>Modernization</span> <span>Maintenance</span> <span>Material supply</span></span>
         </div>
         <button type="button" class="intro__skip">Skip intro</button>
       </div>
     </template>
     <script>
-      /* Splash controller: insert the doors, then remove them when they have opened, or at once
-         on Skip, Esc or a click. Fires `ll:intro-end` so the hero slider can start. */
+      /* Splash controller (about 8s, timed in styles/intro.css): insert the doors, then remove
+         them when they have opened, or at once on Skip, Esc or a click. Fires `ll:intro-end` so
+         the hero slider can start. */
       (function () {
         var root = document.documentElement;
         if (root.getAttribute('data-intro') !== 'on') return;
@@ -72,8 +73,13 @@
         }
         el.addEventListener('click', skip);
         document.addEventListener('keydown', onKey);
-        el.querySelector('.intro__leaf--r').addEventListener('animationend', end);
-        setTimeout(end, 3000);
+        /* Only the right leaf's own opening ends it: the wordmark inside it also animates, and
+           its animationend bubbles up to the leaf. */
+        var leaf = el.querySelector('.intro__leaf--r');
+        leaf.addEventListener('animationend', function (e) {
+          if (e.target === leaf) end();
+        });
+        setTimeout(end, 10000);
       })();
     </script>
     <div id="root"></div>

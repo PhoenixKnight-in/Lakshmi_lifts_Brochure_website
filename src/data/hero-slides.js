@@ -3,8 +3,13 @@
   Wording is drawn from the client's own About copy. The first slide's title is the page's h1.
 
   The slider sits on a wall of panels (see HeroSlider). Each slide fills the large 2 × 2 panel
-  with either one photograph (`photo`) or four smaller ones (`photos`), all photo slots from the
-  client's brochure. `heroTiles` are the single panels around it, which stay put between slides.
+  with either one photograph (`photo`) or four smaller ones (`photos`): stock photographs for the
+  first three (sharper than the brochure's small copies; see data/photo-sources.js), and the
+  brochure's machines for the service slide.
+
+  `heroTiles` are the single panels around it, which stay put between slides. Each shows one
+  finish from the brochure and flips on hover to another finish of the same part (`back`), like
+  turning over a sample board.
 */
 
 export const heroSlides = [
@@ -13,7 +18,7 @@ export const heroSlides = [
     eyebrow: 'Welcome to Lakshmi Lifts',
     title: 'Lifts designed, built and serviced in Coimbatore',
     text: 'Reliable, safe lift solutions for homes, offices, hospitals and factories across western Tamil Nadu.',
-    photo: 'home-lift-hall',
+    photo: 'capsule-lifts',
     link: { to: '/elevators', label: 'See our products' },
   },
   {
@@ -21,7 +26,7 @@ export const heroSlides = [
     eyebrow: 'Home lifts',
     title: 'A lift that fits the house you already have',
     text: 'Single-phase power, a shallow pit, and a glass or steel car to match your interiors.',
-    photo: 'home',
+    photo: 'home-lift-wood',
     link: { to: '/elevators/home', label: 'See home lifts' },
   },
   {
@@ -29,7 +34,7 @@ export const heroSlides = [
     eyebrow: 'Passenger, hospital and commercial lifts',
     title: 'Made to measure for every building',
     text: 'Each lift is tailored to the shaft, the load and the way your building is used.',
-    photo: 'passenger',
+    photo: 'atrium-glass-lifts',
     link: { to: '/elevators/passenger', label: 'See passenger lifts' },
   },
   {
@@ -42,11 +47,11 @@ export const heroSlides = [
   },
 ];
 
-/** Finishes from the brochure on the single panels beside the slides (ceiling, door, floor, rail). */
+/** Finishes from the brochure on the single panels beside the slides; each flips to a second finish. */
 export const heroTiles = [
-  'ceiling-medallion',
-  'door-steel-centre',
-  'handrail-brass',
-  'floor-inlay',
-  'ceiling-lights',
+  { front: 'ceiling-medallion', back: 'ceiling-sunburst' },
+  { front: 'door-steel-centre', back: 'door-glass' },
+  { front: 'handrail-brass', back: 'handrail-steel' },
+  { front: 'floor-inlay', back: 'floor-marble' },
+  { front: 'ceiling-lights', back: 'ceiling-lattice' },
 ];

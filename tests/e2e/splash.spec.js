@@ -5,14 +5,21 @@ const allowSplash = (page) =>
   page.addInitScript(() => sessionStorage.setItem('ll-intro-allow', '1'));
 
 test.describe('splash before the home page', () => {
-  test('plays once, then removes itself and starts the landing', async ({ page }) => {
+  test('plays for about eight seconds once, then removes itself', async ({ page }) => {
     await allowSplash(page);
+    await page.addInitScript(() =>
+      window.addEventListener('ll:intro-end', () => {
+        window.__introEnd = performance.now();
+      }),
+    );
     await page.goto('/');
     const splash = page.locator('#intro');
     await expect(splash).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-intro', 'on');
-    await expect(splash).toHaveCount(0, { timeout: 5000 });
+    await expect(splash).toHaveCount(0, { timeout: 12000 });
     await expect(page.locator('html')).toHaveAttribute('data-intro', 'done');
+    // The user asked for at least 7 to 8 seconds; the doors finish parting at 8s
+    expect(await page.evaluate(() => window.__introEnd)).toBeGreaterThan(7500);
     await expect(page.locator('h1')).toBeVisible();
 
     await page.reload();

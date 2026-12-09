@@ -46,6 +46,25 @@ const meta = {
     focus: '50% 50%',
   },
 
+  // Stock photographs for the home page only (Unsplash License; sources in data/photo-sources.js).
+  // They illustrate kinds of lift; never caption or describe them as the client's installations.
+  'capsule-lifts': {
+    alt: 'Two gold capsule lifts travelling up a many-storeyed atrium',
+    focus: '50% 50%',
+  },
+  'home-lift-wood': {
+    alt: 'Home lift with a wood-panelled car, its doors open onto a study',
+    focus: '80% 55%',
+  },
+  'atrium-glass-lifts': {
+    alt: 'Two glass lift cars rising through a steel and glass atrium',
+    focus: '50% 45%',
+  },
+  'lobby-wood': {
+    alt: 'Lift lobby with wood-panelled walls, lanterns and a lift entrance on each side',
+    focus: '50% 50%',
+  },
+
   // Scenes and products (brochure pages 2 and 3)
   'home-lift-hall': {
     alt: 'Black-framed glass home lift rising through a double-height living room beside a steel staircase',
@@ -114,6 +133,12 @@ const meta = {
     alt: 'Stainless steel lift car ceiling with recessed spot lights',
     focus: '50% 40%',
   },
+  'ceiling-lattice': { alt: 'Lift car ceiling with a lit geometric lattice', focus: '50% 30%' },
+  'ceiling-sunburst': {
+    alt: 'Dark lift car ceiling with a lit brass sunburst medallion',
+    focus: '50% 35%',
+  },
+  'floor-marble': { alt: 'Polished marble floor inside a lift car', focus: '50% 60%' },
   'floor-inlay': {
     alt: 'Lift car floor with a stone inlay of scrolling leaves',
     focus: '50% 60%',

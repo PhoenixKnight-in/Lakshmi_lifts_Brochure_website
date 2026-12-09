@@ -1,20 +1,62 @@
 /*
-  Where every photograph on the site comes from. All of them are taken from the client's own
-  brochure (Brochure/lakshmi lifts - brochure 2.pdf, page given below), extracted at the size they
-  are embedded in the PDF, so no third-party credits are needed.
+  Where every photograph on the site comes from.
 
-  They are small: the PDF holds web-size copies (152 to 631 px wide), so they look soft when shown
-  large. Ask the client for the original files and replace each slot 1:1 (same file name in
-  src/assets/photos). `npm run demo-report` lists every slot narrower than `sharpWidth`.
+  Brochure photographs (`page`): taken from the client's own brochure (Brochure/lakshmi lifts -
+  brochure 2.pdf, page given below), extracted at the size they are embedded in the PDF. They are
+  small: the PDF holds web-size copies (152 to 631 px wide), so they look soft when shown large.
+  Ask the client for the original files and replace each slot 1:1 (same file name in
+  src/assets/photos). `npm run demo-report` lists every slot narrower than `sharpWidth`. Many of
+  these look like supplier or catalogue pictures: the client should confirm they may use them on
+  the website before launch.
 
-  Many of these look like supplier or catalogue pictures: the client should confirm they may use
-  them on the website before launch.
+  Stock photographs (`source`): the home page may also use stock photographs (user decision
+  2026-12-09). Only licences that need no credit on the page are used (the Unsplash License), so
+  the site still has no credits page; the photographer and page are recorded here all the same.
+  They show kinds of lift, not the client's work, and are never captioned as their installations.
+  Downloaded at 1600 px wide from images.unsplash.com.
 */
 
 /** Narrowest source that stays sharp at the site's largest photo size on a 2x screen. */
 export const sharpWidth = 1200;
 
+const unsplash = { source: 'Unsplash', license: 'Unsplash License (https://unsplash.com/license)' };
+
 export const photoSources = [
+  // Stock, home page only
+  {
+    slot: 'capsule-lifts',
+    ...unsplash,
+    author: 'Sung Jin Cho',
+    url: 'https://unsplash.com/photos/two-gold-capsule-elevator--S87hxapFvU',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    slot: 'home-lift-wood',
+    ...unsplash,
+    author: 'Michael Brown',
+    url: 'https://unsplash.com/photos/modern-office-with-elevator-and-library-BrO0cutALFU',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    slot: 'atrium-glass-lifts',
+    ...unsplash,
+    author: 'Mahad Aamir',
+    url: 'https://unsplash.com/photos/interior-of-building-Y-GnrESsjr0',
+    width: 1600,
+    height: 1280,
+  },
+  {
+    slot: 'lobby-wood',
+    ...unsplash,
+    author: 'Andy Wang',
+    url: 'https://unsplash.com/photos/modern-hotel-lobby-with-elevator-doors-and-artwork-hV1myjiP9yI',
+    width: 1600,
+    height: 1200,
+  },
+
+  // From the client's brochure
   { slot: 'brochure-cover', page: 1, width: 1200, height: 1600, note: 'page render' },
   { slot: 'home-lift-hall', page: 2, width: 631, height: 840 },
   { slot: 'passenger', page: 3, width: 397, height: 353 },
@@ -37,6 +79,9 @@ export const photoSources = [
   { slot: 'door-swing', page: 4, width: 265, height: 265 },
   { slot: 'ceiling-medallion', page: 5, width: 277, height: 199 },
   { slot: 'ceiling-lights', page: 5, width: 240, height: 162 },
+  { slot: 'ceiling-lattice', page: 5, width: 240, height: 199 },
+  { slot: 'ceiling-sunburst', page: 5, width: 278, height: 161 },
+  { slot: 'floor-marble', page: 5, width: 278, height: 171 },
   { slot: 'floor-inlay', page: 5, width: 278, height: 171 },
   { slot: 'handrail-brass', page: 5, width: 278, height: 162 },
   { slot: 'handrail-steel', page: 5, width: 278, height: 161 },

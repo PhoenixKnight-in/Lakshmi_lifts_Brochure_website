@@ -1,7 +1,9 @@
 /*
   Splash before the home page (moment 1): brushed-steel lift doors with the wordmark across the
-  seam and a hall position indicator above it. The indicator ticks 4 → G, the doors part onto
-  the landing, and the splash removes itself. About 2.2s; skippable by button, Esc or click.
+  seam and a hall position indicator above it. The car travels down from 4 to G, one floor every
+  1.25s, and each floor adds one service to the line under the wordmark. At G the arrow goes out,
+  the car levels for a moment, and the doors part slowly onto the landing. About 8s in all (user
+  request 2026-12-09: "at least 7-8 seconds"); skippable at any moment by button, Esc or click.
 
   Markup and the gate live in index.html so the closed doors are in the very first paint. The
   whole sequence runs on CSS alone; the small inline script only handles skip and clean-up.
@@ -13,13 +15,22 @@ html[data-intro='on'] {
 }
 
 .intro {
+  /* The timeline; every delay below is worked out from these */
+  --intro-in: 800ms; /* name, indicator and the first service settle in */
+  --intro-floor: 1250ms; /* one floor of travel */
+  --intro-arrive: calc(var(--intro-in) + 4 * var(--intro-floor)); /* reads G at 5.8s */
+  --intro-open: calc(var(--intro-arrive) + 600ms); /* doors start to part at 6.4s */
+  --intro-part: 1600ms; /* doors parting; the splash ends with them at 8s */
   --intro-word: clamp(3rem, 12.5vw, 12rem);
   position: fixed;
   inset: 0;
   z-index: var(--z-intro);
   overflow: hidden;
   cursor: pointer;
-  animation: intro-gone 1ms linear 2200ms forwards;
+  /* Once the doors have mostly parted, clicks reach the landing instead of skipping */
+  animation:
+    intro-release 1ms linear calc(var(--intro-open) + 500ms) forwards,
+    intro-gone 1ms linear calc(var(--intro-open) + var(--intro-part) + 300ms) forwards;
 }
 
 /* Two hairline stainless leaves meeting at the centre */
@@ -32,7 +43,7 @@ html[data-intro='on'] {
   background-image:
     repeating-linear-gradient(90deg, rgb(255 253 249 / 0.3) 0 1px, transparent 1px 3px),
     linear-gradient(90deg, var(--steel-100), var(--steel-200) 55%, var(--steel-400));
-  animation: intro-open-left 900ms var(--ease) 1250ms forwards;
+  animation: intro-open-left var(--intro-part) var(--ease) var(--intro-open) forwards;
 }
 
 .intro__leaf--l {
@@ -62,6 +73,7 @@ html[data-intro='on'] {
   color: var(--steel-800);
   text-shadow: 0 1px 0 rgb(255 253 249 / 0.55);
   transform: translate(-50%, -50%);
+  animation: intro-in var(--intro-in) var(--ease) both;
 }
 
 .intro__leaf--l .intro__word {
@@ -72,7 +84,7 @@ html[data-intro='on'] {
   left: 0;
 }
 
-/* Indicator above the wordmark, services line below; both fade as the doors part */
+/* Indicator above the wordmark, services below; both leave as the doors begin to part */
 .intro__face {
   position: absolute;
   inset: 0;
@@ -81,7 +93,7 @@ html[data-intro='on'] {
   justify-items: center;
   padding-inline: var(--s-6);
   pointer-events: none;
-  animation: intro-fade 200ms var(--ease) 1250ms forwards;
+  animation: intro-out 300ms var(--ease) calc(var(--intro-open) - 200ms) forwards;
 }
 
 .intro__indicator {
@@ -95,12 +107,14 @@ html[data-intro='on'] {
   background: var(--forest-950);
   color: var(--cream-50);
   box-shadow: inset 0 0 0 1px rgb(247 242 232 / 0.08);
+  animation: intro-in var(--intro-in) var(--ease) both;
 }
 
+/* The direction arrow stays lit while the car travels and goes out when it reaches G */
 .intro__arrow {
   display: block;
   color: var(--coral-500);
-  animation: intro-arrive 1ms linear 1150ms forwards;
+  animation: intro-arrive 300ms var(--ease) var(--intro-arrive) forwards;
 }
 
 .intro__window {
@@ -117,20 +131,41 @@ html[data-intro='on'] {
   display: grid;
   min-width: 2ch;
   text-align: center;
-  animation: intro-floors 1000ms steps(4, end) 150ms forwards;
+  animation: intro-floors calc(4 * var(--intro-floor)) steps(4, end) var(--intro-in) forwards;
 }
 
-.intro__line span {
-  white-space: nowrap;
-}
-
+/* One service per floor: the first with the name, then one as each floor passes */
 .intro__line {
   align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   margin-block-start: var(--s-8);
   font-family: var(--font-mono);
   font-size: var(--t-small);
   color: var(--steel-800);
-  text-align: center;
+}
+
+.intro__line > span {
+  white-space: nowrap;
+  animation: intro-in 600ms var(--ease) both;
+}
+
+.intro__line > span + span::before {
+  content: '\00b7';
+  margin-inline: 1ch;
+}
+
+.intro__line > span:nth-child(2) {
+  animation-delay: calc(var(--intro-in) + var(--intro-floor));
+}
+
+.intro__line > span:nth-child(3) {
+  animation-delay: calc(var(--intro-in) + 2 * var(--intro-floor));
+}
+
+.intro__line > span:nth-child(4) {
+  animation-delay: calc(var(--intro-in) + 3 * var(--intro-floor));
 }
 
 .intro__skip {
@@ -145,7 +180,7 @@ html[data-intro='on'] {
   color: var(--cream-50);
   font: 500 var(--t-small) / 1 var(--font-ui);
   cursor: pointer;
-  animation: intro-fade 200ms var(--ease) 1250ms forwards;
+  animation: intro-out 300ms var(--ease) calc(var(--intro-open) - 200ms) forwards;
 }
 
 .intro__skip:focus-visible {
@@ -159,6 +194,19 @@ html[data-intro='on'] {
   transition: opacity var(--d-menu) var(--ease);
 }
 
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--s-2);
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes intro-floors {
   to {
     transform: translateY(-80%);
@@ -167,7 +215,7 @@ html[data-intro='on'] {
 
 @keyframes intro-arrive {
   to {
-    opacity: 0.32;
+    opacity: 0.25;
   }
 }
 
@@ -183,9 +231,9 @@ html[data-intro='on'] {
   }
 }
 
-@keyframes intro-fade {
+@keyframes intro-release {
   to {
-    opacity: 0;
+    pointer-events: none;
   }
 }
 
@@ -202,12 +250,18 @@ html[data-intro='on'] {
   }
 }
 
+/* Phones: the services stack, one line per floor, and Skip spans the foot of the doors */
 @media (max-width: 640px) {
+  .intro__line {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-1);
+  }
+  .intro__line > span + span::before {
+    content: none;
+  }
   .intro__skip {
     inset-inline: var(--s-5);
     inset-block-end: var(--s-5);
-  }
-  .intro__line {
-    max-width: 24ch;
   }
 }

@@ -35,8 +35,13 @@ walk(certificates, 'certificates');
 
 // Brochure photographs too small to stay sharp: ask the client for the original files.
 const lowRes = photoSources
-  .filter((p) => p.width < sharpWidth)
+  .filter((p) => p.page && p.width < sharpWidth)
   .map((p) => `photo slot ${p.slot} (${p.width} × ${p.height} px, brochure page ${p.page})`);
+
+// Stock photographs (home page): licensed without credit, but not the client's own work.
+const stock = photoSources
+  .filter((p) => p.source)
+  .map((p) => `photo slot ${p.slot}: ${p.source}, ${p.author}, ${p.license} – ${p.url}`);
 
 console.log(`Placeholder data (${found.length}):`);
 for (const p of found) console.log(`  - ${p}`);
@@ -47,3 +52,7 @@ if (found.length || lowRes.length) {
     '\nReplace these with the client’s real data and original photographs before launch.',
   );
 }
+console.log(
+  `\nStock photographs on the home page (${stock.length}); no credit needed, may stay, or swap for the client’s own installations:`,
+);
+for (const p of stock) console.log(`  - ${p}`);
