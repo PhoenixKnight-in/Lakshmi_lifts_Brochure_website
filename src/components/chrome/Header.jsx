@@ -5,8 +5,11 @@ import Logo from './Logo.jsx';
 import FloorIndicator from './FloorIndicator.jsx';
 import MobileMenu from './MobileMenu.jsx';
 import Button from '../ui/Button.jsx';
-import Photo from '../ui/Photo.jsx';
+import Picture from '../ui/Picture.jsx';
 import { elevators } from '../../data/elevators.js';
+// The menu photo (the `commercial` slot) is imported on its own, so the whole photo table in
+// lib/photos.js stays out of the first JavaScript download. Replace the file, not this line.
+import menuPhoto from '../../assets/photos/commercial.jpg?w=240;480&format=avif;webp;jpg&as=picture';
 import styles from './Header.module.css';
 
 const links = [
@@ -101,7 +104,13 @@ export default function Header({ direction }) {
                     ))}
                   </ul>
                   <div className={styles.panelSide}>
-                    <Photo slot="commercial" sizes="240px" className={styles.panelPhoto} alt="" />
+                    <Picture
+                      pic={menuPhoto}
+                      slot="commercial"
+                      sizes="240px"
+                      className={styles.panelPhoto}
+                      alt=""
+                    />
                     <Link to="/elevators" className={styles.panelAll} viewTransition>
                       Compare all products
                     </Link>

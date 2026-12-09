@@ -74,6 +74,8 @@ async function render(route) {
       el.textContent = el.dataset.pour;
       el.removeAttribute('data-pour');
     });
+    // Rise-in lists (useRiseIn) ship in place: only the browser arms them.
+    document.querySelectorAll('[data-rise]').forEach((el) => el.removeAttribute('data-rise'));
     document.documentElement.removeAttribute('data-travel');
     document.documentElement.removeAttribute('data-intro');
     document.getElementById('intro')?.remove();

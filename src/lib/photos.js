@@ -1,7 +1,9 @@
 /*
-  Photo slots. Each slot is one file in src/assets/photos/<slot>.jpg. Every photograph comes from
-  the client's own brochure (see src/data/photo-sources.js); to use a better copy, replace the file
-  with the same name. Alt text and focal point live here.
+  Photo slots. Each slot is one file in src/assets/photos/<slot>.jpg. Where each one comes from
+  (the client's brochure, or a stock or credited photograph on the home page) is recorded in
+  src/data/photo-sources.js; to use a better copy, replace the file with the same name. Alt text
+  and focal point live here. The header's menu photo is imported on its own (see Header.jsx), so
+  this table stays out of the first JavaScript download.
   vite-imagetools turns each file into AVIF/WebP/JPEG at several widths. It never enlarges, so a
   small source repeats its own width for every larger step; those repeats are dropped from srcset.
 */
@@ -48,9 +50,13 @@ const meta = {
 
   // Stock photographs for the home page only (Unsplash License; sources in data/photo-sources.js).
   // They illustrate kinds of lift; never caption or describe them as the client's installations.
-  'capsule-lifts': {
-    alt: 'Two gold capsule lifts travelling up a many-storeyed atrium',
-    focus: '50% 50%',
+  'lobby-steel-doors': {
+    alt: 'Two stainless lift entrances in a stone-clad lobby wall, with a large floor number 2 beside them',
+    focus: '55% 50%',
+  },
+  'maintenance-testing': {
+    alt: 'Gloved hands testing the contactors of a control panel with meter probes',
+    focus: '35% 50%',
   },
   'home-lift-wood': {
     alt: 'Home lift with a wood-panelled car, its doors open onto a study',
@@ -62,6 +68,17 @@ const meta = {
   },
   'lobby-wood': {
     alt: 'Lift lobby with wood-panelled walls, lanterns and a lift entrance on each side',
+    focus: '50% 50%',
+  },
+
+  // Wikimedia Commons photographs on the home page; their licences need the credit that
+  // <PhotoCredit> shows under each one (see data/photo-sources.js).
+  installation: {
+    alt: 'Two technicians in hard hats fitting a lift in its shaft, seen from above',
+    focus: '50% 55%',
+  },
+  'car-top': {
+    alt: 'Top of a lift car showing the sling frame, ropes and door operator',
     focus: '50% 50%',
   },
 

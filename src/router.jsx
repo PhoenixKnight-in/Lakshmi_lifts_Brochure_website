@@ -1,6 +1,5 @@
 import { createBrowserRouter, redirect } from 'react-router';
 import RootLayout from './components/chrome/RootLayout.jsx';
-import Home from './pages/home/Home.jsx';
 
 const lazyPage = (load) => async () => ({ Component: (await load()).default });
 
@@ -21,7 +20,7 @@ export const routes = [
     path: '/',
     Component: RootLayout,
     children: [
-      { index: true, Component: Home },
+      { index: true, lazy: lazyPage(() => import('./pages/home/Home.jsx')) },
       { path: 'about', lazy: lazyPage(() => import('./pages/about/About.jsx')) },
       { path: 'elevators', lazy: lazyPage(() => import('./pages/elevators/Elevators.jsx')) },
       {

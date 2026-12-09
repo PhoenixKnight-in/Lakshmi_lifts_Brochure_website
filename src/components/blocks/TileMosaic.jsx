@@ -7,17 +7,11 @@ import styles from './TileMosaic.module.css';
  * each one is shown at about its own size instead of one picture stretched across the frame.
  * `sizes` describes one tile, not the whole grid.
  */
-export default function TileMosaic({ slots, sizes, className = '', decorative = false }) {
+export default function TileMosaic({ slots, sizes, className = '' }) {
   return (
     <div className={`${styles.mosaic} ${className}`}>
       {slots.map((slot) => (
-        <Photo
-          key={slot}
-          slot={slot}
-          sizes={sizes}
-          className={styles.tile}
-          alt={decorative ? '' : undefined}
-        />
+        <Photo key={slot} slot={slot} sizes={sizes} className={styles.tile} />
       ))}
     </div>
   );

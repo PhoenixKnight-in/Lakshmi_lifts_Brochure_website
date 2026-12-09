@@ -3,20 +3,21 @@ import Section, { SectionHead } from '../../components/ui/Section.jsx';
 import TextLink from '../../components/ui/TextLink.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Photo from '../../components/ui/Photo.jsx';
+import PhotoCredit from '../../components/ui/PhotoCredit.jsx';
 import Demo from '../../components/ui/Demo.jsx';
 import { PourScroll } from '../../components/ui/PourText.jsx';
 import HeroSlider from '../../components/blocks/HeroSlider.jsx';
 import QuoteCta from '../../components/blocks/QuoteCta.jsx';
 import Figures from '../../components/blocks/Figures.jsx';
 import VisionMission from '../../components/blocks/VisionMission.jsx';
-import TileMosaic from '../../components/blocks/TileMosaic.jsx';
 import { site } from '../../config/site.js';
 import { elevators } from '../../data/elevators.js';
 import { services } from '../../data/services.js';
-import { story, expertise, expertisePhotos } from '../../data/about.js';
+import { story, expertise } from '../../data/about.js';
 import { testimonials, clients } from '../../data/proof.js';
 import { locations } from '../../data/locations.js';
 import { organizationLd } from '../../lib/seo.js';
+import { useRiseIn } from '../../hooks/useRiseIn.js';
 import styles from './Home.module.css';
 
 /**
@@ -37,6 +38,7 @@ function revealStackedChapter(event) {
 
 export default function Home() {
   const [lead, ...more] = testimonials;
+  const quotesRef = useRiseIn();
   return (
     <PourScroll>
       <Seo
@@ -105,11 +107,14 @@ export default function Home() {
               title="From the first drawing to the hundredth service visit"
               align="stack"
             />
-            <TileMosaic
-              slots={services.map((s) => s.photos[0])}
-              sizes="(max-width: 900px) 50vw, 17vw"
-              className={styles.servicesPhoto}
-            />
+            <figure className={styles.servicesFigure}>
+              <Photo
+                slot="installation"
+                sizes="(max-width: 900px) 100vw, 34vw"
+                className={styles.servicesPhoto}
+              />
+              <PhotoCredit slot="installation" as="figcaption" />
+            </figure>
           </div>
           <ol role="list" className={styles.serviceList} onFocus={revealStackedChapter}>
             {services.map((s, i) => (
@@ -130,11 +135,14 @@ export default function Home() {
       {/* G.04 Why Lakshmi Lifts: the client's "Our expertise" */}
       <Section id="why" tone="alt" labelledBy="why-title">
         <div className={styles.why}>
-          <TileMosaic
-            slots={expertisePhotos}
-            sizes="(max-width: 900px) 50vw, 20vw"
-            className={styles.whyPhoto}
-          />
+          <figure className={styles.whyFigure}>
+            <Photo
+              slot="car-top"
+              sizes="(max-width: 900px) 100vw, 40vw"
+              className={styles.whyPhoto}
+            />
+            <PhotoCredit slot="car-top" as="figcaption" />
+          </figure>
           <div>
             <SectionHead id="why-title" floor="G.04" title="Our expertise" align="stack" />
             <ul role="list" className={styles.whyGrid}>
@@ -163,9 +171,9 @@ export default function Home() {
               <span className="meta">{lead.building}</span>
             </figcaption>
           </figure>
-          <ul role="list" className={styles.quotes}>
-            {more.map((t) => (
-              <li key={t.id}>
+          <ul role="list" className={styles.quotes} ref={quotesRef}>
+            {more.map((t, i) => (
+              <li key={t.id} style={{ '--i': i }}>
                 <figure className={styles.quote}>
                   <blockquote>
                     <p>“{t.quote}”</p>

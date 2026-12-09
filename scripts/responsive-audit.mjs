@@ -59,10 +59,10 @@ for (const [w, h] of viewports) {
         'a, button, input, select, textarea, [role="button"]',
       )) {
         if (!visible(el)) continue;
-        // Links inside running text are exempt (WCAG 2.5.8 inline exception)
+        // Links inside running text are exempt (WCAG 2.5.8 inline exception), photo credits included
         if (
           el.tagName === 'A' &&
-          el.closest('p, li p, dd, label') &&
+          el.closest('p, li p, dd, label, figcaption') &&
           getComputedStyle(el).display === 'inline'
         )
           continue;

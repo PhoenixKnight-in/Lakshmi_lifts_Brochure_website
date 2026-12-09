@@ -14,7 +14,11 @@
   the site still has no credits page; the photographer and page are recorded here all the same.
   They show kinds of lift, not the client's work, and are never captioned as their installations.
   Downloaded at 1600 px wide from images.unsplash.com.
+
+  Credited photographs (`credit: true`): two Wikimedia Commons photographs on the home page whose
+  licences need a credit line under each one; their records live in photo-credits.js.
 */
+import { photoCredits } from './photo-credits.js';
 
 /** Narrowest source that stays sharp at the site's largest photo size on a 2x screen. */
 export const sharpWidth = 1200;
@@ -24,12 +28,20 @@ const unsplash = { source: 'Unsplash', license: 'Unsplash License (https://unspl
 export const photoSources = [
   // Stock, home page only
   {
-    slot: 'capsule-lifts',
+    slot: 'lobby-steel-doors',
     ...unsplash,
-    author: 'Sung Jin Cho',
-    url: 'https://unsplash.com/photos/two-gold-capsule-elevator--S87hxapFvU',
+    author: 'Izhak Agency',
+    url: 'https://unsplash.com/photos/gray-metal-elevator-door-closed-JwsC35NIU5s',
     width: 1600,
     height: 1067,
+  },
+  {
+    slot: 'maintenance-testing',
+    ...unsplash,
+    author: 'Toolmash Expo',
+    url: 'https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk',
+    width: 1600,
+    height: 1200,
   },
   {
     slot: 'home-lift-wood',
@@ -55,6 +67,9 @@ export const photoSources = [
     width: 1600,
     height: 1200,
   },
+
+  // Credited, home page only (the credit line is shown under each photo)
+  ...photoCredits,
 
   // From the client's brochure
   { slot: 'brochure-cover', page: 1, width: 1200, height: 1600, note: 'page render' },

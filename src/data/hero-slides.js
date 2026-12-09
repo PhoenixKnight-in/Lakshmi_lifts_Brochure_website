@@ -3,9 +3,9 @@
   Wording is drawn from the client's own About copy. The first slide's title is the page's h1.
 
   The slider sits on a wall of panels (see HeroSlider). Each slide fills the large 2 × 2 panel
-  with either one photograph (`photo`) or four smaller ones (`photos`): stock photographs for the
-  first three (sharper than the brochure's small copies; see data/photo-sources.js), and the
-  brochure's machines for the service slide.
+  with one photograph (`photo`); HeroSlider can also show four smaller ones (`photos`), which no
+  slide uses since the user asked for one picture per slide (2026-12-09). They are stock
+  photographs, sharper than the brochure's small copies (see data/photo-sources.js).
 
   `heroTiles` are the single panels around it, which stay put between slides. Each shows one
   finish from the brochure and flips on hover to another finish of the same part (`back`), like
@@ -18,7 +18,7 @@ export const heroSlides = [
     eyebrow: 'Welcome to Lakshmi Lifts',
     title: 'Lifts designed, built and serviced in Coimbatore',
     text: 'Reliable, safe lift solutions for homes, offices, hospitals and factories across western Tamil Nadu.',
-    photo: 'capsule-lifts',
+    photo: 'lobby-steel-doors',
     link: { to: '/elevators', label: 'See our products' },
   },
   {
@@ -42,7 +42,7 @@ export const heroSlides = [
     eyebrow: 'Maintenance and repair',
     title: 'Preventive maintenance that keeps lifts running',
     text: 'Regular inspections and timely repairs keep your lift reliable for years.',
-    photos: ['machine-geared', 'machine-gearless', 'cop-range', 'machine-gearless-blue'],
+    photo: 'maintenance-testing',
     link: { to: '/services', label: 'See our services' },
   },
 ];

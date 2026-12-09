@@ -1,0 +1,24 @@
+/* One quiet line under a credited photograph: meta size, muted, underlined links */
+.credit {
+  margin: 0;
+  font-size: var(--t-label);
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.credit a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color var(--d-fast) var(--ease);
+}
+
+.credit a:hover {
+  color: var(--text);
+}
+
+/* "CC BY-SA 3.0" stays on one line instead of breaking at its hyphen */
+.license {
+  white-space: nowrap;
+}

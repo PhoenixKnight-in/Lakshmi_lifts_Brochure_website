@@ -98,23 +98,3 @@ export const process = [
     text: 'Training for your staff, documents, and the first service visit booked.',
   },
 ];
-
-export const amcPlans = {
-  demo: true,
-  plans: [
-    {
-      id: 'essential',
-      name: 'Essential',
-      visits: 'Monthly visit',
-      covers: ['Lubrication and cleaning', 'Safety checks', 'Breakdown call-outs in working hours'],
-      excludes: 'Spare parts charged separately',
-    },
-    {
-      id: 'comprehensive',
-      name: 'Comprehensive',
-      visits: 'Monthly visit',
-      covers: ['Everything in Essential', 'Wear parts included', 'Breakdown call-outs every day'],
-      excludes: 'Car interiors and civil work excluded',
-    },
-  ],
-};

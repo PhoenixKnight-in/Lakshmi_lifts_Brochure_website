@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import Button from '../ui/Button.jsx';
 import Photo from '../ui/Photo.jsx';
-import TileMosaic from './TileMosaic.jsx';
 import { site } from '../../config/site.js';
 import { heroSlides, heroTiles } from '../../data/hero-slides.js';
 import { useReducedMotion } from '../../hooks/useReducedMotion.js';
@@ -65,22 +64,13 @@ export default function HeroSlider() {
         <div className={styles.feature} aria-hidden="true">
           {heroSlides.map((s, i) => (
             <div key={s.id} className={`${styles.shot} ${i === index ? styles.on : ''}`}>
-              {s.photos ? (
-                <TileMosaic
-                  slots={s.photos}
-                  sizes="(max-width: 900px) 25vw, 16vw"
-                  className={styles.shotMosaic}
-                  decorative
-                />
-              ) : (
-                <Photo
-                  slot={s.photo}
-                  priority={i === 0}
-                  sizes="(max-width: 900px) 50vw, 33vw"
-                  alt=""
-                  className={styles.shotPhoto}
-                />
-              )}
+              <Photo
+                slot={s.photo}
+                priority={i === 0}
+                sizes="(max-width: 900px) 50vw, 33vw"
+                alt=""
+                className={styles.shotPhoto}
+              />
             </div>
           ))}
         </div>

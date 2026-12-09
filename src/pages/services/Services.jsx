@@ -8,9 +8,8 @@ import Demo from '../../components/ui/Demo.jsx';
 import QuoteCta from '../../components/blocks/QuoteCta.jsx';
 import BeforeAfter from '../../components/blocks/BeforeAfter.jsx';
 import TileMosaic from '../../components/blocks/TileMosaic.jsx';
-import { services, process, amcPlans } from '../../data/services.js';
+import { services, process } from '../../data/services.js';
 import { faqs } from '../../data/faqs.js';
-import { site } from '../../config/site.js';
 import styles from './Services.module.css';
 
 export default function Services() {
@@ -104,37 +103,9 @@ export default function Services() {
         </ol>
       </Section>
 
-      <Section id="service-contracts" labelledBy="amc-title">
-        <SectionHead
-          id="amc-title"
-          floor="3.06"
-          title="Annual maintenance contracts"
-          lead={`Every contract includes a monthly visit, a logbook in the machine room and the breakdown line. ${site.contact.breakdownLine.value}.`}
-          action={
-            <Button to="/quote?type=amc" variant="secondary" icon={ArrowRight}>
-              Ask about a contract
-            </Button>
-          }
-        />
-        <Demo as="ul" role="list" className={styles.plans}>
-          {amcPlans.plans.map((p) => (
-            <li key={p.id} className={styles.plan}>
-              <h3 className={styles.planName}>{p.name}</h3>
-              <p className={styles.planVisits}>{p.visits}</p>
-              <ul role="list" className={styles.planCovers}>
-                {p.covers.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-              <p className={styles.planExcludes}>{p.excludes}</p>
-            </li>
-          ))}
-        </Demo>
-      </Section>
-
       <Section id="questions" tone="alt" labelledBy="faq-title">
         <div className={styles.split}>
-          <SectionHead id="faq-title" floor="3.07" title="Questions we are asked" align="stack" />
+          <SectionHead id="faq-title" floor="3.06" title="Questions we are asked" align="stack" />
           <Faq items={faqs.general} />
         </div>
       </Section>

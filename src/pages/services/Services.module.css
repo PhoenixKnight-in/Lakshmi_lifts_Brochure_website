@@ -113,49 +113,6 @@
   color: var(--on-dark-2);
 }
 
-.plans {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-6);
-}
-
-.plan {
-  display: grid;
-  align-content: start;
-  gap: var(--s-4);
-  padding: var(--s-7);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-card);
-  background: var(--surface);
-}
-
-.planName {
-  font-family: var(--font-display);
-  font-size: var(--t-h3);
-  font-weight: 400;
-}
-
-.planVisits {
-  font-family: var(--font-mono);
-  font-size: var(--t-small);
-  color: var(--text-muted);
-}
-
-.planCovers {
-  display: grid;
-  border-block-start: 1px solid var(--hairline);
-}
-
-.planCovers li {
-  padding-block: var(--s-3);
-  border-block-end: 1px solid var(--hairline);
-}
-
-.planExcludes {
-  font-size: var(--t-small);
-  color: var(--text-muted);
-}
-
 .split {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -179,9 +136,6 @@
   .flip .media {
     order: 0;
     justify-self: start;
-  }
-  .plans {
-    grid-template-columns: 1fr;
   }
 }
 

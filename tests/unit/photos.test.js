@@ -5,7 +5,6 @@ import { photoSources } from '../../src/data/photo-sources.js';
 import { elevators } from '../../src/data/elevators.js';
 import { services } from '../../src/data/services.js';
 import { heroSlides, heroTiles } from '../../src/data/hero-slides.js';
-import { expertisePhotos } from '../../src/data/about.js';
 
 const files = readdirSync(resolve(process.cwd(), 'src/assets/photos'))
   .filter((f) => f.endsWith('.jpg'))
@@ -20,10 +19,24 @@ describe('brochure photographs', () => {
     const named = [
       ...elevators.flatMap((e) => [e.photo, ...(e.gallery ?? [])]),
       ...services.flatMap((s) => [...s.photos, s.before, s.after]),
-      ...heroSlides.flatMap((s) => (s.photos ? s.photos : [s.photo])),
+      ...heroSlides.map((s) => s.photo),
       ...heroTiles.flatMap((t) => [t.front, t.back]),
-      ...expertisePhotos,
     ].filter(Boolean);
     expect(named.filter((slot) => !files.includes(slot))).toEqual([]);
+  });
+
+  it('knows each photo’s origin, with the full credit where the licence asks for one', () => {
+    for (const p of photoSources) {
+      if (p.page) continue; // the client's brochure
+      if (p.source === 'Unsplash') {
+        expect(p.url, p.slot).toMatch(/^https:\/\/unsplash\.com\/photos\//);
+        expect(p.author, p.slot).toBeTruthy();
+        continue;
+      }
+      expect(p.credit, p.slot).toBe(true);
+      expect(p.title && p.author && p.license, p.slot).toBeTruthy();
+      expect(p.url, p.slot).toMatch(/^https:\/\//);
+      expect(p.licenseUrl, p.slot).toMatch(/^https:\/\/creativecommons\.org\/licenses\//);
+    }
   });
 });

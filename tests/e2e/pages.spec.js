@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { routes } from '../../scripts/routes.mjs';
+import { settleEntrances } from './helpers.js';
 
 test.describe('every route', () => {
   for (const route of routes) {
@@ -14,6 +15,7 @@ test.describe('every route', () => {
       await expect(page).toHaveTitle(/Lakshmi Lifts/);
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
       await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+      await settleEntrances(page);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
         .analyze();

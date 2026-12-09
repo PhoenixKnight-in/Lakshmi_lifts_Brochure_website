@@ -88,9 +88,22 @@
   margin-block-end: 0;
 }
 
-/* Brochure tiles stay near their own size (about 260 px each) */
+/* Credited photograph: the credit line its licence asks for sits under it */
+.servicesFigure {
+  display: grid;
+  gap: var(--s-3);
+}
+
 .servicesPhoto {
-  inline-size: min(100%, 32rem);
+  display: block;
+}
+
+.servicesPhoto img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 
 .serviceList {
@@ -169,6 +182,10 @@
     inset-block-start: var(--stack-top);
     align-self: start;
   }
+  /* A shorter frame, so the heading, photo and credit fit on screen while they stick */
+  .servicesPhoto img {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 /* G.05 Why */
@@ -179,9 +196,26 @@
   align-items: stretch;
 }
 
+/* The photo fills the column beside the expertise list; the credit line sits under it */
+.whyFigure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
 .whyPhoto {
-  align-self: start;
-  inline-size: min(100%, 32rem);
+  position: relative;
+  display: block;
+  flex: 1;
+  min-block-size: 420px;
+}
+
+.whyPhoto img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }
 
 .whyGrid {
@@ -230,16 +264,66 @@
   text-wrap: pretty;
 }
 
+/*
+  The short quotes. Their rules are 1px lines rather than borders: when the list first scrolls into
+  view (useRiseIn sets data-rise), the quotes rise into place one after another and each rule draws
+  across. Without JavaScript or under reduced motion they simply sit in place.
+*/
 .quotes {
+  position: relative;
   display: grid;
-  border-block-start: 1px solid var(--hairline-strong);
+}
+
+.quotes::before,
+.quotes > li::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  block-size: 1px;
+  transform-origin: left;
+}
+
+.quotes::before {
+  inset-block-start: 0;
+  background: var(--hairline-strong);
+}
+
+.quotes > li {
+  position: relative;
+}
+
+.quotes > li::after {
+  inset-block-end: 0;
+  background: var(--hairline);
 }
 
 .quote {
   display: grid;
   gap: var(--s-3);
   padding-block: var(--s-5);
-  border-block-end: 1px solid var(--hairline);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quotes[data-rise]::before {
+    transition: transform var(--d-travel) var(--ease);
+  }
+  .quotes[data-rise] > li {
+    --rise-delay: calc(120ms + var(--i, 0) * 140ms);
+    transition:
+      opacity var(--d-enter) var(--ease) var(--rise-delay),
+      transform var(--d-enter) var(--ease) var(--rise-delay);
+  }
+  .quotes[data-rise] > li::after {
+    transition: transform var(--d-travel) var(--ease) var(--rise-delay);
+  }
+  .quotes[data-rise='armed']::before,
+  .quotes[data-rise='armed'] > li::after {
+    transform: scaleX(0);
+  }
+  .quotes[data-rise='armed'] > li {
+    opacity: 0;
+    transform: translateY(var(--s-6));
+  }
 }
 
 .quote blockquote p {
@@ -365,6 +449,18 @@
       'head'
       'photo'
       'body';
+  }
+  .servicesPhoto img {
+    aspect-ratio: 16 / 10;
+  }
+  .whyPhoto {
+    position: static;
+    min-block-size: 0;
+  }
+  .whyPhoto img {
+    position: static;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
   }
 }
 

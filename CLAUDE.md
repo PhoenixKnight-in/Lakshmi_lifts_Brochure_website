@@ -35,11 +35,12 @@ src/
   components/
     chrome/     Header, MegaMenu, MobileMenu, Footer, FloatingActions, FloorIndicator, ShaftRail, SkipLink, BackToTop
     elevator/   useFloorTravel (Pass 3, not built yet; the doors splash lives in index.html + styles/intro.css)
-    ui/         Button, TextLink, Section, Wrap, Heading, Card, Stat, SpecTable, Photo, Icon, Field, Select, Textarea, Dialog, Seo
+    ui/         Button, TextLink, Section, Wrap, Heading, Card, Stat, SpecTable, Photo (+ Picture, PhotoCredit), Icon, Field,
+                Select, Textarea, Dialog, Seo
     blocks/     page sections (HeroSlider, product grid, ServiceChapters, BeforeAfter, VisionMission, Gallery, Lightbox,
                 CallbackDialog, Testimonials, ClientWall, QuoteCta …)
   pages/        one folder per route
-  hooks/        useForm, useReducedMotion, useMediaQuery, useLockBody
+  hooks/        useForm, useReducedMotion, useMediaQuery, useLockBody, useIntroPlaying, useRiseIn
   lib/          validation.js, web3forms.js, contact-links.js (tel/mailto/wa.me builders), seo.js
   styles/       tokens.css, base.css, type.css, motion.css
 scripts/        prerender.mjs, demo-report.mjs, contrast.mjs
@@ -89,21 +90,21 @@ tests/          e2e/*.spec.js, unit/*.test.js
 6. **Accessible motion:** `prefers-reduced-motion` removes the intro, floor travel and reveals, so content shows in place. The intro is skippable (button, Esc, click) and plays once per session on `/` only. The hero is real DOM beneath the doors, so LCP is unaffected.
 7. **Performance budget:**
    - LCP < 2.5s mid mobile, CLS < 0.05
-   - initial JS ≤ 130 KB gz (React 19 + Router ≈ 95 KB of it); routes lazy-loaded
+   - initial JS ≤ 130 KB gz (React 19 + Router ≈ 95 KB of it); routes lazy-loaded, the home page included, so the photo table stays out of the entry chunk
    - images AVIF/WebP with srcset, lazy below the fold, explicit width/height
    - only transform/opacity animated
 8. **SEO:**
    - per route `<Seo>`: title `<Page> | Lakshmi Lifts, Coimbatore`, description, canonical, OG/Twitter
    - JSON-LD Organization/LocalBusiness from real `site.js` facts only, BreadcrumbList, Article for posts
    - prerendered HTML per route, sitemap.xml and robots.txt generated at build; clean slugs (`/elevators/passenger`)
-9. **Photographs:** photographs come from the client's brochure PDF (user request 2026-12-09), copied as the embedded JPEG bytes without re-encoding and recorded with their brochure page in `data/photo-sources.js`. The home page may also use stock photographs (user decision 2026-12-09), only under licences that need no credit on the page (the Unsplash License), each recorded with its photographer and source page in `photo-sources.js`. Stock photographs show kinds of lift and are never captioned or described as the client's installations. There is no `/credits` page. The brochure images are small (152–631px), so they sit in tile mosaics and narrow frames, never stretched full-bleed, and `demo-report` lists them until the client supplies originals (it lists the stock photographs separately). Slot names let the client swap files 1:1; `tests/unit/photos.test.js` keeps files, sources and data in step.
+9. **Photographs:** photographs come from the client's brochure PDF (user request 2026-12-09), copied as the embedded JPEG bytes without re-encoding and recorded with their brochure page in `data/photo-sources.js`. The home page may also use stock photographs (user decision 2026-12-09), only under licences that need no credit on the page (the Unsplash License), each recorded with its photographer and source page in `photo-sources.js`. Stock photographs show kinds of lift and are never captioned or described as the client's installations. Two Wikimedia Commons photographs, `installation` (CC BY 2.0) and `car-top` (CC BY-SA 3.0), are back beside the home services and expertise at the user's request (2026-12-09); their licences need attribution, so `<PhotoCredit>` prints the title, author and licence with links under each one, and they stay only with that line. There is no `/credits` page. The brochure images are small (152–631px), so they sit in tile mosaics and narrow frames, never stretched full-bleed, and `demo-report` lists them until the client supplies originals (it lists the stock and credited photographs separately). Slot names let the client swap files 1:1; `tests/unit/photos.test.js` keeps files, sources and data in step.
 
 ## Skill usage and known conflicts (user brief wins; resolutions fixed here)
 - **taste-skill:**
   - Use its copy rules (`copy-lint.mjs`), section conventions (one idea per section, a heading first, equal edges), photo pipeline, `perf.mjs`, `consistency.mjs` and `gate.mjs`, run against `npm run preview` (`--start http://localhost:4173/`).
   - Kind: `service`, site-kind `other`; palette registered via `start.mjs brand` with the tokens above.
 - **Conflicts resolved:**
-  - *Reveals.* Taste forbids scroll reveals; the brief asks for choreographed reveals. Only section headings and the dealt moment animate (once, 400ms, no per-card stagger), and nothing is hidden without JS or under reduced motion.
+  - *Reveals.* Taste forbids scroll reveals; the brief asks for choreographed reveals. Only section headings and the dealt moment animate (once, 400ms, no per-card stagger), and nothing is hidden without JS or under reduced motion. One exception (user request 2026-12-09): on `/` the three short testimonials rise into place one after another when their list scrolls into view, and their rules draw across (`useRiseIn`; transform and opacity only, once; never armed when already on screen, under reduced motion or without JS, and stripped from prerendered HTML).
   - *Progress element.* Taste forbids progress lines; the brief asks for an elevator progress element. One ShaftRail (≥1024px, `aria-hidden`), nothing else scroll-linked.
   - *Smooth scrolling.* CSS `scroll-behavior: smooth` for anchors only (off under reduced motion). No scroll-jacking.
   - *Contacts.* Taste wants `.example` addresses and no real-format phones. We build functional links from `site.js` with demo values until real ones arrive, and record the waiver in `.taste-skill/waivers.json`.
@@ -121,7 +122,7 @@ tests/          e2e/*.spec.js, unit/*.test.js
 - **Prismic-inspired effects (user request 2026-12-09):** from prismic.io/blog's scroll-effects roundup, only two are used. (1) The home services chapters stack as sticky landings on desktop (pure CSS; focus scrolls a covered chapter clear). (2) The ShaftRail is the scroll-progress element. The other effects there break rule 2 or the reveal rule and are not used.
 - **Splash and landing (user request 2026-12-09, junni.co.jp as inspiration only):**
   - *Splash.* Moment 1 is a splash before the home page: brushed-steel doors with the wordmark across the seam and a hall indicator ticking 4 → G one floor at a time, with one of the four services appearing under the wordmark at each floor; then the doors part. It lasts about 8s (the user asked for at least 7–8 seconds, 2026-12-09); the timeline variables are at the top of `styles/intro.css`. The gate script, `<template>` and controller are inline in `index.html`, so the doors are in the first paint and play on CSS alone. It runs on `/` once per session, never under reduced motion or in automated browsers (tests opt in with `sessionStorage['ll-intro-allow']`), and is skippable by button, Esc or click; once the doors have mostly parted, clicks pass through to the landing. It fires `ll:intro-end`, and the slider waits for it via `useIntroPlaying`.
-  - *Landing.* The hero is a wall of square lobby panels (`HeroSlider`), with photographs and the copy set on the panel grid. Nothing is taken from junni.co.jp except the idea of a tiled grid, a large wordmark and a counting loader. Slides 1–3 use stock photographs (rule 9); the service slide keeps the brochure's machines.
+  - *Landing.* The hero is a wall of square lobby panels (`HeroSlider`), with photographs and the copy set on the panel grid. Nothing is taken from junni.co.jp except the idea of a tiled grid, a large wordmark and a counting loader. Each slide shows one stock photograph (rule 9): the user asked for the service slide's four brochure machines to become one picture and for a calmer first slide (2026-12-09).
   - *Finish tiles.* The five single tiles around the slide each show a finish from the brochure and turn over on hover to another finish of the same part, like a sample board (user request 2026-12-09). The turn is a 3D rotation (transform only, the floor-travel duration and the site easing) and is the one hover beyond the rule-2 list. The tiles are decorative (`aria-hidden`). Only hover-capable pointers see the back: touch screens show the front and never load the backs, and under reduced motion the tile swaps without turning.
 - **Mikowski skill:** not installed (checked 2026-12-04). Do not claim to use it.
 

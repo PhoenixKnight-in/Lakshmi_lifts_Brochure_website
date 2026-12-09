@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { heroSlides, heroTiles } from '../../src/data/hero-slides.js';
+import { settleEntrances } from './helpers.js';
 
 test.describe('home page', () => {
   test('renders hero, metadata and one h1', async ({ page }) => {
@@ -16,6 +18,7 @@ test.describe('home page', () => {
 
   test('has no serious accessibility violations', async ({ page }) => {
     await page.goto('/');
+    await settleEntrances(page);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -285,5 +288,79 @@ test.describe('stacked services and shaft rail', () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect.poll(async () => (await car.boundingBox()).y).toBeGreaterThan(before.y + 100);
     await expect(rail.locator('[data-reached]')).toHaveCount(7);
+  });
+});
+
+/* User requests 2026-12-09: the short quotes rise in, credited photos, one photo per slide */
+test.describe('testimonials rise in', () => {
+  const quotes = (page) => page.locator('#testimonials ul[role="list"]').first();
+
+  test('the short quotes rise into place once, when they scroll into view', async ({ page }) => {
+    await page.goto('/');
+    const list = quotes(page);
+    const items = list.locator(':scope > li');
+    await expect(list).toHaveAttribute('data-rise', 'armed');
+    await expect.poll(() => items.last().evaluate((li) => getComputedStyle(li).opacity)).toBe('0');
+    await list.scrollIntoViewIfNeeded();
+    await expect(list).toHaveAttribute('data-rise', 'in');
+    // Every quote and its rule come to rest
+    await expect
+      .poll(() =>
+        items.evaluateAll((lis) =>
+          lis.every((li) => {
+            const s = getComputedStyle(li);
+            const rule = getComputedStyle(li, '::after');
+            return s.opacity === '1' && s.transform === 'none' && rule.transform === 'none';
+          }),
+        ),
+      )
+      .toBe(true);
+    // Once only: scrolling away and back leaves them in place
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await list.scrollIntoViewIfNeeded();
+    await expect(list).toHaveAttribute('data-rise', 'in');
+  });
+
+  test('reduced motion shows the quotes in place', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const items = quotes(page).locator(':scope > li');
+    await expect(items).toHaveCount(3);
+    await expect(quotes(page)).not.toHaveAttribute('data-rise');
+    expect(await items.last().evaluate((li) => getComputedStyle(li).opacity)).toBe('1');
+    await ctx.close();
+  });
+
+  test('prerendered HTML ships the quotes in place', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    expect(html).not.toContain('data-rise');
+  });
+});
+
+test.describe('home photographs', () => {
+  test('each credited photo shows the credit its licence asks for', async ({ page }) => {
+    await page.goto('/');
+    for (const slot of ['installation', 'car-top']) {
+      const credit = page.locator(`figure:has(picture[data-slot="${slot}"]) figcaption`);
+      await expect(credit).toHaveText(/^Photo: .+ by .+, CC BY/);
+      await expect(
+        credit.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]'),
+      ).toHaveCount(1);
+      await expect(
+        credit.locator('a[rel~="license"][href^="https://creativecommons.org/licenses/"]'),
+      ).toHaveCount(1);
+    }
+  });
+
+  test('each slide shows a single photograph', async ({ page }) => {
+    await page.goto('/');
+    const carousel = page.locator('section[aria-roledescription="carousel"]');
+    for (const s of heroSlides) {
+      expect(s.photos, s.id).toBeUndefined();
+      await expect(carousel.locator(`picture[data-slot="${s.photo}"]`)).toHaveCount(1);
+    }
+    // The slides' photos plus the front and back of each finish tile, nothing more
+    await expect(carousel.locator('picture')).toHaveCount(heroSlides.length + heroTiles.length * 2);
   });
 });
