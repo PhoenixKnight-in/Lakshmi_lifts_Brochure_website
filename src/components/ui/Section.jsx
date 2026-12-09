@@ -28,7 +28,10 @@ export default function Section({
 /** Section heading block: floor marker, h2 with optional quiet run-on, optional lead and action. */
 export function SectionHead({ id, floor, title, runOn, lead, action, align = 'split' }) {
   return (
-    <header className={`${styles.head} ${align === 'split' ? styles.headSplit : styles.headStack}`}>
+    <header
+      className={`${styles.head} ${align === 'split' ? styles.headSplit : styles.headStack}`}
+      data-floor={floor}
+    >
       <div className={styles.titleCol}>
         {floor && (
           <p className={styles.floor} aria-hidden="true">

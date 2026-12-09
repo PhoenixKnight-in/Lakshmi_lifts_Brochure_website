@@ -246,3 +246,44 @@ test.describe('pour headings', () => {
     expect(html).toContain('Our products');
   });
 });
+
+test.describe('stacked services and shaft rail', () => {
+  test('service chapters stack on desktop and a focused link is never covered', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'stacking is desktop-only');
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    const items = page.locator('#services ol > li');
+    await expect(items.first()).toHaveCSS('position', 'sticky');
+    for (let i = 0; i < 4; i++) {
+      const link = items.nth(i).getByRole('link');
+      await link.focus();
+      const clear = await link.evaluate((a) => {
+        const r = a.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return Boolean(hit && (hit === a || a.contains(hit)));
+      });
+      expect(clear, `chapter ${i + 1} link visible when focused`).toBe(true);
+    }
+  });
+
+  test('the shaft rail tracks scroll on wide screens and stays out of the way', async ({
+    page,
+  }, info) => {
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    const rail = page.locator('[class*="rail"][aria-hidden="true"]');
+    if (info.project.name !== 'desktop') {
+      await expect(rail).toBeHidden();
+      return;
+    }
+    await expect(rail).toBeVisible();
+    await expect(rail.locator('[data-tick]')).toHaveCount(7);
+    const car = rail.locator('[class*="car"]');
+    const before = await car.boundingBox();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect.poll(async () => (await car.boundingBox()).y).toBeGreaterThan(before.y + 100);
+    await expect(rail.locator('[data-reached]')).toHaveCount(7);
+  });
+});

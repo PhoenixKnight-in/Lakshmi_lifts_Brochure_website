@@ -109,6 +109,53 @@
   font-size: var(--t-small);
 }
 
+/*
+  Stacked chapters (desktop): each chapter is a landing that sticks below the header while the next
+  slides over it, leaving its number and title showing, like a directory board. Pure CSS sticky.
+  The heading and photo stay beside the stack while there is room for them.
+*/
+@media (min-width: 901px) {
+  .services {
+    --stack-top: calc(var(--nav-h) + var(--s-7));
+    --peek: var(--s-10);
+  }
+  .serviceList {
+    border-block-start: 0;
+  }
+  /* Room after the last chapter, so it settles onto the stack with every title showing. */
+  .serviceList::after {
+    content: '';
+    display: block;
+    block-size: var(--s-13);
+  }
+  .service {
+    position: sticky;
+    inset-block-start: calc(var(--stack-top) + var(--i, 0) * var(--peek));
+    padding-block: var(--s-5) var(--s-9);
+    background: var(--bg);
+    border-block-start: 1px solid var(--hairline-strong);
+    border-block-end: 0;
+  }
+  .serviceNo {
+    padding-block-start: var(--s-2);
+  }
+  /* Home.jsx scrolls a focused chapter clear of the stack; without JS it comes to the front. */
+  .service:has(:focus-visible) {
+    z-index: 1;
+  }
+}
+
+@media (min-width: 901px) and (min-height: 800px) {
+  .servicesHead {
+    position: sticky;
+    inset-block-start: var(--stack-top);
+    align-self: start;
+  }
+  .servicesPhoto img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
 /* G.05 Why */
 .why {
   display: grid;

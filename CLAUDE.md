@@ -118,6 +118,7 @@ tests/          e2e/*.spec.js, unit/*.test.js
 - **Home pour headings (user request 2026-12-09):**
   - *Pour.* On `/` only (inside `<PourScroll>`), section headings pour in letter by letter, scrubbed to scroll position: letters drop from below, stretched, and settle by the time the heading reaches 60% of the viewport. This replaces the "once, 400ms" heading reveal on the home page only. It uses transform and opacity only and the site's one easing curve. It is off under reduced motion, absent from prerendered HTML (`prerender.mjs` collapses `data-pour`), and screen readers hear the whole heading once.
   - *Source.* It is ported without GSAP from React Bits "Scroll Float" (MIT + Commons Clause, notice kept as a `/*! */` comment in `lib/pour.js`). React Bits 3D components were reviewed and none is used: Model Viewer needs three.js/r3f/drei (~250 KB gz) and a lift model we don't have, and the rest are orbs, glows, glass or particle fields banned by rule 2.
+- **Prismic-inspired effects (user request 2026-12-09):** from prismic.io/blog's scroll-effects roundup, only two are used. (1) The home services chapters stack as sticky landings on desktop (pure CSS; focus scrolls a covered chapter clear). (2) The ShaftRail is the scroll-progress element. The other effects there break rule 2 or the reveal rule and are not used.
 - **Mikowski skill:** not installed (checked 2026-12-04). Do not claim to use it.
 
 ## Coding standards

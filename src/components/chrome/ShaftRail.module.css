@@ -1,0 +1,55 @@
+/* The shaft: a hairline in the left gutter, from below the header to the foot of the screen. */
+.rail {
+  --car-h: var(--s-4);
+  display: none;
+  position: fixed;
+  z-index: var(--z-float);
+  inset-block: calc(var(--nav-h) + var(--s-7)) var(--s-7);
+  inset-inline-start: calc((var(--gut) - var(--s-3)) / 2);
+  inline-size: var(--s-3);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .rail {
+    display: block;
+  }
+}
+
+.rail[data-idle] {
+  display: none;
+}
+
+.rail::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  background: var(--hairline);
+}
+
+/* A landing: a short hairline across the shaft at each floor-coded section. */
+.tick {
+  position: absolute;
+  inset-inline: 2px;
+  inset-block-start: calc(var(--at) * (100% - var(--car-h)) + var(--car-h) / 2);
+  block-size: 1px;
+  background: var(--hairline-strong);
+  transition: background-color var(--d-fast) var(--ease);
+}
+
+.tick[data-reached] {
+  background: var(--ink-2);
+}
+
+/* The car: one small coral mark, the only accent on the rail. */
+.car {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 2px;
+  inline-size: var(--s-2);
+  block-size: var(--car-h);
+  border-radius: 2px;
+  background: var(--coral-600);
+}

@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import FloatingActions from './FloatingActions.jsx';
+import ShaftRail from './ShaftRail.jsx';
 import { travelDirection } from '../../config/floors.js';
 import styles from './RootLayout.module.css';
 
@@ -52,6 +53,7 @@ export default function RootLayout() {
       </main>
       <Footer />
       <FloatingActions />
+      <ShaftRail />
       <ScrollRestoration />
     </div>
   );

@@ -18,6 +18,22 @@ import { locations } from '../../data/locations.js';
 import { organizationLd } from '../../lib/seo.js';
 import styles from './Home.module.css';
 
+/**
+ * Keyboard focus inside the stacked service chapters (desktop): scroll so the focused chapter sits
+ * at its landing with the later chapters still below it, so nothing covers the focused link.
+ */
+function revealStackedChapter(event) {
+  const list = event.currentTarget;
+  const item = event.target.closest('li');
+  if (!item || !window.matchMedia('(min-width: 901px)').matches) return;
+  const items = [...list.children];
+  const index = items.indexOf(item);
+  const landing = parseFloat(getComputedStyle(item).top) || 0;
+  const before = items.slice(0, index).reduce((sum, el) => sum + el.offsetHeight, 0);
+  const natural = list.getBoundingClientRect().top + window.scrollY + before;
+  window.scrollTo({ top: Math.floor(natural - landing), behavior: 'instant' });
+}
+
 export default function Home() {
   const [lead, ...more] = testimonials;
   return (
@@ -89,9 +105,9 @@ export default function Home() {
               className={styles.servicesPhoto}
             />
           </div>
-          <ol role="list" className={styles.serviceList}>
-            {services.map((s) => (
-              <li key={s.id} className={styles.service}>
+          <ol role="list" className={styles.serviceList} onFocus={revealStackedChapter}>
+            {services.map((s, i) => (
+              <li key={s.id} className={styles.service} style={{ '--i': i }}>
                 <span className={styles.serviceNo}>{s.number}</span>
                 <div className={styles.serviceBody}>
                   <h3>{s.name}</h3>
